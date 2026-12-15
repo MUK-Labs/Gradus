@@ -93,11 +93,14 @@ export async function render(piece, speed, voice) {
   }
   const buffer = await ctx.startRendering()
   let peak = 0
-  for (let channel = 0; channel < 2; channel++)
-    for (const value of buffer.getChannelData(channel)) peak = Math.max(peak, Math.abs(value))
   for (let channel = 0; channel < 2; channel++) {
     const a = buffer.getChannelData(channel)
-    for (let i = 0; i < a.length; i++) a[i] *= 0.83 / Math.max(0.05, peak)
+    for (let i = 0; i < a.length; i++) peak = Math.max(peak, Math.abs(a[i]))
+  }
+  const scale = 0.83 / Math.max(0.05, peak)
+  for (let channel = 0; channel < 2; channel++) {
+    const a = buffer.getChannelData(channel)
+    for (let i = 0; i < a.length; i++) a[i] *= scale
   }
   return buffer
 }

@@ -1,5 +1,23 @@
 import { harmony, models } from './music.mjs'
 
+// Keep share links independent of the display language and internal IDs.
+const modeNames = { chord: 'akkorde', model: 'satzmodelle' }
+export function modeFromURL(url) {
+  const value = url.searchParams.get('mode')?.trim().toLowerCase()
+  return [modeNames.model, 'satzmodell', 'stazmodelle', 'patterns'].includes(value) ? 'model' : 'chord'
+}
+
+export function modeURL(url, mode) {
+  const next = new URL(url)
+  if (mode === 'model' || next.searchParams.has('mode')) next.searchParams.set('mode', modeNames[mode])
+  return next
+}
+
+export function practiceMode(requested, pieces, first) {
+  // An explicitly selected passage must have an analysis for pattern practice.
+  return requested === 'model' && (first ? first.model : pieces.some((p) => p.model)) ? 'model' : 'chord'
+}
+
 const shuffle = (list) => {
   const items = [...list]
   for (let n = items.length - 1; n > 0; n--) {

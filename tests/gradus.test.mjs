@@ -4,11 +4,38 @@ import { readFileSync } from 'node:fs'
 import { Readable } from 'node:stream'
 import { readPack, pack, prepare, harmony, models } from '../src/music.mjs'
 import { score } from '../src/audio.mjs'
-import { puzzle, levelFor, newStats, record, pick } from '../src/game.mjs'
+import { puzzle, levelFor, newStats, record, pick, modeFromURL, modeURL, practiceMode } from '../src/game.mjs'
 import { convert, records } from '../tools/hooktheory.mjs'
 
 const data = JSON.parse(readFileSync(new URL('../data/repertoire.json', import.meta.url)))
 const library = readPack(data)
+test('mode links default to chords and preserve language, collection and other parameters', () => {
+  const base = new URL('https://muk-labs.github.io/Gradus/?lang=de&class=1#practice/expansion')
+  assert.equal(modeFromURL(base), 'chord')
+  assert.equal(modeURL(base, 'chord').href, base.href)
+  const patterns = modeURL(base, 'model')
+  assert.equal(patterns.searchParams.get('mode'), 'satzmodelle')
+  assert.equal(modeFromURL(patterns), 'model')
+  assert.equal(patterns.hash, base.hash)
+  assert.equal(patterns.searchParams.get('lang'), 'de')
+  assert.equal(patterns.searchParams.get('class'), '1')
+  const chords = modeURL(patterns, 'chord')
+  assert.equal(chords.searchParams.get('mode'), 'akkorde')
+  assert.equal(modeFromURL(chords), 'chord')
+  for (const name of ['Satzmodelle', 'stazmodelle', 'patterns']) {
+    assert.equal(modeFromURL(new URL('?mode=' + name, base)), 'model')
+  }
+  assert.equal(modeFromURL(new URL('?mode=unknown', base)), 'chord')
+})
+test('a linked pattern requires an annotated passage or a compatible collection', () => {
+  const pattern = library.find((p) => p.model)
+  const chord = library.find((p) => !p.model)
+  assert.equal(practiceMode('model', library), 'model')
+  assert.equal(practiceMode('model', [chord]), 'chord')
+  assert.equal(practiceMode('model', library, chord), 'chord')
+  assert.equal(practiceMode('model', library, pattern), 'model')
+  assert.equal(practiceMode('chord', library, pattern), 'chord')
+})
 test('all repertoire survives export and re-import including sources and recording windows', () => {
   assert.deepEqual(pack(library), data)
   assert.deepEqual(readPack(pack(library)), library)

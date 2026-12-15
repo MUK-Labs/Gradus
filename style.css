@@ -39,6 +39,12 @@ h3,
 p {
   margin: 0;
 }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
 [hidden] {
   display: none !important;
 }
@@ -267,7 +273,69 @@ nav a[aria-current]::after {
 }
 main {
   width: min(960px, 100% - 88px);
-  margin: 36px auto 70px;
+  margin: 36px auto 28px;
+}
+.credits {
+  width: min(960px, 100% - 52px);
+  margin: auto auto 0;
+  padding: 14px 0 max(20px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  color: #6b625e;
+  font-size: 13px;
+  text-align: center;
+  text-wrap: balance;
+}
+.credits .author {
+  white-space: nowrap;
+}
+.credits a {
+  min-height: 40px;
+}
+.author a,
+.credits strong {
+  color: var(--wine);
+  font-weight: 650;
+}
+.credits a:hover {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.credits strong {
+  letter-spacing: 0.05em;
+}
+#university {
+  position: relative;
+}
+#university::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  height: 15px;
+  border-left: 1px solid var(--line);
+}
+@media (max-width: 680px) {
+  .credits {
+    width: calc(100% - 32px);
+    padding-top: 8px;
+    flex-direction: column;
+    gap: 0;
+  }
+  #university {
+    display: block;
+    padding: 5px 0;
+    max-width: 34em;
+  }
+  #university::before {
+    display: none;
+  }
+  .credits a {
+    min-height: 44px;
+  }
 }
 .bar,
 .pageHead,
@@ -679,7 +747,7 @@ kbd {
   gap: 28px;
   font-size: 12.5px;
   color: var(--muted);
-  margin: 34px auto;
+  margin: 34px auto 0;
 }
 #shortcuts span {
   gap: 5px;
@@ -1094,7 +1162,7 @@ iframe {
 @media (max-width: 620px) {
   main {
     width: calc(100% - 32px);
-    margin: 18px auto 42px;
+    margin: 18px auto 26px;
   }
   .session {
     width: 100%;
@@ -2013,5 +2081,35 @@ iframe {
   .songRow button.primary {
     padding: 8px;
     font-size: 12px;
+  }
+}
+@media (pointer: coarse) {
+  #play {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #loop,
+  .speed,
+  .notation,
+  #hint,
+  #skip,
+  #collection,
+  #difficulty,
+  .songRow select,
+  .examples button {
+    min-height: 36px;
+  }
+  #hint {
+    min-width: 44px;
+  }
+  .languages button {
+    min-height: 32px;
+    min-width: 32px;
+  }
+  #performance {
+    min-height: 30px;
+  }
+  #repertoire .filters input {
+    font-size: 16px;
   }
 }

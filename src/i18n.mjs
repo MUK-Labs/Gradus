@@ -3,6 +3,8 @@
 import { germanTitle, germanWork, germanExplanation } from './repertoire-de.mjs'
 
 const de = {
+  'Gradus by': 'Gradus von',
+  'Music and Arts University of the City of Vienna': 'Musik und Kunst Privatuniversität der Stadt Wien',
   Patterns: 'Satzmodelle',
   'Gradus · Classical ear training': 'Gradus · Klassische Gehörbildung',
   'Train your harmonic ear with classical repertoire. Find the missing chords and recognize harmonic patterns.':

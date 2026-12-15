@@ -13,18 +13,28 @@ let audioMessage,
   playing = false,
   loop = false,
   frame,
+  sounding = null,
   solo = false
 
 function update() {
-  $('time').textContent = time(offset / speed())
-  $('duration').textContent = ' / ' + time(Math.ceil(piece.length / speed()))
+  const elapsed = time(offset / speed())
+  const duration = ' / ' + time(Math.ceil(piece.length / speed()))
+  if ($('time').textContent !== elapsed) {
+    $('time').textContent = elapsed
+    $('seek').setAttribute('aria-valuetext', elapsed)
+  }
+  if ($('duration').textContent !== duration) $('duration').textContent = duration
   $('seek').value = (1000 * offset) / piece.length
-  $('seek').setAttribute('aria-valuetext', $('time').textContent)
   $('waveProgress')?.setAttribute('width', (320 * offset) / piece.length)
   const index = piece.chords.findLastIndex((c) => c.start <= offset + 0.001)
-  for (const [i, cell] of [...$('sequence').children].entries())
-    cell.classList.toggle('sounding', playing && index === i)
-  $('play').setAttribute('aria-label', t(playing ? 'Pause excerpt' : 'Play excerpt'))
+  const activeCell = playing ? $('sequence').children[index] : null
+  if (activeCell !== sounding) {
+    sounding?.classList.remove('sounding')
+    activeCell?.classList.add('sounding')
+    sounding = activeCell
+  }
+  const label = t(playing ? 'Pause excerpt' : 'Play excerpt')
+  if ($('play').getAttribute('aria-label') !== label) $('play').setAttribute('aria-label', label)
   if ($('play').dataset.playing !== String(playing)) {
     $('play').innerHTML = icon(playing ? 'pause' : 'play', 24)
     $('play').dataset.playing = playing
@@ -85,12 +95,12 @@ function load() {
 
 async function start(index) {
   pause()
-  const t = token
+  const request = token
   try {
     const ready = audio.unlock()
     if (!loading) load()
     const [buffer] = await Promise.all([loading, ready])
-    if (t !== token) return
+    if (request !== token) return
     const chord = piece.chords[index]
     solo = Boolean(chord)
     if (chord) offset = chord.start
@@ -100,7 +110,7 @@ async function start(index) {
     playing = true
     tick()
   } catch {
-    if (t === token) {
+    if (request === token) {
       audioMessage = 'Playback unavailable. Check your audio settings and try again.'
       $('audioError').textContent = t(audioMessage)
       $('audioError').hidden = false

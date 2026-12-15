@@ -6,6 +6,8 @@ An ear trainer for tonal harmony. Start the player and listen for the missing ch
 
 Choose **EN** or **DE** in the header to change languages during a session. Gradus starts in your browser’s language when supported and remembers your choice on this device. Share an [English](https://muk-labs.github.io/Gradus/?lang=en) or [German](https://muk-labs.github.io/Gradus/?lang=de) link to set the language explicitly. German uses H for B natural and B for B flat. The underlying data uses international note names in both languages.
 
+Open [Akkorde](https://muk-labs.github.io/Gradus/?mode=akkorde) for missing chords (the default) or [Satzmodelle](https://muk-labs.github.io/Gradus/?mode=satzmodelle) for harmonic patterns. Switching modes updates the address so you can share it. Combine the mode with a language and a collection, for example [German pattern practice in the classical expansion](https://muk-labs.github.io/Gradus/?lang=de&mode=satzmodelle#practice/expansion). Put the parameters before the `#`. A linked collection or excerpt with no pattern analysis opens in chord mode.
+
 ## Choose a collection
 
 The collection menu above the player switches between practice sets. **Repertoire** lets you filter the 167 built-in excerpts and practice a selection. The sets overlap.
@@ -97,6 +99,8 @@ node --test tests/*.mjs
 ```
 
 ## Credits
+
+Gradus by [Adrian Artacho](https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html) · [MUK – Music and Arts University of the City of Vienna](https://muk.ac.at/en/)
 
 The [Bach Chorales Melody-Harmony Corpus](https://github.com/MusicCogCompLab/BCMH) is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [100 excerpts](data/bach.json) adapt the corpus reductions, based on KernScores encodings edited by Craig Stuart Sapp. Gradus selects continuous passages, checks the four pitches against the harmony, and normalizes keys, figures and durations.
 

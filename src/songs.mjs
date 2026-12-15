@@ -13,6 +13,7 @@ const normalize = (s) =>
     .replace(/[\u0300-\u036f'’]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
+const foldUmlauts = (text) => text.replace(/([aou])e/g, '$1')
 export const materialize = (p) => (p.chords ? p : sheetEntry(p.row))
 
 export function indexSongs(expansion, rows, links) {
@@ -38,26 +39,32 @@ export function indexSongs(expansion, rows, links) {
   const entries = [...songs.values()]
   for (const e of entries) {
     e.deTitle = germanTitle(e.song)
-    e.terms = normalize(
-      [
-        e.artist,
-        e.song,
-        e.deTitle,
-        e.url.split('/').slice(-2).join(' '),
-        ...e.passages.map((p) => p.work),
-      ].join(' '),
+    // Prepare the ranking keys once, instead of normalizing every match on every keystroke.
+    const artist = normalize(e.artist)
+    const song = normalize(e.song)
+    const german = e.deTitle === e.song ? song : normalize(e.deTitle)
+    e.artistKey = artist.replace(/^the /, '')
+    e.titleKey = song.replace(/^the /, '')
+    e.germanKey = german.replace(/^die /, '')
+    const aliases = normalize(
+      [e.url.split('/').slice(-2).join(' '), ...e.passages.map((p) => p.work)].join(' '),
     )
-    e.terms += ' ' + e.terms.replace(/([aou])e/g, '$1')
+    e.terms = [artist, song, german === song ? '' : german, aliases].join(' ')
+    const folded = foldUmlauts(e.terms)
+    if (folded !== e.terms) e.terms += ' ' + folded
   }
   return { available, entries }
 }
 export function searchSongs(entries, query) {
   const phrase = normalize(query).replace(/^(the|die) /, '')
-  const tokens = phrase.split(' ')
+  const tokens = phrase.split(' ').map((word) => {
+    const folded = foldUmlauts(word)
+    return folded === word
+      ? (text) => text.includes(word)
+      : (text) => text.includes(word) || text.includes(folded)
+  })
   const rank = (e) => {
-    const song = normalize(e.song).replace(/^the /, '')
-    const german = normalize(e.deTitle).replace(/^die /, '')
-    const artist = normalize(e.artist).replace(/^the /, '')
+    const { titleKey: song, germanKey: german, artistKey: artist } = e
     const relevance =
       song === phrase || german === phrase
         ? 30
@@ -73,7 +80,7 @@ export function searchSongs(entries, query) {
     return (e.passages.length ? 100 : 0) + relevance + (e.passages.length && !e.passages[0].row ? 1 : 0)
   }
   return entries
-    .filter((e) => tokens.every((t) => e.terms.includes(t) || e.terms.includes(t.replace(/([aou])e/g, '$1'))))
+    .filter((e) => tokens.every((matches) => matches(e.terms)))
     .map((e) => [e, rank(e)])
     .sort(([a, x], [b, y]) => y - x || a.song.localeCompare(b.song))
     .map(([e]) => e)
