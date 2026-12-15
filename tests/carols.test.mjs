@@ -46,11 +46,14 @@ test('24 distinct songs with bilingual notes stay separate from the ordinary rep
     assert.ok(!ids.has(p.id))
     assert.ok(p.explanationDe && p.explanationDe !== p.explanation)
     assert.match(p.source.url, /^https:\/\/www\.kinder-wollen-singen\.de\/lieder\//)
-    for (const level of [1, 2, 3]) {
+    for (const level of [1, 2, 3, 4]) {
       const q = puzzle(p, 'chord', level, 'roman')
-      assert.equal(q.targets.length, level === 3 ? 2 : 1)
-      assert.equal(new Set(q.answers.map((c) => c.name)).size, 4)
-      for (const i of q.targets) assert.ok(q.answers.some((c) => c.name === p.chords[i].name))
+      if (level === 3) assert.ok(q.targets.length > p.chords.length / 2)
+      if (level === 4) assert.deepEqual(q.targets, p.chords.map((_, i) => i))
+      for (const [i, target] of q.targets.entries()) {
+        assert.equal(new Set(q.steps[i].answers.map((c) => c.name)).size, 4)
+        assert.ok(q.steps[i].answers.includes(p.chords[target]))
+      }
     }
   }
 })

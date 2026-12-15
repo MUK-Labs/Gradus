@@ -46,7 +46,17 @@ export function newStats() {
   }
 }
 
-export const levelFor = (stats, mode, setting) => Number(setting) || 1 + Math.floor(stats.skill[mode] / 3)
+export const maxLevel = { chord: 4, model: 3 }
+export const skillLimit = (mode) => maxLevel[mode] * 3 - 1
+export const levelFor = (stats, mode, setting) =>
+  Math.min(maxLevel[mode], Number(setting) || 1 + Math.floor(stats.skill[mode] / 3))
+
+export function gapCount(length, level) {
+  if (level === 1) return 1
+  if (level === 2) return Math.ceil(length / 3)
+  if (level === 3) return Math.ceil((2 * length) / 3)
+  return length
+}
 
 export function record(stats, result, adaptive) {
   const { id, mode, correct, hint, level, skip } = result
@@ -62,15 +72,17 @@ export function record(stats, result, adaptive) {
   entry.right += +correct
   if (adaptive && !skip) {
     const change = correct ? (hint ? 0 : 1) : -2
-    stats.skill[mode] = Math.min(8, Math.max(0, stats.skill[mode] + change))
+    stats.skill[mode] = Math.min(skillLimit(mode), Math.max(0, stats.skill[mode] + change))
   }
   stats.history = [{ ...result, points }, ...stats.history].slice(0, 50)
   return points
 }
 
 export function pick(pieces, mode, level, history, recent) {
+  // Repertoire difficulty still runs from 1 to 3, even in Full analysis.
+  const repertoireLevel = Math.min(level, 3)
   const all = pieces.filter((p) => mode === 'chord' || p.model)
-  const eligible = all.filter((p) => p.level <= level)
+  const eligible = all.filter((p) => p.level <= repertoireLevel)
   const candidates = eligible.length ? eligible : all
   const fresh = candidates.filter((p) => !recent.includes(p.id))
   let pool = fresh.length ? fresh : candidates.filter((p) => p.id !== recent[0] || candidates.length === 1)
@@ -83,7 +95,7 @@ export function pick(pieces, mode, level, history, recent) {
   const last = history.find((h) => h.mode === mode)
   const weighted = pool.flatMap((p) => {
     const missed = history.find((h) => h.id === p.id && h.mode === mode)?.correct === false
-    const weight = (missed ? 2 : 1) * (p.level === level ? 3 : 1)
+    const weight = (missed ? 2 : 1) * (p.level === repertoireLevel ? 3 : 1)
     return Array(weight).fill(p)
   })
   const priority = shuffle(weighted).find((p) => mode === 'chord' || p.model !== last?.model)
@@ -93,6 +105,52 @@ export function pick(pieces, mode, level, history, recent) {
 const major = ['I', 'IV', 'V', 'vi', 'ii', 'iii', 'V7', 'ii6', 'I6', 'V6', 'V6/5', 'ii4/2', 'IV6', 'V4/3']
 const minor = ['i', 'iv', 'V', 'VI', 'III', 'VII', 'V7', 'ii°6', 'i6', 'V6', 'V6/5', 'iiø4/2', 'iv6', 'V4/3']
 
+function gapIndices(piece, level, first, previous) {
+  const all = piece.chords.map((_, i) => i)
+  const count = gapCount(all.length, level)
+  if (count === all.length) return all
+  const preferred = piece.targets || all.slice(1, -1)
+  // Fill the author's preferred gaps first, then use the rest of the passage.
+  const order = first ? preferred.slice() : shuffle(preferred)
+  if (previous.length) order.sort((a, b) => Number(previous.includes(a)) - Number(previous.includes(b)))
+  if (order.length < count) order.push(...shuffle(all.filter((i) => !preferred.includes(i))))
+  return order.slice(0, count).sort((a, b) => a - b)
+}
+
+function chordSteps(piece, targets, level) {
+  const byKey = new Map()
+  return targets.map((i) => {
+    const expected = piece.chords[i]
+    const { key } = expected
+    if (!byKey.has(key)) {
+      const scale = key.endsWith('major') ? major : minor
+      const pool = (level === 1 ? scale.slice(0, 7) : scale).map((roman) => harmony(key, roman))
+      if (level > 1) pool.push(...piece.chords.filter((c) => c.key === key))
+      byKey.set(key, pool)
+    }
+    const pool = shuffle(byKey.get(key))
+    if (level > 1)
+      pool.sort((a, b) => Number(b.names[0] === expected.names[0]) - Number(a.names[0] === expected.names[0]))
+    // Keep every available notation unambiguous, even when chord names are off.
+    const options = [expected]
+    for (const chord of pool) {
+      if (expected.function && !chord.function) continue
+      if (expected.figures && !chord.figures) continue
+      const duplicate = options.some(
+        (c) =>
+          c.name === chord.name ||
+          c.roman === chord.roman ||
+          (c.figures && c.figures === chord.figures) ||
+          (c.function && c.function === chord.function),
+      )
+      if (duplicate) continue
+      options.push(chord)
+      if (options.length === 4) break
+    }
+    return { expected, answers: shuffle(options) }
+  })
+}
+
 export function puzzle(piece, mode, level, notation, first = false, again, previous = [], focus = []) {
   if (mode === 'model') {
     const options = new Set([piece.model, ...focus])
@@ -101,51 +159,13 @@ export function puzzle(piece, mode, level, notation, first = false, again, previ
       options.add(name)
     }
     return {
-      answers: shuffle(options),
-      expected: piece.model,
+      steps: [{ answers: shuffle(options), expected: piece.model }],
       targets: [],
       level,
       mode,
       notation,
     }
   }
-  const indices = piece.targets || piece.chords.map((_, i) => i).slice(1, -1)
-  const order = first ? indices : shuffle(indices)
-  // When practicing one passage, favor gaps the last puzzle left visible.
-  if (!first && previous.length)
-    order.sort((a, b) => Number(previous.includes(a)) - Number(previous.includes(b)))
-  // Reuse a single answer palette only within one local key.
-  const targets =
-    again ||
-    order
-      .filter((i) => piece.chords[i].key === piece.chords[order[0]].key)
-      .slice(0, level === 3 ? 2 : 1)
-      .sort((a, b) => a - b)
-  const expected = piece.chords[targets[0]]
-  const scale = expected.key.endsWith('major') ? major : minor
-  const alternatives = scale.map((r) => harmony(expected.key, r))
-  const pool =
-    level === 1
-      ? shuffle(alternatives.slice(0, 7))
-      : shuffle([...alternatives, ...piece.chords.filter((c) => c.key === expected.key)]).sort(
-          (a, b) => Number(b.names[0] === expected.names[0]) - Number(a.names[0] === expected.names[0]),
-        )
-  const options = []
-  for (const chord of [...targets.map((i) => piece.chords[i]), ...pool]) {
-    if (options.some((c) => c.name === chord.name)) continue
-    const needed = targets.some((i) => piece.chords[i].name === chord.name)
-    if (
-      !needed &&
-      options.some(
-        (c) =>
-          c.roman === chord.roman ||
-          c.figures === chord.figures ||
-          (c.function && c.function === chord.function),
-      )
-    )
-      continue
-    options.push(chord)
-    if (options.length === 4) break
-  }
-  return { answers: shuffle(options), expected, targets, level, mode, notation }
+  const targets = again || gapIndices(piece, level, first, previous)
+  return { steps: chordSteps(piece, targets, level), targets, level, mode, notation }
 }

@@ -44,6 +44,13 @@ const de = {
   Foundation: 'Einstieg',
   Intermediate: 'Mittelstufe',
   Advanced: 'Fortgeschritten',
+  'Full analysis': 'Vollanalyse',
+  'One missing chord': 'Ein Akkord fehlt',
+  'About a third hidden': 'Etwa ein Drittel fehlt',
+  'About two thirds hidden': 'Etwa zwei Drittel fehlen',
+  'All chords hidden': 'Alle Akkorde fehlen',
+  'Follows your progress': 'Je nach Fortschritt',
+  '{n} of {total} hidden': '{n} von {total} verdeckt',
   'Classical mix': 'Klassik-Mix',
   'Christmas songs': 'Weihnachtslieder',
   'Advent calendar': 'Adventskalender',
@@ -100,6 +107,10 @@ const de = {
   'Play chord {n}': 'Akkord {n} abspielen',
   'Which pattern do you hear?': 'Welches Satzmodell hörst du?',
   'Find the missing chords': 'Welche Akkorde fehlen?',
+  'Identify every chord': 'Bestimme alle Akkorde',
+  Undo: 'Zurück',
+  'Review your chords': 'Deine Akkordfolge',
+  'Check answers': 'Antworten prüfen',
   'Which chord is missing?': 'Welcher Akkord fehlt?',
   'Choose a pattern': 'Satzmodell wählen',
   'Choose chord {n} of {total}': 'Akkord {n} von {total} wählen',
@@ -145,12 +156,16 @@ const de = {
   'Practice settings': 'Übungseinstellungen',
   'Show chord names under the analysis': 'Akkordnamen unter der Analyse anzeigen',
   'How to play': 'So geht’s',
-  'Adaptive starts with one missing chord. Three unassisted wins unlock a harder level. Mistakes bring easier puzzles back. Advanced rounds can hide two chords. In pattern exercises, the bass clues disappear after Foundation.':
-    'Im adaptiven Modus fehlt zunächst ein Akkord. Nach drei richtigen Antworten ohne Tipp steigt der Schwierigkeitsgrad. Bei Fehlern werden die Aufgaben wieder leichter. Für Fortgeschrittene können zwei Akkorde fehlen. Bei den Satzmodellen siehst du die Basstöne nur auf der Einstiegsstufe.',
-  'Play the excerpt, then choose the missing harmony or the pattern you hear. Tap a chord in the progression to hear it alone. For two gaps, fill the highlighted one first.':
-    'Hör dir den Ausschnitt an und wähle den fehlenden Akkord oder das passende Satzmodell. Tippe auf einen Akkord, um ihn einzeln zu hören. Bei zwei Lücken füllst du zuerst die markierte aus.',
-  'Earn 20, 30 or 40 XP per puzzle. Hints halve the reward. A miss or skip breaks your streak. Progress is saved in this browser.':
-    'Für jede gelöste Aufgabe erhältst du 20, 30 oder 40 XP. Mit einem Tipp bekommst du die Hälfte. Eine falsche Antwort oder eine übersprungene Aufgabe beendet deine Serie. Dein Fortschritt bleibt in diesem Browser gespeichert.',
+  'Adaptive raises the level after three unassisted wins. Mistakes bring easier puzzles back.':
+    'Im adaptiven Modus steigt der Schwierigkeitsgrad nach drei richtigen Lösungen ohne Tipp. Bei Fehlern werden die Aufgaben wieder leichter.',
+  'Only Foundation shows the bass clues.': 'Die Basstöne siehst du nur auf der Einstiegsstufe.',
+  'Full analysis starts with every chord blank.': 'Bei der Vollanalyse ist keine einzige Stufe vorgegeben.',
+  'Play the excerpt and choose the pattern you hear. Tap a chord to hear it alone.':
+    'Hör dir den Ausschnitt an und wähle das passende Satzmodell. Tippe auf einen Akkord, um ihn einzeln zu hören.',
+  'Tap any chord to hear it. Fill the highlighted gap. For several gaps, use Undo to revise your choices before checking them.':
+    'Tippe auf einen Akkord, um ihn zu hören. Fülle die markierte Lücke. Bei mehreren Lücken kannst du mit „Zurück“ deine Eingaben vor dem Prüfen ändern.',
+  'Solve a puzzle for {min}–{max} XP. Hints halve the reward. A miss or skip breaks your streak. Progress is saved in this browser.':
+    'Für jede gelöste Aufgabe erhältst du {min}–{max} XP. Mit einem Tipp bekommst du die Hälfte. Eine falsche oder übersprungene Aufgabe beendet deine Serie. Dein Fortschritt bleibt in diesem Browser gespeichert.',
   'Salamander Grand Piano by': 'Salamander Grand Piano von',
   'Samples are repitched and mixed during playback.':
     'Bei der Wiedergabe werden die Samples transponiert und gemischt.',

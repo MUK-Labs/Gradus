@@ -41,9 +41,10 @@ In [Repertoire](https://muk-labs.github.io/Gradus/?mode=satzmodelle#repertoire),
 
 - Use **Space** to play or pause, **1–4** to answer, **H** for a hint and **Enter** to continue. Tap the waveform to seek. Speed changes preserve pitch.
 - A session contains five puzzles. At the end, replay just the ones you missed. Progress and preferences stay in your browser.
-- Adaptive difficulty tracks the two modes independently. A correct answer adds one skill point, a wrong answer subtracts two, and hints or skips leave skill unchanged. The three levels start at 0, 3 and 6. Recently missed excerpts get extra weight when they return to the pool.
-- Higher levels include harder harmonies, closer alternatives and up to two gaps. At Foundation level, the pattern exercise shows the bass. The settings menu also lets you hold a difficulty fixed.
-- Earn 20, 30 or 40 XP per correct puzzle. Hints halve the reward. A miss or skip breaks the streak.
+- **Missing chords** has four difficulty levels. Foundation hides one chord, Intermediate hides one third and Advanced hides two thirds, rounding up. **Full analysis** leaves the entire sequence blank, including the first and last chords. An eight-chord example has 1, 3, 6 or 8 gaps.
+- Fill the highlighted gap from left to right. Each gap offers four choices in its local key. For multiple gaps, use **Undo** or **Backspace** to revise your entries before pressing **Check answers** or **Enter**. Hints apply to the current gap.
+- Adaptive difficulty tracks the two modes independently. An unassisted win adds one skill point, a wrong answer subtracts two, and a hinted win or skip leaves skill unchanged. Chord levels start at 0, 3, 6 and 9. **Patterns** keeps its three levels at 0, 3 and 6, with bass clues at Foundation. The settings menu also lets you hold a difficulty fixed.
+- Earn 20, 30, 40 or 50 XP for a fully correct puzzle, depending on level. Using one or more hints halves the reward. A miss or skip breaks the streak.
 
 ## Puzzle files
 
@@ -75,7 +76,7 @@ In **Repertoire**, export the filtered list or open an excerpt’s information p
 }
 ```
 
-Each event is a chord with a duration in beats. Its onset is the sum of preceding durations. Use 3–16 events, 0.125–16 beats each, a tempo of 30–240 BPM and up to one minute at normal speed. A piece has a key such as `Eb major` or `G minor`. An event’s optional `key` overrides it for that event alone. A two-gap puzzle stays within a single local key. Levels run from 1 to 3.
+Each event is a chord with a duration in beats. Its onset is the sum of preceding durations. Use 3–16 events, 0.125–16 beats each, a tempo of 30–240 BPM and up to one minute at normal speed. A piece has a key such as `Eb major` or `G minor`. An event’s optional `key` overrides it for that event alone. The repertoire field `level` runs from 1 to 3. All pieces support Full analysis.
 
 - Roman numerals encode quality and inversion. Examples include `ii4/2`, `V6/5`, `iiø7`, `IVmaj7` and `V4/2/ii`. Minor degrees use natural minor, with the raised leading tone in diminished vii chords. Letter names use international spelling. Functions are contextual readings. Supply `function` for ambiguous chords. The app disables that display for incomplete analyses.
 - Optional `notes` are ascending MIDI pitches with the correct bass and all chord tones. The default is a block chord. The `waltz` texture splits bass and upper voices. The `prelude` texture requires five notes per event.
@@ -83,7 +84,7 @@ Each event is a chord with a duration in beats. Its onset is the sum of precedin
 - The [Romantic examples](data/romantic.json) include selected augmented-sixth and open-fifth spellings and use `pedal: true` for a tonic pedal under the upper harmony. Use `pedal: "V"` for a dominant pedal.
 - The [pattern studies](data/patterns.json) include optional `scoreNotes` with up to 512 overlapping `[startBeat, durationBeats, midiPitch]` triples within the chord timeline, using MIDI 21–108. This is separate from the SATB format. The chord events contain the reduction. Optional `titleDe` and `explanationDe` provide the German title and listening note.
 - For `texture` set to `song`, put the melody in `scoreNotes`. The player accompanies it with the chord events at a softer volume. Learners can switch to the reduction or the bass alone.
-- Optional `targets` lists zero-based gap candidates. The default is the interior chords. Set `model` to a supported pattern to include the excerpt in **Patterns**. Optional `source` and `recording` objects carry attribution and a YouTube window in seconds. No performance audio is embedded in the JSON.
+- Optional `targets` lists preferred zero-based gap positions. By default Gradus gives priority to the interior chords. If a level needs more gaps, Gradus draws from the remaining positions. Set `model` to a supported pattern to include the excerpt in **Patterns**. Optional `source` and `recording` objects carry attribution and a YouTube window in seconds. No performance audio is embedded in the JSON.
 
 ## HookTheory
 

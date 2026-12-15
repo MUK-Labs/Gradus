@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { pack, readPack, prepare, parseKey } from '../src/music.mjs'
 import { score } from '../src/audio.mjs'
-import { puzzle, riepel, pick } from '../src/game.mjs'
+import { puzzle, riepel, pick, gapCount } from '../src/game.mjs'
 import { indexSongs, searchSongs, materialize } from '../src/songs.mjs'
 import { findWindow } from '../tools/hooktheory.mjs'
 
@@ -22,17 +22,20 @@ const { available, entries } = indexSongs(expansion, data('sheetsage'), links)
 
 function checkPuzzle(piece, level) {
   const q = puzzle(piece, 'chord', level, 'roman')
-  assert.equal(q.answers.length, 4, piece.id)
-  assert.equal(new Set(q.answers.map((a) => a.name)).size, 4, piece.id)
-  assert.equal(new Set(q.answers.map((a) => a.roman)).size, 4, piece.id)
-  assert.ok(q.targets.length >= 1 && q.targets.length <= (level === 3 ? 2 : 1))
-  for (const target of q.targets) {
+  assert.equal(q.targets.length, gapCount(piece.chords.length, level))
+  assert.equal(q.steps.length, q.targets.length)
+  assert.deepEqual(q.targets, [...new Set(q.targets)].sort((a, b) => a - b))
+  for (const [i, target] of q.targets.entries()) {
     const c = piece.chords[target]
-    assert.equal(c.key, q.expected.key, piece.id)
-    assert.ok(
-      q.answers.some((a) => a.name === c.name && a.roman === c.roman),
-      piece.id,
-    )
+    const { expected, answers } = q.steps[i]
+    assert.equal(c, expected, piece.id)
+    assert.equal(answers.length, 4, piece.id)
+    assert.ok(answers.includes(c), piece.id)
+    for (const k of ['name', 'roman', 'function', 'figures']) {
+      if (!c[k]) continue
+      assert.ok(answers.every((a) => a[k]), piece.id)
+      assert.equal(new Set(answers.map((a) => a[k])).size, 4, piece.id)
+    }
   }
 }
 
@@ -46,7 +49,7 @@ test('the repertoire round-trips with 24 timed performances and modulating exerc
   assert.equal(timed.length, 24)
   assert.equal(new Set(timed.map(({ recording: r }) => [r.youtube, r.start, r.end].join('/'))).size, 24)
   assert.ok(timed.some((p) => p.chords.some((c) => c.key !== p.key)))
-  for (const piece of library) for (const level of [1, 2, 3]) checkPuzzle(piece, level)
+  for (const piece of library) for (const level of [1, 2, 3, 4]) checkPuzzle(piece, level)
 })
 
 test('pattern choices stay playable with four keys and the Riepel set compares all three models', () => {
@@ -56,7 +59,7 @@ test('pattern choices stay playable with four keys and the Riepel set compares a
   assert.equal(patterns.filter((p) => riepel.includes(p.model)).length, 40)
   for (const p of examples) {
     for (const focus of riepel.includes(p.model) ? [[], riepel] : [[]]) {
-      const { answers, expected } = puzzle(p, 'model', 2, 'roman', false, undefined, [], focus)
+      const [{ answers, expected }] = puzzle(p, 'model', 2, 'roman', false, undefined, [], focus).steps
       assert.equal(answers.length, 4)
       assert.equal(new Set(answers).size, 4)
       assert.equal(expected, p.model)
@@ -178,7 +181,7 @@ test('all generated passages have a playable score, retained credit, and a solva
       piece.events.reduce((sum, e) => sum + e.beats, piece.source.startBeat),
       piece.source.endBeat,
     )
-    checkPuzzle(piece, 3)
+    checkPuzzle(piece, 4)
   }
 })
 

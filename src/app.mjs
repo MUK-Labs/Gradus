@@ -17,7 +17,8 @@ import { staff } from './staff.mjs'
 import { indexSongs, materialize, songView } from './songs.mjs'
 import { models, readPack, pack } from './music.mjs'
 import {
-  newStats, levelFor, record, pick, puzzle, modeFromURL, modeURL, practiceMode, riepel, carolsEnabled,
+  newStats, levelFor, maxLevel, skillLimit, gapCount, record, pick, puzzle,
+  modeFromURL, modeURL, practiceMode, riepel, carolsEnabled,
 } from './game.mjs'
 import { pause, audition, setPlayer, refreshPlayer } from './player.mjs'
 import { icon } from './icons.mjs'
@@ -77,7 +78,7 @@ const roundSize = 5
 let calendar
 let sessionSize = roundSize
 let singleDoor = false
-const levels = ['Adaptive', 'Foundation', 'Intermediate', 'Advanced']
+const levels = ['Adaptive', 'Foundation', 'Intermediate', 'Advanced', 'Full analysis']
 const modeLabel = { chord: 'Missing chords', model: 'Patterns' }
 const labels = { roman: 'Roman numerals', function: 'Functions', figures: 'Figured bass' }
 const modal = $('modal')
@@ -87,14 +88,14 @@ let library,
   q,
   mode = modeFromURL(new URL(location.href)),
   results = [],
-  stage,
-  hint,
+  hinted,
   guessed,
   view,
   review = [],
   imported = []
 let finished = false
 const level = () => levelFor(stats, mode, settings.difficulty)
+const setting = () => Math.min(maxLevel[mode], Number(settings.difficulty))
 
 let collection = 'classical',
   catalogue,
@@ -282,7 +283,7 @@ function counters() {
         '"></i>',
     ).join('') +
     '</div>'
-  $('difficulty').innerHTML = icon('adaptive', 16) + t(levels[settings.difficulty]) + icon('down', 15)
+  $('difficulty').innerHTML = icon('adaptive', 16) + t(levels[setting()]) + icon('down', 15)
   $('difficulty').title = t('Difficulty') + ' · ' + t(levels[level()])
   document
     .querySelectorAll('[data-mode]')
@@ -324,28 +325,21 @@ function begin(piece) {
   q = puzzle(
     current,
     mode,
-    level(),
+    retry?.level ?? level(),
     notation,
     fresh,
     retry?.targets,
     last?.id === current.id ? last.targets : [],
     collection === 'riepel' ? riepel : [],
   )
-  stage = 0
-  hint = false
+  hinted = new Set()
   guessed = []
   finished = false
-  $('clue').hidden = true
   $('feedback').hidden = true
   $('feedback').replaceChildren()
   $('answerBlock').hidden = false
-  $('hint').disabled = false
-  $('hint').hidden = $('skip').hidden = false
   for (const name of ['function', 'figures']) {
-    const unavailable =
-      current.chords.some((c) => !c[name]) ||
-      (mode === 'chord' &&
-        (q.answers.some((c) => !c[name]) || new Set(q.answers.map((c) => c[name])).size !== q.answers.length))
+    const unavailable = current.chords.some((c) => !c[name])
     $('notation').querySelector('[value="' + name + '"]').disabled = unavailable
     if (unavailable && notation === name) q.notation = notation = 'roman'
   }
@@ -390,6 +384,7 @@ function symbol(c) {
 }
 function sequence() {
   const { chords } = current
+  const stage = guessed.length
   const choir = current.texture === 'satb'
   const columns = chords.length <= 8 ? chords.length : Math.ceil(chords.length / 2)
   $('sequence').style.setProperty('--count', columns)
@@ -408,7 +403,7 @@ function sequence() {
         target < 0
           ? ''
           : finished
-            ? guessed[target] === c.name
+            ? guessed[target] === c
               ? 'right'
               : 'wrong'
             : target < stage
@@ -416,7 +411,7 @@ function sequence() {
               : focus
                 ? 'gap'
                 : 'future'
-      const shown = !finished && status === 'entered' ? q.answers.find((a) => a.name === guessed[target]) : c
+      const shown = status === 'entered' ? guessed[target] : c
       const primary = hidden ? (mode === 'model' ? icon('sound', 21) : '?') : symbol(shown)
       const bassClue = hidden && mode === 'model' && q.level === 1
       const showName = !hidden && (settings.names || finished)
@@ -448,21 +443,38 @@ function sequence() {
 function task() {
   const model = mode === 'model'
   const multiple = q.targets.length > 1
+  const stage = guessed.length
+  const step = q.steps[stage]
+  $('hint').hidden = $('skip').hidden = !step
+  $('hint').disabled = hinted.has(stage)
+  $('clue').hidden = !hinted.has(stage)
+  if (hinted.has(stage)) renderClue()
+  $('undo').hidden = !multiple
+  $('undo').disabled = !stage
   $('question').textContent = model
     ? t('Which pattern do you hear?')
-    : multiple
-      ? t('Find the missing chords')
-      : t('Which chord is missing?')
+    : q.targets.length === current.chords.length
+      ? t('Identify every chord')
+      : multiple
+        ? t('Find the missing chords')
+        : t('Which chord is missing?')
+  sequence()
+  $('answers').className = model ? 'models' : ''
+  if (!step) {
+    $('instruction').textContent = t('Review your chords')
+    $('answers').innerHTML = `<button id="checkAnswers" class="primary">${icon('check')} ${t('Check answers')}</button>`
+    $('checkAnswers').onclick = () => grade(false)
+    $('shortcuts').innerHTML = '<span><kbd>' + t('Enter') + '</kbd> ' + t('Check answers') + '</span>'
+    return
+  }
   $('instruction').textContent = model
     ? t('Choose a pattern')
     : multiple
       ? t('Choose chord {n} of {total}', { n: stage + 1, total: q.targets.length })
       : t('Choose a chord')
   if (!model && current.chords.some((c) => c.key !== current.key))
-    $('instruction').textContent += ' · ' + keyName(q.expected.key)
-  sequence()
-  $('answers').className = model ? 'models' : ''
-  $('answers').innerHTML = q.answers
+    $('instruction').textContent += ' · ' + keyName(step.expected.key)
+  $('answers').innerHTML = step.answers
     .map(
       (c, i) => `<button class="answer" data-option="${i}"><kbd>${i + 1}</kbd>
     <span class="symbol">${model ? esc(patternName(c)) : symbol(c)}</span>
@@ -480,53 +492,46 @@ function task() {
     '</span><span><kbd>H</kbd> ' +
     t('Hint') +
     '</span>'
+  if (multiple) $('shortcuts').innerHTML += '<span><kbd>⌫</kbd> ' + t('Undo') + '</span>'
 }
 function showHint() {
-  if (finished || hint) return
-  hint = true
+  if (finished || !q.steps[guessed.length] || hinted.has(guessed.length)) return
+  hinted.add(guessed.length)
   $('hint').disabled = true
   renderClue()
 }
 function renderClue() {
+  const c = q.steps[guessed.length].expected
   const clue =
     mode === 'model'
       ? t(models[current.model])
-      : q.targets
-          .map((i) => {
-            const c = current.chords[i]
-            return t('Chord {n} has {bass} in the bass and {count} distinct notes.', {
-              n: i + 1,
-              bass: pitch(c.bass),
-              count: c.names.length + Number(!!c.pedal && !c.names.includes(c.bass)),
-            })
-          })
-          .join(' ')
+      : t('Chord {n} has {bass} in the bass and {count} distinct notes.', {
+          n: q.targets[guessed.length] + 1,
+          bass: pitch(c.bass),
+          count: c.names.length + Number(!!c.pedal && !c.names.includes(c.bass)),
+        })
   $('clue').textContent = clue + '  ·  ' + t('Half XP')
   $('clue').hidden = false
 }
 function answer(index) {
-  if (finished || index >= q.answers.length) return
-  const skip = index === -1
-  const option = q.answers[index]
-  const model = mode === 'model'
-  if (!skip) {
-    guessed.push(model ? option : option.name)
-    if (!model && stage + 1 < q.targets.length) {
-      stage++
-      sequence()
-      $('instruction').textContent = t('Choose chord {n} of {total}', {
-        n: stage + 1,
-        total: q.targets.length,
-      })
-      if (current.chords.some((c) => c.key !== current.key))
-        $('instruction').textContent += ' · ' + keyName(q.expected.key)
-      return
-    }
+  const option = q.steps[guessed.length]?.answers[index]
+  if (finished || !option) return
+  guessed.push(option)
+  if (q.steps.length === 1) grade(false)
+  else {
+    task()
+    $('checkAnswers')?.focus({ preventScroll: true })
   }
+}
+function undo() {
+  if (finished || !guessed.length) return
+  guessed.pop()
+  task()
+}
+function grade(skip) {
+  if (finished || (!skip && guessed.length !== q.steps.length)) return
   finished = true
-  const correct =
-    !skip &&
-    (model ? option === q.expected : q.targets.every((i, j) => current.chords[i].name === guessed[j]))
+  const correct = !skip && q.steps.every((step, i) => step.expected === guessed[i])
   const result = {
     mode,
     id: current.id,
@@ -535,7 +540,7 @@ function answer(index) {
     model: current.model,
     targets: q.targets,
     correct,
-    hint,
+    hint: hinted.size > 0,
     skip,
     level: q.level,
   }
@@ -551,23 +556,28 @@ function answer(index) {
 }
 function renderFeedback(result) {
   const { correct, skip } = result
-  const model = mode === 'model'
-  const solution = model
-    ? patternName(current.model)
-    : q.targets.map((i) => analysis(current.chords[i])).join(' → ')
-  const guessLabels = model
-    ? guessed.map((name) => patternName(name))
-    : guessed.map((name) => analysis(q.answers.find((c) => c.name === name)))
-  const lead = correct
-    ? t('Correct!') + '  +' + result.points + ' XP'
-    : skip
-      ? t('Skipped · Solution')
-      : t('You chose {answer} · Solution', { answer: guessLabels.join(' → ') })
-  const status = correct ? 'success' : 'review'
-  $('feedback').className = status
-  $('feedback').innerHTML = `<div><strong>${icon(correct ? 'check' : 'music')} ${esc(lead)} · ${esc(
-    solution,
-  )}</strong>
+  let summary
+  const corrections = []
+  if (q.steps.length > 1 && !skip) {
+    q.steps.forEach(({ expected }, j) => {
+      if (guessed[j] !== expected)
+        corrections.push(`#${q.targets[j] + 1}  ${analysis(guessed[j])} → ${analysis(expected)}`)
+    })
+    const total = q.steps.length
+    summary = t('{n} of {total} correct', { n: total - corrections.length, total })
+    if (correct) summary += ' · +' + result.points + ' XP'
+  } else {
+    const label = mode === 'model' ? patternName : analysis
+    const lead = correct
+      ? t('Correct!') + '  +' + result.points + ' XP'
+      : skip
+        ? t('Skipped · Solution')
+        : t('You chose {answer} · Solution', { answer: label(guessed[0]) })
+    summary = lead + ' · ' + q.steps.map((step) => label(step.expected)).join(' → ')
+  }
+  $('feedback').className = correct ? 'success' : 'review'
+  $('feedback').innerHTML = `<div><strong>${icon(correct ? 'check' : 'music')} ${esc(summary)}</strong>
+    ${corrections.length ? '<p class="corrections">' + corrections.map((s) => '<span>' + esc(s) + '</span>').join('') + '</p>' : ''}
     <p>${esc(explanation(current))}</p></div>
     <button class="primary" id="next">${
       singleDoor ? t('Back to calendar') : results.length >= sessionSize ? t('See results') : t('Next puzzle')
@@ -630,7 +640,8 @@ function reset(piece) {
 }
 
 $('hint').onclick = showHint
-$('skip').onclick = () => answer(-1)
+$('skip').onclick = () => grade(true)
+$('undo').onclick = undo
 $('notation').onchange = () => {
   settings.notation = $('notation').value
   save('settings', settings)
@@ -666,26 +677,43 @@ modal.onclick = (e) => {
     if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) modal.close()
   }
 }
+function difficultyOptions() {
+  const length = view === 'practice' && current ? current.chords.length : 0
+  const amounts = ['', 'One missing chord', 'About a third hidden', 'About two thirds hidden', 'All chords hidden']
+  return levels.slice(0, maxLevel[mode] + 1).map((label, i) => {
+    const active = setting() === i
+    const button = `<button data-level="${i}" aria-pressed="${active}">${t(label)}`
+    if (mode === 'model') return button + '</button>'
+    const count = i && gapCount(length || 8, i)
+    const detail = !i
+      ? t('Follows your progress')
+      : length
+        ? t('{n} of {total} hidden', { n: count, total: length })
+        : t(amounts[i])
+    const preview = i
+      ? Array.from({ length: length || 8 }, (_, j) => `<i class="${j < count ? 'missing' : ''}"></i>`).join('')
+      : icon('adaptive', 17)
+    return button + `<span aria-hidden="true">${preview}</span><small>${detail}</small></button>`
+  }).join('')
+}
 function preferences() {
   dialog(
     t('Practice settings'),
-    `<h3>${t('Difficulty')}</h3><div class="options">${levels
-      .map(
-        (label, i) =>
-          `<button data-level="${i}" aria-pressed="${settings.difficulty == i}">${t(label)}</button>`,
-      )
-      .join('')}</div>
-    <p>${t(
-      'Adaptive starts with one missing chord. Three unassisted wins unlock a harder level. Mistakes bring easier puzzles back. Advanced rounds can hide two chords. In pattern exercises, the bass clues disappear after Foundation.',
-    )}</p>
+    `<h3>${t('Difficulty')}</h3>
+    <div class="options ${mode === 'chord' ? 'gapLevels' : ''}">${difficultyOptions()}</div>
+    <p>${t('Adaptive raises the level after three unassisted wins. Mistakes bring easier puzzles back.')}
+    ${mode === 'model' ? t('Only Foundation shows the bass clues.') : t('Full analysis starts with every chord blank.')}</p>
     <label class="check"><input type="checkbox" id="showNames" ${settings.names ? 'checked' : ''}> ${t(
       'Show chord names under the analysis',
     )}</label>
     <hr><h3>${t('How to play')}</h3><p>${t(
-      'Play the excerpt, then choose the missing harmony or the pattern you hear. Tap a chord in the progression to hear it alone. For two gaps, fill the highlighted one first.',
+      mode === 'model'
+        ? 'Play the excerpt and choose the pattern you hear. Tap a chord to hear it alone.'
+        : 'Tap any chord to hear it. Fill the highlighted gap. For several gaps, use Undo to revise your choices before checking them.',
     )}</p>
     <p>${t(
-      'Earn 20, 30 or 40 XP per puzzle. Hints halve the reward. A miss or skip breaks your streak. Progress is saved in this browser.',
+      'Solve a puzzle for {min}–{max} XP. Hints halve the reward. A miss or skip breaks your streak. Progress is saved in this browser.',
+      { min: 20, max: (maxLevel[mode] + 1) * 10 },
     )}</p>
     <p class="small">${t(
       'Salamander Grand Piano by',
@@ -1001,7 +1029,7 @@ function progress() {
     </div><h2>${t('Adaptive levels')}</h2>${Object.keys(modeLabel)
       .map(
         (m) => `<p class="row"><b>${t(modeLabel[m])}</b>
-      <span class="score">${t(levels[levelFor(stats, m, 0)])}</span><progress max="9" value="${
+      <span class="score">${t(levels[levelFor(stats, m, 0)])}</span><progress max="${skillLimit(m) + 1}" value="${
         1 + stats.skill[m]
       }" aria-label="${t(modeLabel[m])}"></progress></p>`,
       )
@@ -1039,10 +1067,7 @@ function translatePractice() {
   else if (finished) {
     sequence()
     renderFeedback(results.at(-1))
-  } else {
-    task()
-    if (hint) renderClue()
-  }
+  } else task()
   refreshPlayer()
 }
 for (const button of document.querySelectorAll('[data-lang]'))
@@ -1135,8 +1160,13 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'Space') {
     e.preventDefault()
     $('play').click()
-  } else if (e.key === 'Enter' && finished && !e.target.closest('button,a')) next()
-  else if (e.key.toLowerCase() === 'h') showHint()
+  } else if (e.key === 'Backspace' && !finished && guessed.length) {
+    e.preventDefault()
+    undo()
+  } else if (e.key === 'Enter' && !e.target.closest('button,a')) {
+    if (finished) next()
+    else if (guessed.length === q.steps.length) grade(false)
+  } else if (e.key.toLowerCase() === 'h') showHint()
   else if (/^[1-4]$/.test(e.key)) answer(Number(e.key) - 1)
 })
 try {

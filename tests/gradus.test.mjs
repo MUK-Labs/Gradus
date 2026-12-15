@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { Readable } from 'node:stream'
 import { readPack, pack, prepare, harmony, models } from '../src/music.mjs'
 import { score } from '../src/audio.mjs'
-import { puzzle, levelFor, newStats, record, pick, modeFromURL, modeURL, practiceMode } from '../src/game.mjs'
+import { puzzle, gapCount, levelFor, newStats, record, pick, modeFromURL, modeURL, practiceMode } from '../src/game.mjs'
 import { convert, records } from '../tools/hooktheory.mjs'
 
 const data = JSON.parse(readFileSync(new URL('../data/repertoire.json', import.meta.url)))
@@ -74,32 +74,43 @@ test('K. 282 retains tonicization, durations and accidentals in E-flat', () => {
   assert.equal(harmony('G minor', 'iiø4/2').name, 'Aø7/G')
   assert.equal(harmony('G minor', 'V7').figures, 'D 7/♯3')
 })
-test('all gap pairs have four distinct and answerable options across available notations', () => {
+test('gaps scale with the passage and full analysis clears every chord', () => {
+  for (const [size, counts] of [[3, [1, 1, 2, 3]], [4, [1, 2, 3, 4]], [8, [1, 3, 6, 8]], [16, [1, 6, 11, 16]]]) {
+    assert.deepEqual([1, 2, 3, 4].map((level) => gapCount(size, level)), counts)
+  }
+  const p = { ...library[0], targets: [2] }
+  for (const level of [1, 2, 3, 4]) {
+    const q = puzzle(p, 'chord', level, 'roman')
+    assert.ok(q.targets.includes(2))
+    assert.equal(q.targets.length, level)
+    if (level === 4) assert.deepEqual(q.targets, [0, 1, 2, 3])
+    const retry = puzzle(p, 'chord', level, 'roman', false, q.targets)
+    assert.deepEqual(retry.targets, q.targets)
+    assert.deepEqual(retry.steps.map((s) => s.expected), q.targets.map((i) => p.chords[i]))
+  }
+})
+test('every gap has four distinct and answerable options across available notations', () => {
   for (const p of library) {
     for (const n of score(p)) {
       assert.ok(n.time >= 0 && n.length > 0 && n.time + n.length <= p.length + 0.001)
       assert.ok(Number.isInteger(n.midi))
     }
-    const idx = p.targets || p.chords.map((_, i) => i).slice(1, -1)
-    for (const i of idx)
-      for (const j of idx) {
-        const targets = i === j ? [i] : [i, j]
-        const q = puzzle(p, 'chord', 3, 'roman', false, targets)
-        assert.equal(q.answers.length, 4)
-        for (const k of ['roman', 'figures', 'name', 'function']) {
-          assert.ok(
-            q.answers.every((c) => c[k]),
-            p.id + ' ' + k,
-          )
-          const labels = new Set(q.answers.map((c) => c[k]))
-          assert.equal(labels.size, 4, p.id + ' ' + k)
-          for (const target of targets) assert.ok(labels.has(p.chords[target][k]))
-        }
+    const { steps } = puzzle(p, 'chord', 4, 'roman')
+    assert.equal(steps.length, p.chords.length)
+    for (const [i, step] of steps.entries()) {
+      assert.equal(step.expected, p.chords[i])
+      assert.equal(step.answers.length, 4)
+      for (const k of ['roman', 'figures', 'name', 'function']) {
+        assert.ok(step.answers.every((c) => c[k]), p.id + ' ' + k)
+        const labels = new Set(step.answers.map((c) => c[k]))
+        assert.equal(labels.size, 4, p.id + ' ' + k)
+        assert.ok(labels.has(p.chords[i][k]))
       }
+    }
     if (p.model) {
-      const q = puzzle(p, 'model', 1, 'roman')
-      assert.ok(q.answers.includes(p.model))
-      assert.equal(q.expected, p.model)
+      const { steps: [step] } = puzzle(p, 'model', 1, 'roman')
+      assert.ok(step.answers.includes(p.model))
+      assert.equal(step.expected, p.model)
     }
   }
 })
@@ -119,7 +130,14 @@ test('adaptive skill is per mode, bounded, and independent from fixed-level sess
   for (let i = 0; i < 30; i++) record(stats, win, false)
   assert.equal(stats.skill.chord, 1)
   for (let i = 0; i < 30; i++) record(stats, win, true)
-  assert.equal(levelFor(stats, 'chord', 0), 3)
+  assert.equal(levelFor(stats, 'chord', 0), 4)
+  assert.equal(levelFor(stats, 'model', 4), 3)
+  assert.equal(stats.skill.chord, 11)
+  assert.equal(record(stats, { ...win, level: 4 }, false), 50)
+  assert.equal(record(stats, { ...win, level: 4, hint: true }, true), 25)
+  for (let i = 0; i < 10; i++) record(stats, { ...win, mode: 'model' }, true)
+  assert.equal(stats.skill.model, 8)
+  assert.equal(levelFor(stats, 'model', 0), 3)
   assert.equal(stats.history.length, 50)
   for (const mode of ['chord', 'model']) {
     const next = pick(library, mode, 1, stats.history, ['bwv846'])

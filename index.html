@@ -128,8 +128,9 @@
           <div id="sequence" aria-label="Chord progression"></div>
           <div id="answerBlock">
             <div class="answerBar">
-              <div class="eyebrow" id="instruction" data-i18n>Choose a chord</div>
+              <div class="eyebrow" id="instruction" aria-live="polite" data-i18n>Choose a chord</div>
               <div class="line"></div>
+              <button id="undo" class="plain" hidden data-i18n>Undo</button>
               <label class="notation" id="notationLabel"
                 ><span id="notationText"></span>
                 <select id="notation" aria-label="Analysis notation">
