@@ -1,5 +1,6 @@
 // Translate editorial descriptions. Keep original song titles and attributions.
 const titles = {
+  'Trio Sonata': 'Triosonate',
   'Prelude in C Major': 'Präludium in C-Dur',
   'Prelude in C Minor': 'Präludium in c-Moll',
   'The Art of Fugue': 'Die Kunst der Fuge',

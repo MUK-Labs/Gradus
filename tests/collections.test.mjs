@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { pack, readPack, prepare } from '../src/music.mjs'
+import { pack, readPack, prepare, parseKey } from '../src/music.mjs'
 import { score } from '../src/audio.mjs'
-import { puzzle } from '../src/game.mjs'
+import { puzzle, riepel, pick } from '../src/game.mjs'
 import { indexSongs, searchSongs, materialize } from '../src/songs.mjs'
 import { findWindow } from '../tools/hooktheory.mjs'
 
@@ -15,7 +15,8 @@ const [core, expansion, romantic, bach, chorales] = [
   'bach',
   'chorales',
 ].map((name) => readPack(data(name)))
-const library = [...core, ...expansion, ...romantic, ...bach, ...chorales]
+const patterns = readPack(data('patterns'))
+const library = [...core, ...expansion, ...romantic, ...bach, ...chorales, ...patterns]
 const links = data('song-index')
 const { available, entries } = indexSongs(expansion, data('sheetsage'), links)
 
@@ -46,6 +47,86 @@ test('the repertoire round-trips with 24 timed performances and modulating exerc
   assert.equal(new Set(timed.map(({ recording: r }) => [r.youtube, r.start, r.end].join('/'))).size, 24)
   assert.ok(timed.some((p) => p.chords.some((c) => c.key !== p.key)))
   for (const piece of library) for (const level of [1, 2, 3]) checkPuzzle(piece, level)
+})
+
+test('pattern choices stay playable with four keys and the Riepel set compares all three models', () => {
+  const examples = library.filter((p) => p.model)
+  assert.equal(examples.length, 80)
+  assert.equal(patterns.length, 67)
+  assert.equal(patterns.filter((p) => riepel.includes(p.model)).length, 40)
+  for (const p of examples) {
+    for (const focus of riepel.includes(p.model) ? [[], riepel] : [[]]) {
+      const { answers, expected } = puzzle(p, 'model', 2, 'roman', false, undefined, [], focus)
+      assert.equal(answers.length, 4)
+      assert.equal(new Set(answers).size, 4)
+      assert.equal(expected, p.model)
+      for (const name of [expected, ...focus]) assert.ok(answers.includes(name))
+    }
+  }
+  const history = examples.slice(0, 10).map(({ id, model }) => ({ id, model, mode: 'model' }))
+  const next = pick(examples, 'model', 3, history, [])
+  assert.ok(!history.some((h) => h.id === next.id))
+})
+
+test('the annotated score, reduction and isolated bass share a timeline and source credit', () => {
+  for (const p of patterns) {
+    assert.match(p.source.url, /^https:\/\/github.com\/DCMLab\/.+#L\d+-L\d+$/)
+    assert.equal(p.source.license, 'https://creativecommons.org/licenses/by-nc-sa/4.0/')
+    assert.ok(p.source.annotators.length)
+    const notes = score(p, 'score')
+    assert.equal(notes.length, p.scoreNotes.length)
+    const bass = score(p, 'bass')
+    assert.equal(bass.length, p.chords.length)
+    for (const [i, c] of p.chords.entries()) {
+      assert.equal(bass[i].midi, c.notes[0])
+      assert.equal(bass[i].time, c.start)
+      assert.ok(notes.some((n) => n.time < c.start + c.duration - 1e-6 && n.time + n.length > c.start), p.id)
+    }
+    for (const n of [...notes, ...score(p), ...bass]) {
+      assert.ok(n.time >= 0 && n.length > 0 && n.time + n.length <= p.length + 1e-6, p.id)
+    }
+  }
+  for (const n of [[0, 0, 60], [0, 1, 200], [1, 500, 60], [-1, 1, 60]]) {
+    assert.throws(() => prepare({ ...patterns[0], scoreNotes: [n] }))
+  }
+})
+
+test('the piano reductions make the defining outer voices audible', () => {
+  for (const p of patterns) {
+    const { tonic } = parseKey(p.key)
+    const bass = p.chords.map((c) => (c.notes[0] - tonic) % 12)
+    const top = p.chords.map((c) => (c.notes.at(-1) - tonic) % 12)
+    if (p.model === 'Ponte') {
+      assert.ok(bass.slice(0, -1).every((n) => n === 7))
+      assert.notEqual(bass.at(-1), 7)
+    }
+    if (p.model === 'Fonte') {
+      assert.deepEqual([p.chords[1].pcs[0], p.chords[3].pcs[0]], [(tonic + 2) % 12, tonic])
+    }
+    if (p.model === 'Monte') {
+      // Include a cadential six-four on V as an arrival on the dominant bass.
+      const goals = []
+      for (let i = 1; i < p.chords.length; i += 2) {
+        const c = p.chords[i]
+        if (p.chords[i - 1].roman === 'V7' && i > 1) break // closing V7–I
+        goals.push((c.roman === 'I6/4' ? c.notes[0] : c.pcs[0]) % 12)
+      }
+      assert.ok(new Set(goals).size >= 2, p.id)
+      for (let i = 1; i < goals.length; i++)
+        assert.ok([0, 1, 2].includes((goals[i] - goals[i - 1] + 12) % 12), p.id)
+    }
+    if (p.model === 'Quiescenza') {
+      assert.ok(bass.every((n) => n === 0))
+      assert.deepEqual(top.slice(-4), [10, 9, 11, 0])
+    }
+    if (p.model === 'Prinner') assert.deepEqual(top, top.length === 4 ? [9, 7, 5, 4] : [9, 7, 5, 5, 4])
+    if (p.model === 'Meyer') assert.deepEqual(top, [0, 11, 5, 4])
+    if (p.model === 'Lamentobass') assert.deepEqual(bass, [0, 10, 8, 7])
+    if (p.model === '5–6-Konsekutive') {
+      assert.deepEqual(bass, [0, 0, 2, 2, 4, 4])
+      assert.deepEqual(top, [7, 9, 9, 11, 11, 0])
+    }
+  }
 })
 
 test('SATB parts reproduce the four onsets and can play independently', () => {

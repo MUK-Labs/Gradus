@@ -16,7 +16,7 @@ import {
 import { staff } from './staff.mjs'
 import { indexSongs, materialize, songView } from './songs.mjs'
 import { models, readPack, pack } from './music.mjs'
-import { newStats, levelFor, record, pick, puzzle, modeFromURL, modeURL, practiceMode } from './game.mjs'
+import { newStats, levelFor, record, pick, puzzle, modeFromURL, modeURL, practiceMode, riepel } from './game.mjs'
 import { pause, audition, setPlayer, refreshPlayer } from './player.mjs'
 import { icon } from './icons.mjs'
 
@@ -99,6 +99,8 @@ let collection = 'classical',
 let groups = {}
 const groupNames = {
   classical: 'Classical mix',
+  riepel: 'Riepel',
+  patterns: 'Pattern studies',
   expansion: 'Classical expansion',
   bach: 'Bach chorales',
   satb: 'Bach · Coursework-G',
@@ -135,9 +137,14 @@ function practiceGroup(group, first, requested = mode) {
   reset(first)
 }
 function chooseCollection() {
-  const sets = ['classical', 'expansion', 'bach', 'satb', 'recordings', 'romantic', 'hooktheory', 'imported']
+  const sets = [
+    'classical', 'riepel', 'patterns', 'expansion', 'bach',
+    'satb', 'recordings', 'romantic', 'hooktheory', 'imported',
+  ]
   const descriptions = [
     'Classical repertoire and studies',
+    'Monte, Fonte, Ponte',
+    'Corelli, Mozart and Beethoven · score and reduction',
     '20 selected Sheet Sage passages',
     '100 BCMH reductions and 12 complete voice excerpts',
     'All four voices with passing notes',
@@ -177,6 +184,8 @@ function chooseCollection() {
   for (const b of modal.querySelectorAll('[data-set]'))
     b.onclick = () => {
       modal.close()
+      if (['riepel', 'patterns'].includes(b.dataset.set))
+        history.replaceState(null, '', modeURL(location.href, 'model'))
       const hash = '#practice/' + b.dataset.set
       if (location.hash === hash) route()
       else location.hash = hash
@@ -301,6 +310,8 @@ function begin(piece) {
   current = materialize(current)
   if (collection === 'song' && location.hash.startsWith('#song/'))
     history.replaceState(null, '', '#song/' + current.id)
+  const prefix = '#practice/' + collection + '/'
+  if (location.hash.startsWith(prefix)) history.replaceState(null, '', prefix + current.id)
   let notation = current.chords.some((c) => !c[settings.notation]) ? 'roman' : settings.notation
   const last = results.at(-1)
   q = puzzle(
@@ -311,6 +322,7 @@ function begin(piece) {
     fresh,
     retry?.targets,
     last?.id === current.id ? last.targets : [],
+    collection === 'riepel' ? riepel : [],
   )
   stage = 0
   hint = false
@@ -334,7 +346,7 @@ function begin(piece) {
   $('notationText').textContent = t(labels[notation])
   $('notationLabel').hidden = mode === 'model'
   counters()
-  setPlayer(current)
+  setPlayer(current, mode === 'model' && q.level > 1 ? 'score' : 'all')
   task()
   if (current.recording && ['recordings', 'romantic'].includes(collection)) listen(false)
 }
@@ -703,15 +715,17 @@ function details(p) {
     pieceTitle(p),
     `<h3>${esc(composerName(p))}</h3><p>${esc(workName(p))} · ${esc(keyName(p.key))} · ${p.bpm} BPM</p>
     <p>${
-      p.texture === 'satb'
-        ? t('The staves show the four pitches at each chord onset. Select a voice to hear its line.') +
-          ' ' +
-          (p.parts
-            ? t('The piano also plays the moving notes between these attacks.')
-            : t('This is a four-part harmonic reduction.'))
-        : p.texture === 'prelude'
-          ? t('The piano plays the arpeggios of the opening four bars.')
-          : t('The piano plays a harmonic reduction. The original rhythm and texture may differ.')
+      p.scoreNotes
+        ? t('Compare the score on piano with the harmonic reduction or its bass line. The key shown is local.')
+        : p.texture === 'satb'
+          ? t('The staves show the four pitches at each chord onset. Select a voice to hear its line.') +
+            ' ' +
+            (p.parts
+              ? t('The piano also plays the moving notes between these attacks.')
+              : t('This is a four-part harmonic reduction.'))
+          : p.texture === 'prelude'
+            ? t('The piano plays the arpeggios of the opening four bars.')
+            : t('The piano plays a harmonic reduction. The original rhythm and texture may differ.')
     }</p>
     ${
       r
@@ -761,6 +775,13 @@ function details(p) {
     }
     ${s?.encoding ? '<p class="small">' + t('Score') + ' · ' + esc(s.encoding) + '</p>' : ''}
     ${
+      s?.license === 'https://creativecommons.org/licenses/by-nc-sa/4.0/' && Array.isArray(s.annotators)
+        ? '<p class="small">' + t('Adapted from annotations by') + ' ' + esc(s.annotators.join(', ')) +
+          '. ' + t('Piano reduction and pattern analysis by Gradus.') +
+          ' <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a></p>'
+        : ''
+    }
+    ${
       p.texture === 'satb'
         ? '<p class="small"><a href="https://themusicarcade.com/chorale-ears.html" target="_blank" rel="noopener">' +
           t('Explore The Music Arcade’s Chorale Ear Trainer') +
@@ -787,7 +808,7 @@ function repertoire(filters = {}) {
     <button id="download">${icon('download', 17)} Export</button></div></div>
     <div class="filters">
     <select id="subset" aria-label="${t('Collection')}"><option value="">${t('All collections')}</option>
-    ${['expansion', 'bach', 'satb', 'recordings', 'romantic', 'imported']
+    ${['riepel', 'patterns', 'expansion', 'bach', 'satb', 'recordings', 'romantic', 'imported']
       .filter((g) => groups[g]?.length)
       .map((g) => '<option value="' + g + '">' + t(groupNames[g]) + '</option>')
       .join('')}</select>
@@ -801,7 +822,10 @@ function repertoire(filters = {}) {
       .join('')}</select>
     <select id="type" aria-label="${t('Exercise type')}"><option value="chord">${t(
       'Missing chords',
-    )}</option><option value="model">${t('Patterns')}</option></select></div>
+    )}</option><option value="model">${t('Patterns')}</option>
+    <optgroup label="${t('Patterns')}">${Object.keys(models)
+      .map((name) => `<option value="${name}">${patternName(name)}</option>`)
+      .join('')}</optgroup></select></div>
     <div class="repertoireLinks"><a href="#songs">${icon('search', 16)} ${t(
       'Search HookTheory',
     )}</a><button class="plain" id="practiceFiltered">${t('Practice selection')} ${icon(
@@ -819,12 +843,13 @@ function repertoire(filters = {}) {
   function list() {
     const search = $('search').value.toLowerCase().trim()
     const period = $('period').value
-    const type = $('type').value
+    const filter = $('type').value
+    const type = filter === 'chord' ? 'chord' : 'model'
     const subset = $('subset').value
     const matches = (subset ? groups[subset] : repertoirePieces).filter(
       (p) =>
         (!period || p.period === period) &&
-        (type === 'chord' || p.model) &&
+        (type === 'chord' || (p.model && (filter === 'model' || p.model === filter))) &&
         [
           p.title,
           p.composer,
@@ -870,8 +895,13 @@ function repertoire(filters = {}) {
         const item = matches[btn.dataset.start]
         const group =
           subset || (imported.includes(item) ? 'imported' : item.texture === 'satb' ? 'bach' : 'classical')
-        practiceGroup(group, item, type)
-        location.hash = 'practice'
+        if (groups.patterns.includes(item)) {
+          history.replaceState(null, '', modeURL(location.href, type))
+          location.hash = 'practice/' + group + '/' + item.id
+        } else {
+          practiceGroup(group, item, type)
+          location.hash = 'practice'
+        }
       }
     for (const btn of document.querySelectorAll('[data-detail]'))
       btn.onclick = () => details(matches[btn.dataset.detail])
@@ -1019,7 +1049,7 @@ async function route() {
   if (view === 'practice' && location.hash !== '#practice') closeVideo()
   const pages = ['practice', 'repertoire', 'songs', 'progress']
   const [path, params] = location.hash.slice(1).split('?')
-  const [page, set] = path.split('/')
+  const [page, set, id] = path.split('/')
   view = pages.includes(page) ? page : 'practice'
   for (const name of pages) $(name).hidden = name !== view
   for (const link of document.querySelectorAll('nav a')) {
@@ -1052,11 +1082,15 @@ async function route() {
         requested,
       )
     } else if (view === 'practice' && set && Object.hasOwn(groups, set) && groups[set]?.length) {
-      practiceGroup(set, undefined, requested)
+      const first = id && groups[set].find((piece) => piece.id === id)
+      practiceGroup(set, first, requested)
     } else if (view === 'practice' && (!current || mode !== requested)) {
       practiceGroup('classical', undefined, requested)
     }
-    if (view === 'repertoire') repertoire()
+    if (view === 'repertoire') {
+      const pattern = new URLSearchParams(params).get('pattern')
+      repertoire(Object.hasOwn(models, pattern) ? { type: pattern } : {})
+    }
     if (view === 'progress') progress()
   } catch (e) {
     if (token !== generation) return
@@ -1089,16 +1123,20 @@ document.addEventListener('keydown', (e) => {
   else if (/^[1-4]$/.test(e.key)) answer(Number(e.key) - 1)
 })
 try {
-  const [core, expansion, romantic, bc, satb] = await Promise.all(
-    ['repertoire', 'expansion', 'romantic', 'bach', 'chorales'].map(async (name) =>
+  const [core, expansion, romantic, bc, satb, patterns] = await Promise.all(
+    ['repertoire', 'expansion', 'romantic', 'bach', 'chorales', 'patterns'].map(async (name) =>
       readPack(await fetchData(name)),
     ),
   )
   const bach = [...satb, ...bc]
   const recordings = [...core.filter((p) => p.recording), ...romantic]
-  pieces = [...core, ...expansion, ...romantic, ...satb]
+  pieces = [...core, ...expansion, ...romantic, ...satb, ...patterns]
   library = [...pieces, ...bc]
-  groups = { classical: pieces, expansion, romantic, recordings, bach, satb, imported }
+  groups = {
+    classical: pieces,
+    riepel: patterns.filter((p) => riepel.includes(p.model)),
+    patterns, expansion, romantic, recordings, bach, satb, imported,
+  }
   // A direct link only needs the selected passage. Avoid rendering audio for a hidden puzzle.
   counters()
   window.addEventListener('hashchange', route)

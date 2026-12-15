@@ -2,7 +2,7 @@
 
 [Play Gradus](https://muk-labs.github.io/Gradus/) · [Song search](https://muk-labs.github.io/Gradus/#songs) · [Repertoire](https://muk-labs.github.io/Gradus/#repertoire) · [📝 ToDo](https://trello.com/c/nJwmxiqA)
 
-An ear trainer for tonal harmony. Start the player and listen for the missing chord, or choose **Patterns** (**Satzmodelle**) to identify a Fonte, Monte, Romanesca or a sequence of falling fifths (Quintfallsequenz). Switch between Roman numerals (Stufen), harmonic functions and figured bass. Select a chord in the timeline to hear it by itself.
+An ear trainer for tonal harmony. Start the player and listen for the missing chord, or choose **Patterns** (**Satzmodelle**) for 80 exercises across ten patterns. Switch between Roman numerals (Stufen), harmonic functions and figured bass. Select a chord in the timeline to hear it by itself.
 
 Choose **EN** or **DE** in the header to change languages during a session. Gradus starts in your browser’s language when supported and remembers your choice on this device. Share an [English](https://muk-labs.github.io/Gradus/?lang=en) or [German](https://muk-labs.github.io/Gradus/?lang=de) link to set the language explicitly. German uses H for B natural and B for B flat. The underlying data uses international note names in both languages.
 
@@ -10,12 +10,32 @@ Open [Akkorde](https://muk-labs.github.io/Gradus/?mode=akkorde) for missing chor
 
 ## Choose a collection
 
-The collection menu above the player switches between practice sets. **Repertoire** lets you filter the 167 built-in excerpts and practice a selection. The sets overlap.
+The collection menu above the player switches between practice sets. **Repertoire** lets you filter the 234 built-in excerpts and practice a selection. The sets overlap.
 
-- [Classical mix](https://muk-labs.github.io/Gradus/#practice/classical) starts with 14 repertoire excerpts and nine studies, plus the 20-piece [classical expansion](https://muk-labs.github.io/Gradus/#practice/expansion), 12 Romantic excerpts and 12 Bach excerpts with independent voices.
+- [Classical mix](https://muk-labs.github.io/Gradus/#practice/classical) starts with 14 repertoire excerpts and nine studies, plus the 20-piece [classical expansion](https://muk-labs.github.io/Gradus/#practice/expansion), 12 Romantic excerpts, 12 Bach excerpts with independent voices and the 67 [Pattern studies](https://muk-labs.github.io/Gradus/?mode=satzmodelle#practice/patterns).
+- [Riepel](https://muk-labs.github.io/Gradus/?mode=satzmodelle#practice/riepel) compares Monte, Fonte and Ponte in 40 of the pattern studies. The three names are always among the choices.
 - [Bach chorales](https://muk-labs.github.io/Gradus/#practice/bach) includes 100 four-part reductions and the 12 [Coursework-G excerpts](https://muk-labs.github.io/Gradus/#practice/satb). The staves show the four pitches at each chord onset. Play the full texture or isolate soprano, alto, tenor or bass. The 12 course excerpts also play the notes between chord changes.
 - [YouTube excerpts](https://muk-labs.github.io/Gradus/#practice/recordings) opens a timed performance alongside each of 12 Classical and 12 [Romantic listening](https://muk-labs.github.io/Gradus/#practice/romantic) examples from Coursework-G. Start the video to hear the performance. **Replay excerpt** returns to the selected window. The piano button plays a separate reduction with its own timeline. Video timing is approximate and access depends on YouTube and the uploader.
 - [Song search](https://muk-labs.github.io/Gradus/#songs?q=Four%20Seasons) looks up titles, artists and composers. Choose a passage and select **Generate puzzle** or press Enter for the first playable result. Try [Vivaldi’s Winter](https://muk-labs.github.io/Gradus/#song/ht-yvmrqLGvoOW). The URL identifies the passage and a new playthrough can move the gap. A session stays with that song. [HookTheory practice](https://muk-labs.github.io/Gradus/#practice/hooktheory) draws from the full playable catalogue.
+
+## Listening for Satzmodelle
+
+Start with the [Riepel set](https://muk-labs.github.io/Gradus/?lang=de&mode=satzmodelle#practice/riepel). Try singing just the arrival notes. Do they climb, descend or keep circling the dominant?
+
+| Pattern | Exercises in the full mix | Try listening for |
+| --- | ---: | --- |
+| [Monte](https://muk-labs.github.io/Gradus/?mode=satzmodelle#repertoire?pattern=Monte) | 14 | Each pair reaches a higher goal. [Beethoven, Op. 59 No. 1, II, bars 412–415](https://muk-labs.github.io/Gradus/?mode=satzmodelle#practice/riepel/dcml-n07op59-1-02-412) climbs through five. |
+| [Fonte](https://muk-labs.github.io/Gradus/?mode=satzmodelle#repertoire?pattern=Fonte) | 18 | A resolution repeated one step lower. Try [Mozart, K. 281, III, upbeat to bar 2](https://muk-labs.github.io/Gradus/?mode=satzmodelle#practice/riepel/dcml-k281-3-0). |
+| [Ponte](https://muk-labs.github.io/Gradus/?mode=satzmodelle#repertoire?pattern=Ponte) | 12 | A dominant pedal delays a return. Try [Mozart, K. 282, II, bars 55–61](https://muk-labs.github.io/Gradus/?mode=satzmodelle#practice/riepel/dcml-k282-2-55). |
+| Romanesca | 8 | Paired chords above a leaping or stepwise descending bass. |
+| Falling fifths · Quintfallsequenz | 7 | The roots fall by successive diatonic fifths. |
+| Prinner | 6 | Upper degrees 6–5–4–3 against bass degrees 4–3–2–1. |
+| Meyer | 3 | Two upper-voice descents, 1–7 and 4–3. |
+| Quiescenza | 4 | ♭7–6 and ♮7–1 above a tonic pedal. |
+| Lament bass · Lamentobass | 4 | A minor-mode descent from tonic to dominant. |
+| Rising 5–6 · 5–6-Konsekutive | 4 | The fifth above each rising bass step moves to a sixth. |
+
+In [Repertoire](https://muk-labs.github.io/Gradus/?mode=satzmodelle#repertoire), use the exercise menu to select one pattern. Open an excerpt to copy its address or choose **Practice selection** to work through the matches. All 67 new passages offer three perspectives on the same timeline. **Score** plays the written notes on the piano, **Reduction** brings out the harmonic motion and **Bass** isolates the reduction’s lowest line. Foundation starts on the reduction. Higher pattern levels start on the score. The label shows the local key, and the information button links to the source bars.
 
 ## Practice
 
@@ -60,7 +80,8 @@ Each event is a chord with a duration in beats. Its onset is the sum of precedin
 - Roman numerals encode quality and inversion. Examples include `ii4/2`, `V6/5`, `iiø7`, `IVmaj7` and `V4/2/ii`. Minor degrees use natural minor, with the raised leading tone in diminished vii chords. Letter names use international spelling. Functions are contextual readings. Supply `function` for ambiguous chords. The app disables that display for incomplete analyses.
 - Optional `notes` are ascending MIDI pitches with the correct bass and all chord tones. The default is a block chord. The `waltz` texture splits bass and upper voices. The `prelude` texture requires five notes per event.
 - For `texture` set to `satb`, supply four MIDI pitches in each event’s `voices` array in soprano, alto, tenor, bass order. For independent rhythms use a piece-level `parts` array instead. Each of the four parts contains consecutive `[startBeat, durationBeats, midiPitch]` triples covering the whole excerpt. See [the reductions](data/bach.json) and [the moving parts](data/chorales.json).
-- The [Romantic examples](data/romantic.json) include selected augmented-sixth and open-fifth spellings and use `pedal: true` for a tonic pedal under the upper harmony.
+- The [Romantic examples](data/romantic.json) include selected augmented-sixth and open-fifth spellings and use `pedal: true` for a tonic pedal under the upper harmony. Use `pedal: "V"` for a dominant pedal.
+- The [pattern studies](data/patterns.json) include optional `scoreNotes` with up to 512 overlapping `[startBeat, durationBeats, midiPitch]` triples within the chord timeline, using MIDI 21–108. This is separate from the SATB format. The chord events contain the reduction. Optional `explanationDe` provides the German listening note.
 - Optional `targets` lists zero-based gap candidates. The default is the interior chords. Set `model` to a supported pattern to include the excerpt in **Patterns**. Optional `source` and `recording` objects carry attribution and a YouTube window in seconds. No performance audio is embedded in the JSON.
 
 ## HookTheory
@@ -101,6 +122,23 @@ node --test tests/*.mjs
 ## Credits
 
 Gradus by [Adrian Artacho](https://muk.ac.at/studienangebot/lehrende/details/adrian-artacho.html) · [MUK – Music and Arts University of the City of Vienna](https://muk.ac.at/en/)
+
+### Sources for the pattern studies
+
+The [67 excerpts](data/patterns.json) and their exports adapt four Digital and Cognitive Musicology Lab corpora under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Keep the source, credit, changes and license with each excerpt. Each entry names its annotators and links to the harmony rows for the selected passage.
+
+- 29 passages from [Mozart’s piano sonatas](https://github.com/DCMLab/mozart_piano_sonatas), [Hentschel, Neuwirth & Rohrmeier (2021)](https://doi.org/10.5334/tismir.63).
+- 14 from [Beethoven’s piano sonatas](https://github.com/DCMLab/beethoven_piano_sonatas), [Hentschel et al. (2024)](https://doi.org/10.18061/emr.v18i1.8903).
+- 11 from [Beethoven’s string quartets](https://github.com/DCMLab/ABC), [Neuwirth et al. (2018)](https://doi.org/10.3389/fdigh.2018.00016).
+- 13 from [Corelli’s trio sonatas](https://github.com/DCMLab/corelli), [Hentschel et al. (2021)](https://doi.org/10.5281/zenodo.5624417). The corpus builds on CCARH and Craig Sapp’s KernScores, with editing by Tunescribers and DCML.
+
+The source corpora supply notes and harmony labels. Gradus selected passages by searching harmonic progressions and pedal spans, then checking the relevant lines and local keys. The pattern labels, practice tempos, piano voicings and listening notes are Gradus interpretations. Monte and Fonte include sequential variants outside the opening of a second reprise. Ponte includes extended dominant preparations of a return or a new theme. Some passages admit more than one reading.
+
+Score playback clips notes at excerpt boundaries, joins ties, combines unisons and omits grace notes, dynamics and instrumental timbres. The reduction simplifies suspensions and inversions above pedals. The source fields `startQuarter` and `endQuarter` refer to the corpus timeline including all endings.
+
+For comparison see [Open Music Theory on Riepel’s continuation patterns](https://openmusictheory.github.io/schemataContinuationPatterns.html), [its outer-voice examples](https://openmusictheory.github.io/schemataSummary.html), [Quiescenza examples from Mozart](https://essaysonmusic.com/the-quiescenza-the-basics/) and [the rising 5–6 sequence](https://materialien.satzlehre-online.de/cheatsheet/movimenti/5-6-konsekutive/).
+
+### Other sources
 
 The [Bach Chorales Melody-Harmony Corpus](https://github.com/MusicCogCompLab/BCMH) is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [100 excerpts](data/bach.json) adapt the corpus reductions, based on KernScores encodings edited by Craig Stuart Sapp. Gradus selects continuous passages, checks the four pitches against the harmony, and normalizes keys, figures and durations.
 

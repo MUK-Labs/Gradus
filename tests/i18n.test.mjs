@@ -18,7 +18,7 @@ import { readPack, pack, models } from '../src/music.mjs'
 import { indexSongs, searchSongs, materialize } from '../src/songs.mjs'
 
 const data = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)))
-const groups = ['repertoire', 'expansion', 'bach', 'chorales', 'romantic'].map((n) => readPack(data(n)))
+const groups = ['repertoire', 'expansion', 'bach', 'chorales', 'romantic', 'patterns'].map((n) => readPack(data(n)))
 const pieces = groups.flat()
 test.afterEach(() => setLanguage('en'))
 

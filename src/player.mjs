@@ -7,6 +7,7 @@ const speed = () => Number($('speed').value)
 const time = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
 let audioMessage,
   piece,
+  track,
   loading,
   token = 0,
   offset = 0,
@@ -78,7 +79,7 @@ function draw(buffer) {
 function load() {
   $('waveform').replaceChildren()
   $('audioError').hidden = true
-  const current = audio.render(piece, speed(), $('voice').value)
+  const current = audio.render(piece, speed(), piece.scoreNotes ? track : $('voice').value)
   loading = current
   current
     .then((buffer) => {
@@ -118,11 +119,19 @@ async function start(index) {
   }
 }
 
-export function setPlayer(next) {
+function selectTrack(value) {
+  track = value
+  for (const button of $('arrangement').children)
+    button.setAttribute('aria-pressed', button.dataset.track === track)
+}
+
+export function setPlayer(next, initialTrack = 'all') {
   pause(true)
   piece = next
   $('voice').value = 'all'
   $('choir').hidden = next.texture !== 'satb'
+  $('arrangement').hidden = !next.scoreNotes
+  if (next.scoreNotes) selectTrack(initialTrack)
   load()
   refreshPlayer()
 }
@@ -165,9 +174,16 @@ $('seek').onchange = () => {
   resumeSeek = undefined
 }
 
-$('voice').onchange = () => {
+function changeTrack() {
   const playingBefore = playing
   pause(true)
   load()
   if (playingBefore) start()
 }
+$('voice').onchange = changeTrack
+for (const button of $('arrangement').children)
+  button.onclick = () => {
+    if (track === button.dataset.track) return
+    selectTrack(button.dataset.track)
+    changeTrack()
+  }

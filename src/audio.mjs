@@ -25,6 +25,22 @@ async function loadSample(ctx, i) {
 }
 
 export function score(piece, voice = 'all') {
+  if (voice === 'score' && piece.scoreNotes) {
+    const beat = 60 / piece.bpm
+    return piece.scoreNotes.map(([start, duration, midi]) => ({
+      midi,
+      time: start * beat,
+      length: duration * beat * 0.98,
+      volume: 0.8,
+    }))
+  }
+  if (voice === 'bass' && piece.scoreNotes)
+    return piece.chords.map(({ notes, start, duration }) => ({
+      midi: notes[0],
+      time: start,
+      length: duration * 0.96,
+      volume: 0.85,
+    }))
   const volume = [0.89, 0.68, 0.68, 0.85]
   const include = (i) => voice === 'all' || Number(voice) === i
   if (piece.parts) {

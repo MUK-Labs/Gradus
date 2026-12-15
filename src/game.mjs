@@ -1,4 +1,5 @@
 import { harmony, models } from './music.mjs'
+export const riepel = ['Monte', 'Fonte', 'Ponte']
 
 // Keep share links independent of the display language and internal IDs.
 const modeNames = { chord: 'akkorde', model: 'satzmodelle' }
@@ -67,7 +68,13 @@ export function pick(pieces, mode, level, history, recent) {
   const eligible = all.filter((p) => p.level <= level)
   const candidates = eligible.length ? eligible : all
   const fresh = candidates.filter((p) => !recent.includes(p.id))
-  const pool = fresh.length ? fresh : candidates.filter((p) => p.id !== recent[0] || candidates.length === 1)
+  let pool = fresh.length ? fresh : candidates.filter((p) => p.id !== recent[0] || candidates.length === 1)
+  // Give unfamiliar passages a turn before repeating the last few rounds.
+  if (mode === 'model') {
+    const seen = new Set(history.filter((h) => h.mode === mode).slice(0, 15).map((h) => h.id))
+    const unseen = pool.filter((p) => !seen.has(p.id))
+    if (unseen.length) pool = unseen
+  }
   const last = history.find((h) => h.mode === mode)
   const weighted = pool.flatMap((p) => {
     const missed = history.find((h) => h.id === p.id && h.mode === mode)?.correct === false
@@ -81,10 +88,15 @@ export function pick(pieces, mode, level, history, recent) {
 const major = ['I', 'IV', 'V', 'vi', 'ii', 'iii', 'V7', 'ii6', 'I6', 'V6', 'V6/5', 'ii4/2', 'IV6', 'V4/3']
 const minor = ['i', 'iv', 'V', 'VI', 'III', 'VII', 'V7', 'ii°6', 'i6', 'V6', 'V6/5', 'iiø4/2', 'iv6', 'V4/3']
 
-export function puzzle(piece, mode, level, notation, first = false, again, previous = []) {
+export function puzzle(piece, mode, level, notation, first = false, again, previous = [], focus = []) {
   if (mode === 'model') {
+    const options = new Set([piece.model, ...focus])
+    for (const name of shuffle(Object.keys(models))) {
+      if (options.size >= 4) break
+      options.add(name)
+    }
     return {
-      answers: shuffle(Object.keys(models)),
+      answers: shuffle(options),
       expected: piece.model,
       targets: [],
       level,

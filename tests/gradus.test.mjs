@@ -40,7 +40,8 @@ test('all repertoire survives export and re-import including sources and recordi
   assert.deepEqual(pack(library), data)
   assert.deepEqual(readPack(pack(library)), library)
   assert.equal(library.filter((p) => p.recording).length, 12)
-  assert.deepEqual(new Set(library.map((p) => p.model).filter(Boolean)), new Set(Object.keys(models)))
+  const patterns = readPack(JSON.parse(readFileSync(new URL('../data/patterns.json', import.meta.url))))
+  assert.deepEqual(new Set([...library, ...patterns].map((p) => p.model).filter(Boolean)), new Set(Object.keys(models)))
 })
 
 test('the C major Prelude keeps the original bass, voicings and 64 attacks', () => {

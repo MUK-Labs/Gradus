@@ -1447,6 +1447,18 @@ iframe {
 #choir {
   margin-top: 15px;
 }
+#arrangement {
+  width: fit-content;
+  margin: 14px auto 0;
+  max-width: 100%;
+}
+#arrangement button {
+  padding-inline: clamp(8px, 3vw, 18px);
+  font-size: 13px;
+}
+#arrangement:not([hidden]) ~ .question {
+  margin-top: 15px;
+}
 #choir label {
   font-size: 13px;
   font-weight: 500;

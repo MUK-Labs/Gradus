@@ -12,8 +12,14 @@ const functionNames = {
 export const models = {
   Romanesca: 'Follow the bass down in steps or in repeating pairs of falling fifths and rising seconds.',
   Quintfallsequenz: 'Listen for a chain of roots falling by fifths, even when the bass changes direction.',
-  Fonte: 'Listen for a small cadence that returns a step lower.',
-  Monte: 'Listen for a small cadence that returns a step higher.',
+  Fonte: 'Listen for two resolutions. The second lands a step lower, usually changing from minor to major.',
+  Monte: 'Follow the arrival chords. Each new pair aims a step higher than the last.',
+  Ponte: 'Listen for a bridge on the dominant. The bass keeps returning to scale degree 5 while the upper parts change.',
+  Prinner: 'Sing 6–5–4–3 in the upper voice against 4–3–2–1 in the bass.',
+  Meyer: 'Listen high for two falling semitones, 1–7 followed by 4–3.',
+  Quiescenza: 'Over a tonic pedal, hear the lowered seventh fall to 6 and the leading tone rise to 1.',
+  Lamentobass: 'Follow the minor bass down four notes from the tonic to the dominant.',
+  '5–6-Konsekutive': 'Listen for a fifth opening into a sixth above each step of a rising bass.',
 }
 
 function spelled(letter, pc) {
@@ -58,7 +64,7 @@ export function harmony(key, roman, fn) {
   }
   const { tonic, letter, mode, scale } = parseKey(key)
   const match =
-    /^(VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(°|ø|maj)?(6\/4|6\/5|4\/3|4\/2|7|6)?(?:\/(ii|IV|V|vi))?$/.exec(
+    /^(VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(°|ø|maj)?(6\/4|6\/5|4\/3|4\/2|7|6)?(?:\/(ii|iii|IV|V|vi))?$/.exec(
       roman,
     )
   if (!match) throw Error('Unsupported harmony ' + roman)
@@ -136,6 +142,29 @@ export function prepare(piece) {
     throw Error('Invalid piece metadata')
   parseKey(piece.key)
   const totalBeats = piece.events.reduce((sum, e) => sum + e.beats, 0)
+  // Polyphonic score excerpts may have rests, overlaps and tied notes across chord boundaries.
+  if (
+    piece.scoreNotes !== undefined &&
+    (piece.parts ||
+      piece.texture === 'satb' ||
+      !Array.isArray(piece.scoreNotes) ||
+      !piece.scoreNotes.length ||
+      piece.scoreNotes.length > 512 ||
+      !piece.scoreNotes.every(
+        (n) =>
+          Array.isArray(n) &&
+          n.length === 3 &&
+          Number.isFinite(n[0]) &&
+          n[0] >= 0 &&
+          Number.isFinite(n[1]) &&
+          n[1] > 0 &&
+          n[0] + n[1] <= totalBeats + 1e-6 &&
+          Number.isInteger(n[2]) &&
+          n[2] >= 21 &&
+          n[2] <= 108,
+      ))
+  )
+    throw Error('Invalid score notes')
   const isPitch = (n) => Number.isInteger(n) && n >= 33 && n <= 84
   if (
     piece.parts &&
@@ -169,9 +198,10 @@ export function prepare(piece) {
     if (typeof key !== 'string') throw Error('Expected a local key')
     const chord = harmony(key, event.roman, event.function)
     if (event.pedal) {
-      const { tonic } = parseKey(key)
-      chord.notes = [36 + tonic, ...chord.notes.slice(1)]
-      chord.bass = key.split(' ')[0].replace('b', '♭').replace('#', '♯')
+      if (![true, 'V'].includes(event.pedal)) throw Error('Invalid pedal')
+      const pedal = harmony(key, event.pedal === 'V' ? 'V' : 'I')
+      chord.notes = [36 + pedal.pcs[0], ...chord.notes.slice(1)]
+      chord.bass = pedal.bass
       chord.name += '/' + chord.bass
       chord.pedal = true
       chord.figures = null
@@ -209,7 +239,7 @@ export function prepare(piece) {
             m >= 33 &&
             m <= 84 &&
             (!i || m > notes[i - 1]) &&
-            chord.pcs.includes(m % 12),
+            ((i === 0 && chord.pedal) || chord.pcs.includes(m % 12)),
         ) ||
         notes[0] % 12 !== chord.notes[0] % 12 ||
         !chord.pcs.every((pc) => notes.some((m) => m % 12 === pc))

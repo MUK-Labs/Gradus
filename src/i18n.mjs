@@ -45,6 +45,8 @@ const de = {
   Intermediate: 'Mittelstufe',
   Advanced: 'Fortgeschritten',
   'Classical mix': 'Klassik-Mix',
+  'Pattern studies': 'Modellstudien',
+  'Corelli, Mozart and Beethoven · score and reduction': 'Corelli, Mozart und Beethoven · Notentext und Reduktion',
   'Classical expansion': 'Klassik-Erweiterung',
   'Bach chorales': 'Bach-Choräle',
   'YouTube excerpts': 'YouTube-Ausschnitte',
@@ -95,10 +97,22 @@ const de = {
     'Hör auf den absteigenden Bass. Er geht stufenweise abwärts oder wechselt zwischen Quintfall und Sekundanstieg.',
   'Listen for a chain of roots falling by fifths, even when the bass changes direction.':
     'Achte auf die Quintfälle der Grundtöne, auch wenn der Bass die Richtung wechselt.',
-  'Listen for a small cadence that returns a step lower.':
-    'Achte auf eine kurze Kadenz, die sich eine Stufe tiefer wiederholt.',
-  'Listen for a small cadence that returns a step higher.':
-    'Achte auf eine kurze Kadenz, die sich eine Stufe höher wiederholt.',
+  'Listen for two resolutions. The second lands a step lower, usually changing from minor to major.':
+    'Hör auf zwei Auflösungen. Die zweite liegt eine Stufe tiefer, meist mit einem Wechsel von Moll nach Dur.',
+  'Follow the arrival chords. Each new pair aims a step higher than the last.':
+    'Verfolge die Zielakkorde. Jedes neue Paar zielt eine Stufe höher als das vorige.',
+  'Listen for a bridge on the dominant. The bass keeps returning to scale degree 5 while the upper parts change.':
+    'Achte auf eine Überleitung auf der Dominante. Die fünfte Stufe bleibt im Bass präsent, während die Oberstimmen wechseln.',
+  'Sing 6–5–4–3 in the upper voice against 4–3–2–1 in the bass.':
+    'Sing die Stufen 6–5–4–3 der Oberstimme zu 4–3–2–1 im Bass.',
+  'Listen high for two falling semitones, 1–7 followed by 4–3.':
+    'Achte in der Oberstimme auf zwei fallende Halbtonschritte, zuerst 1–7, dann 4–3.',
+  'Over a tonic pedal, hear the lowered seventh fall to 6 and the leading tone rise to 1.':
+    'Über dem Orgelpunkt auf der Tonika fällt die erniedrigte siebte Stufe zur sechsten. Dann steigt der Leitton zum Grundton.',
+  'Follow the minor bass down four notes from the tonic to the dominant.':
+    'Verfolge in Moll die vier absteigenden Basstöne von der Tonika zur Dominante.',
+  'Listen for a fifth opening into a sixth above each step of a rising bass.':
+    'Hör auf den Wechsel von Quinte zu Sexte über jeder Stufe des aufsteigenden Basses.',
   'Half XP': 'Halbe XP',
   'Correct!': 'Richtig!',
   'Skipped · Solution': 'Übersprungen · Lösung',
@@ -138,6 +152,11 @@ const de = {
   'Original TheoryTab': 'Original bei TheoryTab',
   'Adapted four-part reduction': 'Bearbeitete vierstimmige Reduktion',
   Score: 'Notentext',
+  'Piano playback': 'Klavierwiedergabe',
+  Reduction: 'Reduktion',
+  'Compare the score on piano with the harmonic reduction or its bass line. The key shown is local.':
+    'Vergleiche den am Klavier wiedergegebenen Notentext mit der harmonischen Reduktion oder ihrer Basslinie. Angegeben ist die lokale Tonart.',
+  'Piano reduction and pattern analysis by Gradus.': 'Klavierauszug und Bestimmung des Satzmodells von Gradus.',
   'Explore The Music Arcade’s Chorale Ear Trainer': 'Zum Choraltrainer von The Music Arcade',
   'Export excerpt as JSON': 'Ausschnitt als JSON exportieren',
   Collection: 'Sammlung',
@@ -218,6 +237,8 @@ const de = {
   'Excerpts must be at most one minute at normal speed':
     'Bei normalem Tempo darf ein Ausschnitt höchstens eine Minute dauern.',
   'Invalid event': 'Ungültiger Akkord oder Zeitwert',
+  'Invalid score notes': 'Ungültiger Notentext',
+  'Invalid pedal': 'Ungültiger Orgelpunkt',
   'Missing SATB pitches': 'Tonhöhen der vier Stimmen fehlen',
   'Invalid SATB voicing': 'Ungültiger vierstimmiger Satz',
   'Expected a local key': 'Lokale Tonart erwartet',
@@ -279,6 +300,7 @@ export const composerName = (p) =>
   language === 'de' && p.composer === 'Gradus études' ? 'Gradus-Etüden' : p.composer
 export function explanation(p) {
   if (language !== 'de') return p.explanation
+  if (typeof p.explanationDe === 'string') return p.explanationDe
   if (p.id.startsWith('bcmh-')) {
     const bass = p.chords.map((c) => pitch(c.bass)).join(' – ')
     return (
@@ -295,5 +317,10 @@ export function explanation(p) {
 }
 
 export function patternName(name, lang = language) {
-  return lang === 'en' && name === 'Quintfallsequenz' ? 'Falling fifths' : name
+  if (lang === 'en') {
+    if (name === 'Quintfallsequenz') return 'Falling fifths'
+    if (name === 'Lamentobass') return 'Lament bass'
+    if (name === '5–6-Konsekutive') return 'Rising 5–6'
+  }
+  return name
 }

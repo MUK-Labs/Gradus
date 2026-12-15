@@ -1,0 +1,6753 @@
+{
+  "format": "gradus/1",
+  "pieces": [
+    {
+      "id": "dcml-k279-1-40",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 1",
+      "work": "K. 279 · I · Bars 40–43",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Fonte",
+      "level": 2,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "V4/2/ii",
+          "beats": 4,
+          "notes": [43, 57, 64, 73]
+        },
+        {
+          "roman": "ii6",
+          "beats": 4,
+          "notes": [41, 57, 65, 74]
+        },
+        {
+          "roman": "V4/2",
+          "beats": 4,
+          "notes": [41, 59, 67, 74]
+        },
+        {
+          "roman": "I6",
+          "beats": 4,
+          "notes": [40, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.25, 43],
+        [0, 1, 64],
+        [0, 1, 69],
+        [0, 1, 73],
+        [0.25, 0.25, 55],
+        [0.5, 0.25, 54],
+        [0.75, 0.25, 55],
+        [1, 0.5, 43],
+        [1.5, 0.25, 69],
+        [1.75, 0.25, 64],
+        [2, 0.25, 73],
+        [2.25, 0.25, 69],
+        [2.5, 0.25, 76],
+        [2.75, 0.25, 73],
+        [3, 0.25, 81],
+        [3.25, 0.25, 76],
+        [3.5, 0.25, 73],
+        [3.75, 0.25, 69],
+        [4, 0.25, 41],
+        [4, 1, 65],
+        [4, 1, 69],
+        [4, 1, 74],
+        [4.25, 0.25, 53],
+        [4.5, 0.25, 52],
+        [4.75, 0.25, 53],
+        [5, 0.5, 41],
+        [5.5, 0.25, 69],
+        [5.75, 0.25, 65],
+        [6, 0.25, 74],
+        [6.25, 0.25, 69],
+        [6.5, 0.25, 77],
+        [6.75, 0.25, 74],
+        [7, 0.25, 81],
+        [7.25, 0.25, 77],
+        [7.5, 0.25, 74],
+        [7.75, 0.25, 69],
+        [8, 0.25, 41],
+        [8, 1, 62],
+        [8, 1, 67],
+        [8, 1, 71],
+        [8.25, 0.25, 53],
+        [8.5, 0.25, 52],
+        [8.75, 0.25, 53],
+        [9, 0.5, 41],
+        [9.5, 0.25, 67],
+        [9.75, 0.25, 62],
+        [10, 0.25, 71],
+        [10.25, 0.25, 67],
+        [10.5, 0.25, 74],
+        [10.75, 0.25, 71],
+        [11, 0.25, 79],
+        [11.25, 0.25, 74],
+        [11.5, 0.25, 71],
+        [11.75, 0.25, 67],
+        [12, 0.25, 40],
+        [12, 1, 64],
+        [12, 1, 67],
+        [12, 1, 72],
+        [12.25, 0.25, 52],
+        [12.5, 0.25, 50],
+        [12.75, 0.25, 52],
+        [13, 0.5, 40],
+        [13.5, 0.25, 67],
+        [13.75, 0.25, 64],
+        [14, 0.25, 72],
+        [14.25, 0.25, 67],
+        [14.5, 0.25, 76],
+        [14.75, 0.25, 72],
+        [15, 0.25, 79],
+        [15.25, 0.25, 76],
+        [15.5, 0.25, 72],
+        [15.75, 0.25, 67]
+      ],
+      "explanation": "Both sevenths are in the bass. G falls to F, then F falls to E as the answer moves down a step.",
+      "explanationDe": "Beide Septimen liegen im Bass. G fällt nach F, dann F nach E. Das zweite Akkordpaar steht eine Stufe tiefer.",
+      "source": {
+        "name": "DCML · K279-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K279-1.harmonies.tsv#L104-L107",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 156,
+        "endQuarter": 172
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k281-3-0",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 3",
+      "work": "K. 281 · III · Pickup to bar 2",
+      "period": "Classical",
+      "key": "Bb major",
+      "model": "Fonte",
+      "level": 1,
+      "bpm": 98,
+      "events": [
+        {
+          "roman": "V6/5/ii",
+          "beats": 2,
+          "notes": [47, 62, 67, 77]
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "notes": [48, 60, 67, 75]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "notes": [45, 60, 65, 75]
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [46, 58, 65, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 77],
+        [1, 1, 59],
+        [1, 1, 67],
+        [1, 1, 79],
+        [2, 2, 60],
+        [2, 2, 67],
+        [2, 1, 75],
+        [3, 0.5, 74],
+        [3.5, 0.5, 72],
+        [4, 1, 75],
+        [5, 1, 57],
+        [5, 1, 65],
+        [5, 1, 77],
+        [6, 2, 58],
+        [6, 2, 65],
+        [6, 1, 74],
+        [7, 0.5, 72],
+        [7.5, 0.5, 70],
+        [8, 1, 77]
+      ],
+      "explanation": "The upbeat already points to C minor. The same gesture a step lower brings the rondo home to B♭ major.",
+      "explanationDe": "Schon der Auftakt zielt auf c-Moll. Dieselbe Wendung eine Stufe tiefer führt das Rondo nach B-Dur zurück.",
+      "source": {
+        "name": "DCML · K281-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K281-3.harmonies.tsv#L2-L5",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 0,
+        "endQuarter": 9
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k282-1-2",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 4",
+      "work": "K. 282 · I · Bars 2–3",
+      "period": "Classical",
+      "key": "Eb major",
+      "model": "Fonte",
+      "level": 2,
+      "bpm": 100,
+      "events": [
+        {
+          "roman": "V4/2/ii",
+          "beats": 2,
+          "notes": [46, 55, 64, 72]
+        },
+        {
+          "roman": "ii6",
+          "beats": 2,
+          "notes": [44, 56, 65, 72]
+        },
+        {
+          "roman": "V4/2",
+          "beats": 2,
+          "notes": [44, 58, 65, 74]
+        },
+        {
+          "roman": "I6",
+          "beats": 2,
+          "notes": [43, 58, 67, 75]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 58],
+        [0, 2, 64],
+        [0, 0.5, 74],
+        [0.5, 0.5, 72],
+        [1, 2, 72],
+        [2, 4, 56],
+        [2, 2, 65],
+        [3, 0.5, 77],
+        [3.5, 0.5, 74],
+        [4, 2, 62],
+        [4, 0.5, 72],
+        [4.5, 0.5, 70],
+        [5, 2, 70],
+        [6, 2, 55],
+        [6, 2, 63],
+        [7, 0.5, 75],
+        [7.5, 0.5, 70]
+      ],
+      "explanation": "The seventh of C7 sinks to A♭. A step lower the seventh of B♭7 sinks to G. Listen to the two first-inversion arrivals.",
+      "explanationDe": "Die Septime von C7 sinkt zum As, die von B7 zum G. Beide Zielakkorde sind Sextakkorde.",
+      "source": {
+        "name": "DCML · K282-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K282-1.harmonies.tsv#L8-L11",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 6,
+        "endQuarter": 10
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k309-1-150",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 7",
+      "work": "K. 309 · I · Bars 150–151",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Fonte",
+      "level": 3,
+      "bpm": 62,
+      "events": [
+        {
+          "roman": "vii°/ii",
+          "beats": 1,
+          "notes": [49, 55, 64, 73]
+        },
+        {
+          "roman": "ii",
+          "beats": 1,
+          "notes": [50, 57, 65, 74]
+        },
+        {
+          "roman": "vii°",
+          "beats": 1,
+          "notes": [47, 59, 65, 74]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 49],
+        [0, 1, 61],
+        [0, 0.25, 76],
+        [0.25, 0.25, 77],
+        [0.5, 0.25, 79],
+        [0.75, 0.25, 76],
+        [1, 1, 50],
+        [1, 1, 62],
+        [1, 0.25, 77],
+        [1.25, 0.25, 79],
+        [1.5, 0.25, 81],
+        [1.75, 0.25, 77],
+        [2, 1, 47],
+        [2, 1, 59],
+        [2, 0.25, 74],
+        [2.25, 0.25, 76],
+        [2.5, 0.25, 77],
+        [2.75, 0.25, 74],
+        [3, 1, 48],
+        [3, 1, 60],
+        [3, 0.25, 76],
+        [3.25, 0.25, 77],
+        [3.5, 0.25, 79],
+        [3.75, 0.25, 76]
+      ],
+      "explanation": "Two diminished triads replace the usual dominant sevenths. C♯ rises to D, then B rises to C.",
+      "explanationDe": "Zwei verminderte Dreiklänge vertreten die Dominantseptakkorde. Cis steigt nach D, dann H nach C.",
+      "source": {
+        "name": "DCML · K309-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K309-1.harmonies.tsv#L295-L298",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Tal Soker"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 597,
+        "endQuarter": 601
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k311-2-12",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 9",
+      "work": "K. 311 · II · Bars 12–14",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Fonte",
+      "level": 1,
+      "bpm": 104,
+      "events": [
+        {
+          "roman": "V7/ii",
+          "beats": 2,
+          "notes": [47, 54, 63, 69]
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "notes": [52, 59, 64, 67]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [45, 61, 64, 67]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [50, 57, 62, 66]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 47],
+        [0, 1, 54],
+        [0, 1, 57],
+        [0, 1, 63],
+        [1, 1, 47],
+        [1, 1, 54],
+        [1, 1, 57],
+        [1, 1, 63],
+        [2, 2, 52],
+        [2, 2, 55],
+        [2, 0.5, 64],
+        [2.5, 0.5, 66],
+        [3, 0.5, 67],
+        [3.5, 0.5, 64],
+        [4, 1, 45],
+        [4, 1, 52],
+        [4, 1, 55],
+        [4, 1, 61],
+        [5, 1, 45],
+        [5, 1, 52],
+        [5, 1, 55],
+        [5, 0.5, 61],
+        [5.5, 0.5, 57],
+        [6, 2, 50],
+        [6, 2, 54],
+        [6, 2, 69]
+      ],
+      "explanation": "In the local key of D, B7 leads to E minor. Repeat that motion a step lower and A7 leads to D major.",
+      "explanationDe": "In der lokalen Tonart D-Dur führt H7 nach e-Moll. Eine Stufe tiefer führt A7 nach D-Dur.",
+      "source": {
+        "name": "DCML · K311-2",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K311-2.harmonies.tsv#L39-L42",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 25,
+        "endQuarter": 29
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k311-3-200",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 9",
+      "work": "K. 311 · III · Bars 200–203",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Fonte",
+      "level": 1,
+      "bpm": 119,
+      "events": [
+        {
+          "roman": "V6/5/ii",
+          "beats": 3,
+          "notes": [51, 59, 66, 69]
+        },
+        {
+          "roman": "ii",
+          "beats": 3,
+          "notes": [52, 59, 64, 67]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 3,
+          "notes": [49, 57, 64, 67]
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [50, 57, 62, 66]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 51],
+        [0, 0.25, 81],
+        [0.25, 0.25, 79],
+        [0.5, 0.5, 54],
+        [0.5, 0.25, 78],
+        [0.75, 0.25, 76],
+        [1, 0.5, 59],
+        [1, 0.25, 75],
+        [1.25, 0.25, 72],
+        [1.5, 0.5, 51],
+        [1.5, 0.25, 71],
+        [1.75, 0.25, 72],
+        [2, 0.5, 54],
+        [2, 0.25, 71],
+        [2.25, 0.25, 69],
+        [2.5, 0.5, 59],
+        [2.5, 0.25, 67],
+        [2.75, 0.25, 66],
+        [3, 0.5, 52],
+        [3, 0.25, 67],
+        [3.25, 0.25, 71],
+        [3.5, 0.5, 55],
+        [3.5, 0.25, 73],
+        [3.75, 0.25, 75],
+        [4, 0.5, 59],
+        [4, 0.25, 76],
+        [4.25, 0.25, 78],
+        [4.5, 0.5, 52],
+        [4.5, 0.25, 79],
+        [4.75, 0.25, 81],
+        [5, 0.5, 55],
+        [5, 0.25, 83],
+        [5.25, 0.25, 79],
+        [5.5, 0.5, 59],
+        [5.5, 0.25, 78],
+        [5.75, 0.25, 76],
+        [6, 0.5, 49],
+        [6, 0.25, 79],
+        [6.25, 0.25, 78],
+        [6.5, 0.5, 52],
+        [6.5, 0.25, 76],
+        [6.75, 0.25, 74],
+        [7, 0.5, 57],
+        [7, 0.25, 73],
+        [7.25, 0.25, 71],
+        [7.5, 0.5, 49],
+        [7.5, 0.25, 69],
+        [7.75, 0.25, 71],
+        [8, 0.5, 52],
+        [8, 0.25, 69],
+        [8.25, 0.25, 67],
+        [8.5, 0.5, 57],
+        [8.5, 0.25, 66],
+        [8.75, 0.25, 64],
+        [9, 0.5, 50],
+        [9, 0.25, 66],
+        [9.25, 0.25, 69],
+        [9.5, 0.5, 54],
+        [9.5, 0.25, 71],
+        [9.75, 0.25, 73],
+        [10, 0.5, 57],
+        [10, 0.25, 74],
+        [10.25, 0.25, 76],
+        [10.5, 0.5, 50],
+        [10.5, 0.25, 78],
+        [10.75, 0.25, 79],
+        [11, 0.5, 54],
+        [11, 0.25, 81],
+        [11.25, 0.25, 83],
+        [11.5, 0.5, 57],
+        [11.5, 0.25, 85],
+        [11.75, 0.25, 86]
+      ],
+      "explanation": "Each harmony lasts a bar. The bass rises D♯–E, then C♯–D. Compare the minor and major arrivals.",
+      "explanationDe": "Jeder Akkord dauert einen Takt. Der Bass steigt Dis–E, dann Cis–D. Vergleiche den ersten Zielklang in Moll mit dem zweiten in Dur.",
+      "source": {
+        "name": "DCML · K311-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K311-3.harmonies.tsv#L373-L376",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 617.75,
+        "endQuarter": 629.75
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k570-1-28",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 17",
+      "work": "K. 570 · I · Bars 28–31",
+      "period": "Classical",
+      "key": "Bb major",
+      "model": "Fonte",
+      "level": 3,
+      "bpm": 113,
+      "events": [
+        {
+          "roman": "vii°6/5/ii",
+          "beats": 3,
+          "notes": [50, 56, 65, 71]
+        },
+        {
+          "roman": "ii6",
+          "beats": 3,
+          "notes": [51, 55, 63, 72]
+        },
+        {
+          "roman": "V4/2",
+          "beats": 3,
+          "notes": [51, 57, 65, 72]
+        },
+        {
+          "roman": "I6",
+          "beats": 3,
+          "notes": [50, 58, 65, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 3, 50],
+        [0, 0.5, 53],
+        [0, 0.5, 72],
+        [0.5, 0.5, 56],
+        [0.5, 0.5, 71],
+        [1, 0.5, 53],
+        [1, 1, 71],
+        [1.5, 0.5, 56],
+        [2, 0.5, 53],
+        [2, 1, 71],
+        [2.5, 0.5, 56],
+        [3, 3, 51],
+        [3, 0.5, 55],
+        [3, 0.5, 72],
+        [3.5, 0.5, 60],
+        [3.5, 0.5, 79],
+        [4, 0.5, 55],
+        [4, 0.5, 75],
+        [4.5, 0.5, 60],
+        [4.5, 0.5, 74],
+        [5, 0.5, 55],
+        [5, 0.5, 72],
+        [5.5, 0.5, 60],
+        [5.5, 0.5, 70],
+        [6, 3, 51],
+        [6, 0.5, 53],
+        [6, 1, 69],
+        [6.5, 0.5, 60],
+        [7, 0.5, 53],
+        [7.5, 0.5, 60],
+        [8, 0.5, 53],
+        [8.5, 0.5, 60],
+        [9, 3, 50],
+        [9, 0.5, 53],
+        [9, 0.5, 70],
+        [9.5, 0.5, 58],
+        [9.5, 0.5, 86],
+        [10, 0.5, 53],
+        [10, 0.5, 82],
+        [10.5, 0.5, 58],
+        [10.5, 0.5, 81],
+        [11, 0.5, 53],
+        [11, 0.5, 79],
+        [11.5, 0.5, 58],
+        [11.5, 0.5, 77]
+      ],
+      "explanation": "A diminished seventh leads to C minor in first inversion. F7 answers a step lower and resolves to B♭ major over D.",
+      "explanationDe": "Ein verminderter Septakkord führt zum c-Moll-Sextakkord. Eine Stufe tiefer löst sich F7 nach B-Dur über D auf.",
+      "source": {
+        "name": "DCML · K570-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K570-1.harmonies.tsv#L24-L27",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 81,
+        "endQuarter": 93
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k576-3-31",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 18",
+      "work": "K. 576 · III · Bars 31–32",
+      "period": "Classical",
+      "key": "A major",
+      "model": "Fonte",
+      "level": 2,
+      "bpm": 120,
+      "events": [
+        {
+          "roman": "V6/5/ii",
+          "beats": 2,
+          "notes": [46, 61, 66, 76]
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "notes": [47, 59, 66, 74]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "notes": [44, 59, 64, 74]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [45, 57, 64, 73]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 70],
+        [0, 2, 76],
+        [0, 1, 79],
+        [1, 1, 78],
+        [2, 2, 71],
+        [2, 4, 74],
+        [3, 1, 86],
+        [4, 2, 68],
+        [4, 1, 77],
+        [5, 1, 76],
+        [6, 2, 69],
+        [6, 2, 73],
+        [7, 0.5, 76],
+        [7.5, 0.5, 85]
+      ],
+      "explanation": "Hear the two local leading tones rise, first A♯ to B, then G♯ to A. The second arrival is a step lower.",
+      "explanationDe": "Die beiden Leittöne steigen erst von Ais nach H, dann von Gis nach A. Der zweite Zielklang liegt eine Stufe tiefer.",
+      "source": {
+        "name": "DCML · K576-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K576-3.harmonies.tsv#L56-L59",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 60,
+        "endQuarter": 64
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-op04n06g-16",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 4 No. 6 · VII · Bars 16–17",
+      "period": "Baroque",
+      "key": "B major",
+      "model": "Fonte",
+      "level": 1,
+      "bpm": 132,
+      "events": [
+        {
+          "roman": "V/ii",
+          "beats": 2,
+          "notes": [44, 56, 63, 72]
+        },
+        {
+          "roman": "ii",
+          "beats": 4,
+          "notes": [49, 56, 64, 73]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [42, 58, 66, 73]
+        },
+        {
+          "roman": "I",
+          "beats": 4,
+          "notes": [47, 59, 66, 75]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 48],
+        [0, 0.5, 75],
+        [0, 6, 80],
+        [0.5, 0.5, 73],
+        [1, 1, 44],
+        [1, 0.5, 75],
+        [1.5, 0.5, 80],
+        [2, 2, 49],
+        [2, 0.5, 78],
+        [2.5, 0.5, 80],
+        [3, 3, 76],
+        [6, 1, 58],
+        [6, 0.5, 73],
+        [6, 3, 78],
+        [6.5, 0.5, 71],
+        [7, 1, 54],
+        [7, 0.5, 73],
+        [7.5, 0.5, 78],
+        [8, 1, 59],
+        [8, 0.5, 76],
+        [8.5, 0.5, 78],
+        [9, 1, 47],
+        [9, 0.5, 75],
+        [9, 3, 78],
+        [9.5, 0.5, 73],
+        [10, 0.5, 71],
+        [10.5, 0.5, 75],
+        [11, 0.5, 73],
+        [11.5, 0.5, 71]
+      ],
+      "explanation": "The short–long rhythm repeats. One pair lands on C♯ minor and the next on B major, a step lower.",
+      "explanationDe": "Der Rhythmus kurz–lang wiederholt sich. Das erste Paar landet auf cis-Moll, das zweite eine Stufe tiefer auf H-Dur.",
+      "source": {
+        "name": "DCML · op04n06g",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op04n06g.harmonies.tsv#L52-L55",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Justin Franklin"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 90,
+        "endQuarter": 102
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-07-3-10",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 7",
+      "work": "Op. 10 No. 3 · III · Bars 10–13",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Fonte",
+      "level": 2,
+      "bpm": 106,
+      "events": [
+        {
+          "roman": "V4/3/ii",
+          "beats": 3,
+          "notes": [42, 59, 63, 69]
+        },
+        {
+          "roman": "ii6",
+          "beats": 3,
+          "notes": [43, 59, 64, 67]
+        },
+        {
+          "roman": "V4/3",
+          "beats": 3,
+          "notes": [40, 57, 61, 67]
+        },
+        {
+          "roman": "I6",
+          "beats": 2,
+          "notes": [42, 57, 62, 66]
+        }
+      ],
+      "scoreNotes": [
+        [0, 3, 54],
+        [0, 3, 57],
+        [0, 3, 59],
+        [0, 3, 63],
+        [0, 3, 69],
+        [0, 1, 76],
+        [1, 1, 75],
+        [2, 1, 78],
+        [3, 3, 55],
+        [3, 3, 59],
+        [3, 3, 64],
+        [3, 3, 71],
+        [3, 4, 76],
+        [6, 3, 52],
+        [6, 3, 55],
+        [6, 3, 57],
+        [6, 3, 61],
+        [6, 3, 67],
+        [7, 1, 71],
+        [8, 1, 73],
+        [9, 2, 54],
+        [9, 2, 57],
+        [9, 2, 62],
+        [9, 2, 69],
+        [9, 1, 73],
+        [10, 1, 74]
+      ],
+      "explanation": "The two dominant sevenths have their fifths in the bass. Both bass steps rise, yet the second pair sounds lower.",
+      "explanationDe": "Bei beiden Dominantseptakkorden liegt die Quinte im Bass. Die Bassschritte steigen, doch das zweite Paar setzt tiefer an.",
+      "source": {
+        "name": "DCML · 07-3",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/07-3.harmonies.tsv#L14-L17",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.2.0)",
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 28,
+        "endQuarter": 39
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-08-2-64",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 8",
+      "work": "Op. 13 · II · Bars 64–66",
+      "period": "Classical",
+      "key": "Ab major",
+      "model": "Fonte",
+      "level": 1,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "V7/ii",
+          "beats": 2,
+          "notes": [41, 57, 63, 72]
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "notes": [46, 58, 65, 73]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [39, 58, 67, 73]
+        },
+        {
+          "roman": "I",
+          "beats": 4,
+          "notes": [44, 56, 63, 72]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 53],
+        [0, 0.33334, 63],
+        [0, 2, 69],
+        [0.333333, 0.333327, 60],
+        [0.666667, 0.333333, 60],
+        [1, 0.33334, 63],
+        [1.333333, 0.333327, 60],
+        [1.666667, 0.333333, 60],
+        [2, 2, 46],
+        [2, 0.33334, 65],
+        [2, 2, 73],
+        [2.333333, 0.333327, 61],
+        [2.666667, 0.333333, 61],
+        [3, 0.33334, 65],
+        [3.333333, 0.333327, 61],
+        [3.666667, 0.333333, 61],
+        [4, 1, 39],
+        [4, 0.33334, 46],
+        [4, 0.33334, 67],
+        [4, 0.33334, 73],
+        [4.333333, 0.333327, 51],
+        [4.333333, 0.333327, 61],
+        [4.333333, 0.333327, 72],
+        [4.666667, 0.333333, 51],
+        [4.666667, 0.333333, 61],
+        [4.666667, 0.333333, 70],
+        [5, 1, 39],
+        [5, 0.33334, 61],
+        [5, 0.33334, 70],
+        [5.333333, 0.333327, 51],
+        [5.333333, 0.333327, 61],
+        [5.333333, 0.333327, 68],
+        [5.666667, 0.333333, 51],
+        [5.666667, 0.333333, 61],
+        [5.666667, 0.333333, 67],
+        [6, 0.33334, 44],
+        [6, 1, 60],
+        [6, 1, 68],
+        [6.333333, 0.333327, 51],
+        [6.666667, 0.333333, 51],
+        [7, 0.33334, 51],
+        [7.333333, 0.333327, 51],
+        [7.666667, 0.333333, 51],
+        [8, 0.33334, 51],
+        [8.333333, 0.333327, 51],
+        [8.666667, 0.333333, 51],
+        [9, 0.33334, 51],
+        [9, 0.75, 75],
+        [9.333333, 0.333327, 51],
+        [9.666667, 0.333333, 51],
+        [9.75, 0.25, 76]
+      ],
+      "explanation": "Follow the roots F–B♭ and E♭–A♭. The same falling fifth settles first on minor, then on major.",
+      "explanationDe": "Verfolge die Grundtöne F–B und Es–As. Derselbe Quintfall führt erst nach Moll und dann nach Dur.",
+      "source": {
+        "name": "DCML · 08-2",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/08-2.harmonies.tsv#L128-L131",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.2.0)",
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 127,
+        "endQuarter": 132
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-20-1-9",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 20",
+      "work": "Op. 49 No. 2 · I · Bars 9–10",
+      "period": "Classical",
+      "key": "G major",
+      "model": "Fonte",
+      "level": 2,
+      "bpm": 90,
+      "events": [
+        {
+          "roman": "V/ii",
+          "beats": 1,
+          "notes": [52, 56, 64, 71]
+        },
+        {
+          "roman": "ii6",
+          "beats": 3,
+          "notes": [48, 57, 64, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [50, 57, 66, 74]
+        },
+        {
+          "roman": "I6",
+          "beats": 3,
+          "notes": [47, 59, 67, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 87],
+        [0.5, 0.5, 88],
+        [1, 1, 60],
+        [1, 1, 64],
+        [1, 1, 69],
+        [1.5, 0.5, 88],
+        [2, 0.5, 86],
+        [2.5, 0.5, 84],
+        [3, 0.5, 83],
+        [3.5, 0.5, 81],
+        [4, 0.5, 85],
+        [4.5, 0.5, 86],
+        [5, 1, 59],
+        [5, 1, 62],
+        [5, 1, 67],
+        [5.5, 0.5, 86],
+        [6, 0.5, 84],
+        [6.5, 0.5, 83],
+        [7, 0.5, 81],
+        [7.5, 0.5, 79]
+      ],
+      "explanation": "A short dominant opens each gesture. Both longer chords arrive in first inversion, first A minor and then G major.",
+      "explanationDe": "Eine kurze Dominante eröffnet jede Wendung. Die längeren Zielklänge sind Sextakkorde, erst a-Moll und dann G-Dur.",
+      "source": {
+        "name": "DCML · 20-1",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/20-1.harmonies.tsv#L24-L27",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.2.0)",
+          "John Heilig (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 32,
+        "endQuarter": 40
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-26-3-13",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 26",
+      "work": "Op. 81a · III · Bars 13–15",
+      "period": "Classical",
+      "key": "Eb major",
+      "model": "Fonte",
+      "level": 2,
+      "bpm": 76,
+      "events": [
+        {
+          "roman": "V7/ii",
+          "beats": 1.5,
+          "notes": [48, 55, 64, 70]
+        },
+        {
+          "roman": "ii",
+          "beats": 1.5,
+          "notes": [53, 60, 65, 68]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 1.5,
+          "notes": [50, 58, 65, 68]
+        },
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [51, 58, 63, 67]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 60],
+        [0, 1, 67],
+        [0, 1, 70],
+        [0, 1, 72],
+        [0, 0.5, 76],
+        [0.5, 0.5, 79],
+        [1, 0.5, 84],
+        [1.5, 1, 65],
+        [1.5, 1, 68],
+        [1.5, 1, 72],
+        [1.5, 0.5, 84],
+        [2, 0.5, 80],
+        [2.5, 0.5, 77],
+        [3, 0.5, 74],
+        [3.5, 0.5, 77],
+        [4, 0.5, 62],
+        [4, 0.5, 65],
+        [4, 0.5, 68],
+        [4, 0.5, 70],
+        [4, 0.5, 82],
+        [4.5, 1, 63],
+        [4.5, 1, 67],
+        [4.5, 1, 70],
+        [4.5, 0.5, 82],
+        [5, 0.5, 79],
+        [5.5, 0.5, 75]
+      ],
+      "explanation": "The first dominant has its root in the bass, the next its third. The targets still descend from F minor to E♭ major.",
+      "explanationDe": "Die erste Dominante hat den Grundton im Bass, die zweite die Terz. Die Ziele fallen von f-Moll nach Es-Dur.",
+      "source": {
+        "name": "DCML · 26-3",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/26-3.harmonies.tsv#L27-L30",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 37.5,
+        "endQuarter": 43.5
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-n09op59-3-04-263",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 9",
+      "work": "Op. 59 No. 3 · IV · Bars 263–264",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Fonte",
+      "level": 1,
+      "bpm": 106,
+      "events": [
+        {
+          "roman": "V6/5/ii",
+          "beats": 2,
+          "notes": [49, 57, 64, 67]
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "notes": [50, 57, 62, 65]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "notes": [47, 55, 62, 65]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [48, 55, 60, 64]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 49],
+        [0, 1, 64],
+        [0, 1, 67],
+        [0, 0.5, 81],
+        [0.5, 0.5, 76],
+        [1, 0.5, 81],
+        [1.5, 0.5, 81],
+        [2, 1, 50],
+        [2, 0.5, 62],
+        [2, 0.5, 65],
+        [2.5, 0.5, 57],
+        [2.5, 0.5, 62],
+        [3, 0.5, 62],
+        [3, 0.5, 65],
+        [3.5, 0.5, 62],
+        [3.5, 0.5, 65],
+        [4, 1, 47],
+        [4, 1, 62],
+        [4, 1, 65],
+        [4, 0.5, 79],
+        [4.5, 0.5, 74],
+        [5, 0.5, 79],
+        [5.5, 0.5, 79],
+        [6, 1, 48],
+        [6, 0.5, 60],
+        [6, 0.5, 64],
+        [6.5, 0.5, 55],
+        [6.5, 0.5, 60],
+        [7, 0.5, 60],
+        [7, 0.5, 64],
+        [7.5, 0.5, 60],
+        [7.5, 0.5, 64]
+      ],
+      "explanation": "The bass moves C♯–D and B–C. Each pair climbs a semitone while the two resolutions move down a whole tone.",
+      "explanationDe": "Der Bass geht Cis–D und H–C. Jedes Paar steigt um einen Halbton, der zweite Zielton liegt einen Ganzton tiefer.",
+      "source": {
+        "name": "DCML · n09op59-3_04",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n09op59-3_04.harmonies.tsv#L436-L439",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 1052,
+        "endQuarter": 1060
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-n14op131-07-208",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 14",
+      "work": "Op. 131 · VII · Bars 208–209",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Fonte",
+      "level": 3,
+      "bpm": 120,
+      "events": [
+        {
+          "roman": "V4/3/ii",
+          "beats": 1,
+          "notes": [42, 59, 63, 69]
+        },
+        {
+          "roman": "ii6",
+          "beats": 3,
+          "notes": [43, 59, 64, 67]
+        },
+        {
+          "roman": "V4/3",
+          "beats": 1,
+          "notes": [40, 57, 61, 67]
+        },
+        {
+          "roman": "I6",
+          "beats": 4,
+          "notes": [42, 57, 62, 66]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 54],
+        [0, 1, 57],
+        [0, 1, 75],
+        [1, 2, 55],
+        [1, 2, 59],
+        [1, 1, 76],
+        [2, 1, 73],
+        [3, 1, 74],
+        [4, 1, 52],
+        [4, 1, 55],
+        [4, 1, 57],
+        [4, 1, 73],
+        [5, 2, 54],
+        [5, 1, 57],
+        [5, 2, 69],
+        [5, 2, 74],
+        [6, 1, 66],
+        [7, 1, 67],
+        [8, 1, 54],
+        [8, 1, 69],
+        [8, 1, 74]
+      ],
+      "explanation": "In this brief turn to D major the bass moves F♯–G and E–F♯. Listen past the inversions for E minor followed by D major.",
+      "explanationDe": "In der kurzen Wendung nach D-Dur geht der Bass Fis–G und E–Fis. Höre trotz der Umkehrungen die Ziele e-Moll und D-Dur.",
+      "source": {
+        "name": "DCML · n14op131_07",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n14op131_07.harmonies.tsv#L288-L291",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 833.5,
+        "endQuarter": 838
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-n16op135-03-8",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 16",
+      "work": "Op. 135 · III · Bars 8–9",
+      "period": "Classical",
+      "key": "Db major",
+      "model": "Fonte",
+      "level": 2,
+      "bpm": 116,
+      "events": [
+        {
+          "roman": "V6/ii",
+          "beats": 3,
+          "notes": [50, 58, 65, 74]
+        },
+        {
+          "roman": "ii",
+          "beats": 3,
+          "notes": [51, 58, 66, 75]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 3,
+          "notes": [48, 56, 66, 75]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [49, 56, 65, 77]
+        }
+      ],
+      "scoreNotes": [
+        [0, 3, 38],
+        [0, 2, 50],
+        [0, 3, 65],
+        [0, 2, 70],
+        [2, 1, 53],
+        [2, 1, 70],
+        [3, 3, 39],
+        [3, 3, 54],
+        [3, 3, 58],
+        [3, 1, 70],
+        [4, 1, 66],
+        [5, 1, 63],
+        [6, 3, 36],
+        [6, 2, 54],
+        [6, 2, 63],
+        [6, 2, 68],
+        [8, 1, 51],
+        [8, 3, 56],
+        [8, 1, 63],
+        [8, 1, 68],
+        [9, 2, 37],
+        [9, 2, 53],
+        [9, 1, 68],
+        [10, 1, 65]
+      ],
+      "explanation": "C rises to D♭ in the second pair. The first pair traces the same semitone a whole step higher, D to E♭.",
+      "explanationDe": "Im zweiten Paar steigt C nach Des. Im ersten Paar hörst du denselben Halbton einen Ganzton höher, von D nach Es.",
+      "source": {
+        "name": "DCML · n16op135_03",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n16op135_03.harmonies.tsv#L15-L18",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 21,
+        "endQuarter": 26.5
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k311-1-68",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 9",
+      "work": "K. 311 · I · Bars 68–69",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Monte",
+      "level": 1,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "V6/5",
+          "beats": 1,
+          "notes": [49, 57, 64, 67]
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [50, 57, 66, 69]
+        },
+        {
+          "roman": "V6/5/ii",
+          "beats": 1,
+          "notes": [51, 59, 66, 69]
+        },
+        {
+          "roman": "ii",
+          "beats": 3,
+          "notes": [52, 59, 64, 67]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 49],
+        [0, 1, 57],
+        [0, 0.5, 76],
+        [0.5, 0.5, 79],
+        [1, 2, 50],
+        [1, 2, 57],
+        [1, 0.5, 78],
+        [1.5, 0.5, 76],
+        [2, 0.5, 74],
+        [2.5, 0.5, 73],
+        [3, 0.5, 74],
+        [3.5, 0.5, 76],
+        [4, 1, 51],
+        [4, 1, 59],
+        [4, 0.5, 78],
+        [4.5, 0.5, 81],
+        [5, 2, 52],
+        [5, 2, 59],
+        [5, 0.5, 79],
+        [5.5, 0.5, 78],
+        [6, 0.5, 76],
+        [6.5, 0.5, 75],
+        [7, 0.5, 76],
+        [7.5, 0.5, 78]
+      ],
+      "explanation": "A short leading tone rises to D. The rhythm returns higher as D♯ leads to E minor.",
+      "explanationDe": "Ein kurzer Leitton steigt zum D. Derselbe Rhythmus erklingt höher, wenn Dis nach e-Moll führt.",
+      "source": {
+        "name": "DCML · K311-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K311-1.harmonies.tsv#L180-L183",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 271.5,
+        "endQuarter": 275.5
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k330-3-155",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 10",
+      "work": "K. 330 · III · Bars 155–160",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Monte",
+      "level": 2,
+      "bpm": 96,
+      "events": [
+        {
+          "roman": "V6/5/IV",
+          "beats": 2,
+          "notes": [40, 60, 67, 70]
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "notes": [41, 60, 69, 72]
+        },
+        {
+          "roman": "vii°7/V",
+          "beats": 2,
+          "notes": [42, 60, 69, 75]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 3,
+          "notes": [43, 60, 67, 76]
+        },
+        {
+          "roman": "V7",
+          "beats": 1,
+          "notes": [43, 59, 65, 74]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 52],
+        [0, 1.5, 55],
+        [0, 3, 60],
+        [0, 0.16667, 82],
+        [0.166667, 0.166663, 81],
+        [0.333333, 0.166667, 79],
+        [0.5, 0.16667, 77],
+        [0.666667, 0.166663, 76],
+        [0.833333, 0.166667, 74],
+        [1, 0.16667, 72],
+        [1.166667, 0.166663, 74],
+        [1.333333, 0.166667, 72],
+        [1.5, 0.5, 58],
+        [1.5, 0.16667, 70],
+        [1.666667, 0.166663, 69],
+        [1.833333, 0.166667, 68],
+        [2, 1, 53],
+        [2, 1, 57],
+        [2, 0.25, 69],
+        [2.25, 0.25, 81],
+        [2.5, 0.25, 80],
+        [2.75, 0.25, 81],
+        [3, 0.25, 80],
+        [3.25, 0.25, 81],
+        [3.5, 0.25, 80],
+        [3.75, 0.25, 81],
+        [4, 1, 54],
+        [4, 1, 63],
+        [4.25, 0.25, 84],
+        [4.5, 0.25, 83],
+        [4.75, 0.25, 84],
+        [5, 0.25, 83],
+        [5.25, 0.25, 84],
+        [5.5, 0.25, 83],
+        [5.75, 0.25, 84],
+        [6, 0.25, 55],
+        [6, 0.25, 84],
+        [6.25, 0.25, 64],
+        [6.25, 0.25, 79],
+        [6.5, 0.25, 60],
+        [6.5, 0.25, 79],
+        [6.75, 0.25, 64],
+        [6.75, 0.25, 79],
+        [7, 0.25, 55],
+        [7, 0.25, 81],
+        [7.25, 0.25, 64],
+        [7.25, 0.25, 79],
+        [7.5, 0.25, 60],
+        [7.5, 0.25, 77],
+        [7.75, 0.25, 64],
+        [7.75, 0.25, 76],
+        [8, 0.25, 55],
+        [8, 1, 76],
+        [8.25, 0.25, 67],
+        [8.5, 0.25, 60],
+        [8.75, 0.25, 67],
+        [9, 0.25, 55],
+        [9, 0.75, 74],
+        [9.25, 0.25, 65],
+        [9.5, 0.25, 59],
+        [9.75, 0.25, 65],
+        [9.75, 0.125, 72],
+        [9.875, 0.125, 74],
+        [10, 0.25, 48],
+        [10, 0.5, 72],
+        [10.25, 0.25, 52],
+        [10.5, 0.25, 60],
+        [10.75, 0.25, 52],
+        [11, 0.25, 48],
+        [11, 0.75, 67],
+        [11.25, 0.25, 52],
+        [11.5, 0.25, 60],
+        [11.75, 0.25, 52],
+        [11.75, 0.125, 69],
+        [11.875, 0.125, 67]
+      ],
+      "explanation": "The first pair arrives on F. A diminished seventh then aims a step higher at G, where the six-four delays the dominant.",
+      "explanationDe": "Das erste Paar erreicht F-Dur. Ein verminderter Septakkord zielt eine Stufe höher auf G. Dort verzögert der Quartsextvorhalt die Dominante.",
+      "source": {
+        "name": "DCML · K330-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K330-3.harmonies.tsv#L340-L345",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 308,
+        "endQuarter": 320
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-k332-3-227",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 12",
+      "work": "K. 332 · III · Bars 227–232",
+      "period": "Classical",
+      "key": "F major",
+      "model": "Monte",
+      "level": 2,
+      "bpm": 120,
+      "events": [
+        {
+          "roman": "V6/5/IV",
+          "beats": 3,
+          "notes": [45, 60, 65, 75]
+        },
+        {
+          "roman": "IV",
+          "beats": 3,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "vii°7/V",
+          "beats": 3,
+          "notes": [47, 56, 65, 74]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 3,
+          "notes": [48, 57, 65, 72]
+        },
+        {
+          "roman": "V7",
+          "beats": 3,
+          "notes": [48, 55, 64, 70]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [53, 60, 65, 69]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 45],
+        [0, 1, 57],
+        [0, 1, 77],
+        [0, 1, 84],
+        [0, 1, 87],
+        [3, 1, 46],
+        [3, 1, 58],
+        [3, 1, 77],
+        [3, 1, 82],
+        [3, 1, 86],
+        [6, 1, 47],
+        [6, 1, 59],
+        [6, 1, 77],
+        [6, 1, 80],
+        [6, 1, 86],
+        [6, 1, 89],
+        [9, 6, 48],
+        [9, 3, 57],
+        [9, 3, 60],
+        [9, 3, 65],
+        [12, 3, 58],
+        [12, 3, 60],
+        [12, 3, 64],
+        [12, 2.5, 67],
+        [14.5, 0.5, 65],
+        [15, 0.5, 53],
+        [15, 0.5, 57],
+        [15, 0.5, 65]
+      ],
+      "explanation": "The bass climbs A–B♭–B–C. A diminished seventh takes the place of the second applied dominant before the cadential six-four.",
+      "explanationDe": "Der Bass steigt A–B–H–C. Vor dem kadenzierenden Quartsextakkord vertritt ein verminderter Septakkord die zweite Zwischendominante.",
+      "source": {
+        "name": "DCML · K332-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K332-3.harmonies.tsv#L413-L418",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 678,
+        "endQuarter": 694
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-op03n06a-24",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 3 No. 6 · I · Bars 24–27",
+      "period": "Baroque",
+      "key": "G major",
+      "model": "Monte",
+      "level": 1,
+      "bpm": 100,
+      "events": [
+        {
+          "roman": "I6",
+          "beats": 2,
+          "notes": [47, 55, 62, 71]
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "notes": [48, 55, 64, 72]
+        },
+        {
+          "roman": "V6/V",
+          "beats": 2,
+          "notes": [49, 57, 64, 73]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [50, 57, 66, 74]
+        },
+        {
+          "roman": "V6/vi",
+          "beats": 2,
+          "notes": [51, 59, 66, 75]
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "notes": [52, 59, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 47],
+        [0, 0.5, 79],
+        [0.5, 0.5, 83],
+        [1, 0.5, 79],
+        [1.5, 0.5, 74],
+        [2, 2, 48],
+        [2, 0.5, 76],
+        [2, 0.5, 79],
+        [2.5, 0.5, 64],
+        [2.5, 0.5, 67],
+        [3, 0.5, 72],
+        [3.5, 0.5, 76],
+        [4, 2, 49],
+        [4, 0.5, 69],
+        [4, 0.5, 76],
+        [4.5, 0.5, 57],
+        [4.5, 0.5, 81],
+        [5, 0.5, 76],
+        [5.5, 0.5, 73],
+        [6, 2, 50],
+        [6, 0.5, 78],
+        [6, 0.5, 81],
+        [6.5, 0.5, 66],
+        [6.5, 0.5, 69],
+        [7, 0.5, 74],
+        [7.5, 0.5, 78],
+        [8, 2, 51],
+        [8, 0.5, 71],
+        [8, 0.5, 78],
+        [8.5, 0.5, 59],
+        [8.5, 0.5, 83],
+        [9, 0.5, 78],
+        [9.5, 0.5, 75],
+        [10, 2, 52],
+        [10, 0.5, 79],
+        [10.5, 0.5, 67],
+        [10.5, 0.5, 83],
+        [11, 0.5, 79],
+        [11.5, 0.5, 83]
+      ],
+      "explanation": "B–C sets up two more rising semitones, C♯–D and D♯–E. The last two pairs briefly make D and E minor sound like tonics.",
+      "explanationDe": "Auf H–C folgen die Halbtonschritte Cis–D und Dis–E. Die letzten beiden Paare lassen D-Dur und e-Moll kurz wie Toniken klingen.",
+      "source": {
+        "name": "DCML · op03n06a",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op03n06a.harmonies.tsv#L90-L95",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Kyle Quarles"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 94,
+        "endQuarter": 106
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-10-2-17",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 10",
+      "work": "Op. 14 No. 2 · II · Bars 17–18",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Monte",
+      "level": 1,
+      "bpm": 68,
+      "events": [
+        {
+          "roman": "V7",
+          "beats": 1,
+          "notes": [43, 59, 62, 65]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [48, 60, 64, 67]
+        },
+        {
+          "roman": "V7/ii",
+          "beats": 1,
+          "notes": [45, 61, 64, 67]
+        },
+        {
+          "roman": "ii",
+          "beats": 1,
+          "notes": [50, 62, 65, 69]
+        },
+        {
+          "roman": "V7/iii",
+          "beats": 1,
+          "notes": [47, 63, 66, 69]
+        },
+        {
+          "roman": "iii",
+          "beats": 1,
+          "notes": [52, 59, 64, 67]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 43],
+        [0, 0.5, 50],
+        [0, 0.5, 53],
+        [0, 0.5, 59],
+        [1, 0.5, 36],
+        [1, 0.5, 52],
+        [1, 0.5, 55],
+        [1, 0.5, 60],
+        [2, 0.5, 45],
+        [2, 0.5, 52],
+        [2, 0.5, 55],
+        [2, 0.5, 61],
+        [3, 0.5, 38],
+        [3, 0.5, 53],
+        [3, 0.5, 57],
+        [3, 0.5, 62],
+        [4, 0.5, 47],
+        [4, 0.5, 54],
+        [4, 0.5, 57],
+        [4, 0.5, 63],
+        [5, 0.5, 40],
+        [5, 0.5, 55],
+        [5, 0.5, 59],
+        [5, 0.5, 64]
+      ],
+      "explanation": "Three dominant sevenths in root position lead in turn to C major, D minor and E minor. Sing the three rising goals.",
+      "explanationDe": "Drei Dominantseptakkorde in Grundstellung führen nacheinander nach C-Dur, d-Moll und e-Moll. Sing die drei aufsteigenden Zieltöne.",
+      "source": {
+        "name": "DCML · 10-2",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/10-2.harmonies.tsv#L59-L64",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Daniel Grote (2.2.0)",
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 64.25,
+        "endQuarter": 70.25
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-10-3-204",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 10",
+      "work": "Op. 14 No. 2 · III · Bars 204–206",
+      "period": "Classical",
+      "key": "G major",
+      "model": "Monte",
+      "level": 2,
+      "bpm": 104,
+      "events": [
+        {
+          "roman": "V6/5",
+          "beats": 1,
+          "notes": [42, 57, 62, 72]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [43, 59, 62, 71]
+        },
+        {
+          "roman": "V6/5/ii",
+          "beats": 1,
+          "notes": [44, 59, 64, 74]
+        },
+        {
+          "roman": "ii",
+          "beats": 1,
+          "notes": [45, 60, 64, 72]
+        },
+        {
+          "roman": "V6/5/iii",
+          "beats": 1,
+          "notes": [46, 61, 66, 76]
+        },
+        {
+          "roman": "iii",
+          "beats": 1,
+          "notes": [47, 62, 66, 74]
+        },
+        {
+          "roman": "V6/5/IV",
+          "beats": 1,
+          "notes": [47, 62, 67, 77]
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 54],
+        [0, 0.5, 74],
+        [0.5, 0.5, 72],
+        [1, 1, 55],
+        [1, 0.5, 71],
+        [1.5, 0.5, 67],
+        [2, 1, 56],
+        [2, 0.5, 76],
+        [2.5, 0.5, 74],
+        [3, 1, 57],
+        [3, 0.5, 72],
+        [3.5, 0.5, 69],
+        [4, 1, 58],
+        [4, 0.5, 78],
+        [4.5, 0.5, 76],
+        [5, 1, 59],
+        [5, 0.5, 74],
+        [5.5, 0.5, 71],
+        [6, 1, 59],
+        [6, 1, 67],
+        [6, 0.5, 79],
+        [6.5, 0.5, 77],
+        [7, 1, 60],
+        [7, 1, 67],
+        [7, 0.5, 76],
+        [7.5, 0.5, 72]
+      ],
+      "explanation": "Four successive leading tones point to G, A, B and C. Each new pair starts higher, with a seventh chord in first inversion.",
+      "explanationDe": "Vier Leittöne zielen nacheinander auf G, A, H und C. Jedes Paar setzt höher mit einem Quintsextakkord ein.",
+      "source": {
+        "name": "DCML · 10-3",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/10-3.harmonies.tsv#L240-L247",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 305.5,
+        "endQuarter": 309.5
+      },
+      "targets": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "id": "dcml-31-1-91",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 31",
+      "work": "Op. 110 · I · Bars 91–92",
+      "period": "Classical",
+      "key": "Ab major",
+      "model": "Monte",
+      "level": 3,
+      "bpm": 96,
+      "events": [
+        {
+          "roman": "vii°/IV",
+          "beats": 0.5,
+          "notes": [48, 60, 63, 66]
+        },
+        {
+          "roman": "IV",
+          "beats": 3.5,
+          "notes": [49, 61, 65, 68]
+        },
+        {
+          "roman": "V6/5/V",
+          "beats": 0.5,
+          "notes": [50, 58, 65, 68]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [51, 58, 63, 67]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 60],
+        [0, 0.5, 63],
+        [0, 0.5, 90],
+        [0.5, 1, 61],
+        [0.5, 1, 65],
+        [0.5, 0.25, 89],
+        [0.75, 0.25, 87],
+        [1, 0.25, 85],
+        [1.25, 0.25, 84],
+        [1.5, 0.25, 83],
+        [1.75, 0.25, 82],
+        [2, 0.25, 81],
+        [2.25, 0.25, 80],
+        [2.5, 0.25, 79],
+        [2.75, 0.25, 78],
+        [3, 0.25, 77],
+        [3.25, 0.25, 76],
+        [3.5, 0.5, 49],
+        [3.5, 0.5, 53],
+        [3.5, 0.5, 56],
+        [3.5, 0.25, 75],
+        [3.75, 0.25, 73],
+        [4, 0.5, 50],
+        [4, 0.5, 53],
+        [4, 0.5, 56],
+        [4, 0.25, 72],
+        [4.25, 0.25, 70],
+        [4.5, 1, 51],
+        [4.5, 1, 55],
+        [4.5, 1, 70],
+        [4.5, 1, 75],
+        [6, 0.5, 51],
+        [6, 0.5, 58],
+        [6, 0.5, 67],
+        [6, 0.5, 75]
+      ],
+      "explanation": "A brief diminished chord leads to D♭ major. The next gesture aims up a step at E♭ major, this time with a dominant seventh.",
+      "explanationDe": "Ein kurzer verminderter Akkord führt nach Des-Dur. Die nächste Wendung zielt mit einem Dominantseptakkord eine Stufe höher nach Es-Dur.",
+      "source": {
+        "name": "DCML · 31-1",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/31-1.harmonies.tsv#L265-L268",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel (2.2.0)",
+          "John Heilig (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 272.75,
+        "endQuarter": 276
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-31-3-185",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 31",
+      "work": "Op. 110 · III · Bars 185–187",
+      "period": "Classical",
+      "key": "Ab major",
+      "model": "Monte",
+      "level": 3,
+      "bpm": 68,
+      "events": [
+        {
+          "roman": "V4/3/IV",
+          "beats": 1.5,
+          "notes": [51, 56, 60, 66]
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [49, 56, 61, 65]
+        },
+        {
+          "roman": "V6/5/V",
+          "beats": 0.5,
+          "notes": [50, 58, 65, 68]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [51, 58, 63, 67]
+        },
+        {
+          "roman": "vii°7/vi",
+          "beats": 0.5,
+          "notes": [52, 58, 61, 67]
+        },
+        {
+          "roman": "vi",
+          "beats": 1.5,
+          "notes": [53, 56, 60, 68]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.25, 51],
+        [0, 1.5, 72],
+        [0, 1, 78],
+        [0, 1.5, 84],
+        [0.25, 0.25, 56],
+        [0.5, 0.25, 54],
+        [0.75, 0.25, 56],
+        [1, 0.25, 55],
+        [1, 0.5, 75],
+        [1.25, 0.25, 56],
+        [1.5, 0.25, 49],
+        [1.5, 1, 77],
+        [1.5, 1.5, 89],
+        [1.75, 0.25, 56],
+        [2, 0.25, 55],
+        [2.25, 0.25, 56],
+        [2.5, 0.25, 50],
+        [2.5, 0.5, 77],
+        [2.5, 0.5, 82],
+        [2.75, 0.25, 56],
+        [3, 0.25, 51],
+        [3, 1, 75],
+        [3, 1, 82],
+        [3, 1, 87],
+        [3.25, 0.25, 55],
+        [3.5, 0.25, 51],
+        [3.75, 0.25, 55],
+        [4, 0.25, 52],
+        [4, 0.5, 73],
+        [4, 0.5, 79],
+        [4, 0.5, 85],
+        [4.25, 0.25, 58],
+        [4.5, 0.25, 53],
+        [4.5, 1.5, 72],
+        [4.5, 1.5, 80],
+        [4.5, 1.5, 84],
+        [4.75, 0.25, 60],
+        [5, 0.25, 56],
+        [5.25, 0.25, 60],
+        [5.5, 0.25, 59],
+        [5.75, 0.25, 60]
+      ],
+      "explanation": "Listen for three rising goals, D♭, E♭ and F minor. The final leading tone, E natural, belongs to a diminished seventh.",
+      "explanationDe": "Hör auf die steigenden Ziele Des-Dur, Es-Dur und f-Moll. Der letzte Leitton E gehört zu einem verminderten Septakkord.",
+      "source": {
+        "name": "DCML · 31-3",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/31-3.harmonies.tsv#L587-L592",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel (2.2.0)",
+          "Victor Zheng (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 570,
+        "endQuarter": 576
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-n06op18-6-04-255",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 6",
+      "work": "Op. 18 No. 6 · IV · Bars 255–260",
+      "period": "Classical",
+      "key": "Bb major",
+      "model": "Monte",
+      "level": 2,
+      "bpm": 83,
+      "events": [
+        {
+          "roman": "V6/5/IV",
+          "beats": 0.5,
+          "notes": [38, 53, 58, 68]
+        },
+        {
+          "roman": "IV",
+          "beats": 1.5,
+          "notes": [39, 55, 58, 67]
+        },
+        {
+          "roman": "V6/5/V",
+          "beats": 1.5,
+          "notes": [40, 55, 60, 70]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 1.5,
+          "notes": [41, 58, 62, 70]
+        },
+        {
+          "roman": "V7",
+          "beats": 1.5,
+          "notes": [41, 57, 63, 72]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [46, 58, 65, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 50],
+        [0, 0.5, 58],
+        [0, 0.5, 65],
+        [0, 0.25, 70],
+        [0.25, 0.25, 68],
+        [0.5, 0.5, 39],
+        [0.5, 0.25, 58],
+        [0.5, 1.5, 67],
+        [0.75, 0.25, 55],
+        [0.75, 0.25, 58],
+        [1, 0.5, 38],
+        [1.25, 0.25, 55],
+        [1.25, 0.25, 58],
+        [1.5, 0.5, 39],
+        [1.5, 0.25, 58],
+        [1.5, 0.25, 67],
+        [1.75, 0.25, 55],
+        [1.75, 0.25, 58],
+        [2, 0.5, 40],
+        [2, 0.25, 58],
+        [2, 0.25, 60],
+        [2, 1.5, 82],
+        [2.25, 0.25, 55],
+        [2.25, 0.25, 58],
+        [2.5, 0.5, 39],
+        [2.75, 0.25, 55],
+        [2.75, 0.25, 58],
+        [3, 0.5, 40],
+        [3, 0.25, 58],
+        [3, 0.25, 60],
+        [3.25, 0.25, 55],
+        [3.25, 0.25, 58],
+        [3.5, 0.5, 41],
+        [3.5, 0.25, 58],
+        [3.5, 0.25, 62],
+        [3.5, 1.75, 77],
+        [3.75, 0.25, 53],
+        [3.75, 0.25, 58],
+        [4, 0.5, 40],
+        [4.25, 0.25, 53],
+        [4.25, 0.25, 58],
+        [4.5, 0.5, 41],
+        [4.5, 0.25, 58],
+        [4.5, 0.25, 62],
+        [4.75, 0.25, 53],
+        [4.75, 0.25, 58],
+        [5, 0.5, 53],
+        [5, 0.25, 57],
+        [5, 0.25, 63],
+        [5.25, 0.25, 53],
+        [5.25, 0.25, 57],
+        [5.25, 0.25, 76],
+        [5.5, 0.5, 41],
+        [5.5, 0.25, 75],
+        [5.75, 0.25, 53],
+        [5.75, 0.25, 57],
+        [5.75, 0.25, 74],
+        [6, 0.5, 41],
+        [6, 0.25, 57],
+        [6, 0.25, 63],
+        [6, 0.25, 72],
+        [6.25, 0.25, 53],
+        [6.25, 0.25, 57],
+        [6.25, 0.25, 77],
+        [6.5, 0.5, 46],
+        [6.5, 0.5, 58],
+        [6.5, 0.5, 62],
+        [6.5, 0.5, 70],
+        [7, 0.5, 53],
+        [7, 0.5, 62],
+        [7.25, 0.25, 65]
+      ],
+      "explanation": "D leads to E♭ and E natural leads to F. The second arrival supports a six-four before the dominant seventh sounds.",
+      "explanationDe": "D führt zum Es, dann führt E zum F. Über dem zweiten Zielton erklingt vor dem Dominantseptakkord ein Quartsextvorhalt.",
+      "source": {
+        "name": "DCML · n06op18-6_04",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n06op18-6_04.harmonies.tsv#L408-L413",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 410,
+        "endQuarter": 417.5
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-n07op59-1-02-412",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 7",
+      "work": "Op. 59 No. 1 · II · Bars 412–415",
+      "period": "Classical",
+      "key": "Bb major",
+      "model": "Monte",
+      "level": 3,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "V6/5/ii",
+          "beats": 1,
+          "notes": [47, 55, 62, 65]
+        },
+        {
+          "roman": "ii",
+          "beats": 1,
+          "notes": [48, 55, 63, 67]
+        },
+        {
+          "roman": "V6/5/iii",
+          "beats": 1,
+          "notes": [49, 57, 64, 67]
+        },
+        {
+          "roman": "iii",
+          "beats": 1,
+          "notes": [50, 57, 65, 69]
+        },
+        {
+          "roman": "V6/5/IV",
+          "beats": 1,
+          "notes": [50, 58, 65, 68]
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [51, 58, 63, 67]
+        },
+        {
+          "roman": "V6/5/V",
+          "beats": 1,
+          "notes": [52, 55, 60, 70]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [53, 57, 60, 69]
+        },
+        {
+          "roman": "V6/5/vi",
+          "beats": 1,
+          "notes": [54, 57, 62, 72]
+        },
+        {
+          "roman": "vi",
+          "beats": 1,
+          "notes": [55, 58, 62, 70]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 47],
+        [0, 0.5, 50],
+        [0, 0.5, 67],
+        [0, 0.5, 77],
+        [0.5, 0.5, 50],
+        [0.5, 0.5, 55],
+        [0.5, 0.5, 65],
+        [0.5, 0.5, 74],
+        [1, 0.5, 48],
+        [1, 0.5, 51],
+        [1, 0.5, 67],
+        [1, 0.5, 75],
+        [1.5, 0.5, 51],
+        [1.5, 0.5, 55],
+        [1.5, 0.5, 63],
+        [1.5, 0.5, 72],
+        [2, 0.5, 49],
+        [2, 0.5, 52],
+        [2, 0.5, 69],
+        [2, 0.5, 79],
+        [2.5, 0.5, 52],
+        [2.5, 0.5, 57],
+        [2.5, 0.5, 67],
+        [2.5, 0.5, 76],
+        [3, 0.5, 50],
+        [3, 0.5, 53],
+        [3, 0.5, 69],
+        [3, 0.5, 77],
+        [3.5, 0.5, 53],
+        [3.5, 0.5, 57],
+        [3.5, 0.5, 65],
+        [3.5, 0.5, 74],
+        [4, 0.5, 50],
+        [4, 0.5, 53],
+        [4, 0.5, 70],
+        [4, 0.5, 80],
+        [4.5, 0.5, 53],
+        [4.5, 0.5, 58],
+        [4.5, 0.5, 68],
+        [4.5, 0.5, 77],
+        [5, 0.5, 51],
+        [5, 0.5, 55],
+        [5, 0.5, 70],
+        [5, 0.5, 79],
+        [5.5, 0.5, 55],
+        [5.5, 0.5, 58],
+        [5.5, 0.5, 67],
+        [5.5, 0.5, 75],
+        [6, 0.5, 52],
+        [6, 0.5, 55],
+        [6, 0.5, 72],
+        [6, 0.5, 82],
+        [6.5, 0.5, 55],
+        [6.5, 0.5, 60],
+        [6.5, 0.5, 70],
+        [6.5, 0.5, 79],
+        [7, 0.5, 53],
+        [7, 0.5, 57],
+        [7, 0.5, 72],
+        [7, 0.5, 81],
+        [7.5, 0.5, 57],
+        [7.5, 0.5, 60],
+        [7.5, 0.5, 69],
+        [7.5, 0.5, 77],
+        [8, 0.5, 54],
+        [8, 0.5, 57],
+        [8, 0.5, 74],
+        [8, 0.5, 84],
+        [8.5, 0.5, 57],
+        [8.5, 0.5, 62],
+        [8.5, 0.5, 72],
+        [8.5, 0.5, 81],
+        [9, 0.5, 55],
+        [9, 0.5, 58],
+        [9, 0.5, 74],
+        [9, 0.5, 82],
+        [9.5, 0.5, 58],
+        [9.5, 0.5, 62],
+        [9.5, 0.5, 70],
+        [9.5, 0.5, 79]
+      ],
+      "explanation": "The goal notes C–D–E♭–F–G form a scale. Each is approached by its own leading tone in the bass.",
+      "explanationDe": "Die Zieltöne C–D–Es–F–G bilden eine Tonleiter. Im Bass geht jedem sein eigener Leitton voraus.",
+      "source": {
+        "name": "DCML · n07op59-1_02",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n07op59-1_02.harmonies.tsv#L545-L554",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 617,
+        "endQuarter": 622
+      },
+      "targets": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "id": "dcml-n11op95-04-151",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 11",
+      "work": "Op. 95 · IV · Bars 151–155",
+      "period": "Classical",
+      "key": "F major",
+      "model": "Monte",
+      "level": 1,
+      "bpm": 118,
+      "events": [
+        {
+          "roman": "V7/IV",
+          "beats": 2,
+          "notes": [41, 60, 69, 75]
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "V7/IV",
+          "beats": 2,
+          "notes": [41, 57, 63, 72]
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "V7/V",
+          "beats": 2,
+          "notes": [43, 59, 65, 74]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [48, 60, 67, 76]
+        },
+        {
+          "roman": "V7/V",
+          "beats": 2,
+          "notes": [43, 59, 65, 74]
+        },
+        {
+          "roman": "V",
+          "beats": 4,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 41],
+        [0, 1, 65],
+        [0, 1, 75],
+        [0, 1, 81],
+        [1.5, 0.5, 41],
+        [1.5, 0.5, 53],
+        [1.5, 0.5, 75],
+        [1.5, 0.5, 81],
+        [2, 1, 46],
+        [2, 1, 58],
+        [2, 1, 74],
+        [2, 1, 82],
+        [4, 1, 41],
+        [4, 1, 65],
+        [4, 1, 75],
+        [4, 1, 81],
+        [5.5, 0.5, 41],
+        [5.5, 0.5, 53],
+        [5.5, 0.5, 75],
+        [5.5, 0.5, 81],
+        [6, 1, 46],
+        [6, 1, 58],
+        [6, 1, 74],
+        [6, 1, 82],
+        [8, 1, 43],
+        [8, 1, 65],
+        [8, 1, 74],
+        [8, 1, 83],
+        [9.5, 0.5, 43],
+        [9.5, 0.5, 55],
+        [9.5, 0.5, 74],
+        [9.5, 0.5, 83],
+        [10, 1, 36],
+        [10, 1, 67],
+        [10, 1, 76],
+        [10, 1, 84],
+        [12, 1, 43],
+        [12, 1, 71],
+        [12, 1, 74],
+        [12, 1, 89],
+        [13.5, 0.5, 43],
+        [13.5, 0.5, 71],
+        [13.5, 0.5, 74],
+        [13.5, 0.5, 89],
+        [14, 1, 36],
+        [14, 1, 64],
+        [14, 1, 72],
+        [14, 1, 76],
+        [14, 0.5, 88],
+        [14.5, 0.5, 84],
+        [15, 0.5, 84],
+        [15.5, 0.5, 84],
+        [16, 0.5, 84],
+        [16.5, 0.5, 84],
+        [17, 0.5, 84],
+        [17.5, 0.5, 84]
+      ],
+      "explanation": "The quartet repeats the turn to B♭ twice, then repeats the whole idea a step higher on C. Listen in groups of four chords.",
+      "explanationDe": "Das Quartett wendet sich zweimal nach B und dann zweimal eine Stufe höher nach C. Hör jeweils vier Akkorde als Einheit.",
+      "source": {
+        "name": "DCML · n11op95_04",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n11op95_04.harmonies.tsv#L290-L297",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 463.5,
+        "endQuarter": 481.5
+      },
+      "targets": [1, 2, 4, 5]
+    },
+    {
+      "id": "dcml-03-2-59",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 3",
+      "work": "Op. 2 No. 3 · II · Bars 59–62",
+      "period": "Classical",
+      "key": "E major",
+      "model": "Monte",
+      "level": 3,
+      "bpm": 116,
+      "events": [
+        {
+          "roman": "V4/2/IV",
+          "beats": 2,
+          "notes": [50, 56, 64, 71]
+        },
+        {
+          "roman": "IV6",
+          "beats": 2,
+          "notes": [49, 57, 64, 73]
+        },
+        {
+          "roman": "V4/3/V",
+          "beats": 2,
+          "notes": [49, 54, 64, 70]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [47, 56, 64, 68]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [47, 54, 63, 69]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [52, 59, 64, 68]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 50],
+        [0.25, 0.25, 56],
+        [0.5, 0.25, 59],
+        [0.5, 1, 78],
+        [0.75, 0.25, 64],
+        [1, 0.25, 66],
+        [1.25, 0.25, 64],
+        [1.5, 0.25, 56],
+        [1.5, 0.5, 76],
+        [1.75, 0.25, 64],
+        [2, 0.5, 49],
+        [2.25, 0.25, 57],
+        [2.5, 0.25, 61],
+        [2.5, 1, 84],
+        [2.75, 0.25, 64],
+        [3, 0.25, 66],
+        [3.25, 0.25, 64],
+        [3.5, 0.25, 57],
+        [3.5, 0.5, 85],
+        [3.75, 0.25, 64],
+        [4, 0.5, 49],
+        [4.25, 0.25, 58],
+        [4.5, 0.25, 61],
+        [4.5, 1, 87],
+        [4.75, 0.25, 64],
+        [5, 0.25, 66],
+        [5.25, 0.25, 64],
+        [5.5, 0.25, 58],
+        [5.5, 0.5, 88],
+        [5.75, 0.25, 64],
+        [6, 0.5, 47],
+        [6.25, 0.5, 59],
+        [6.5, 1, 70],
+        [6.75, 0.25, 64],
+        [7, 0.25, 68],
+        [7.25, 0.25, 64],
+        [7.5, 0.25, 56],
+        [7.5, 0.5, 71],
+        [7.75, 0.25, 64],
+        [8, 0.5, 47],
+        [8.25, 0.5, 57],
+        [8.5, 1, 60],
+        [8.75, 0.25, 63],
+        [9, 0.25, 66],
+        [9.25, 0.25, 63],
+        [9.5, 0.25, 57],
+        [9.5, 0.5, 59],
+        [9.75, 0.25, 63],
+        [10, 0.5, 52],
+        [10.25, 0.25, 56],
+        [10.5, 0.25, 59],
+        [10.5, 1, 70],
+        [10.75, 0.25, 64],
+        [11, 0.25, 66],
+        [11.25, 0.25, 64],
+        [11.5, 0.25, 56],
+        [11.5, 0.5, 71],
+        [11.75, 0.25, 64]
+      ],
+      "explanation": "E7 resolves to A major. The answering F♯7 aims at B, where a six-four leads into B7. The roots rise even as the bass changes direction.",
+      "explanationDe": "E7 löst sich nach A-Dur auf. Fis7 zielt auf H, wo der Quartsextvorhalt in H7 übergeht. Die Grundtöne steigen trotz des Richtungswechsels im Bass.",
+      "source": {
+        "name": "DCML · 03-2",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/03-2.harmonies.tsv#L169-L174",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.2.0)",
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 117,
+        "endQuarter": 123
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-k279-1-52",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 1",
+      "work": "K. 279 · I · Bars 52–56",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Ponte",
+      "level": 2,
+      "bpm": 118,
+      "events": [
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [43, 53, 62, 71]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [43, 55, 64, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [43, 55, 64, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [43, 55, 62, 71]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [43, 53, 62, 71]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [43, 55, 64, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [43, 55, 64, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [43, 55, 62, 71]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 1,
+          "notes": [43, 55, 64, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [43, 55, 62, 71]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [48, 55, 64, 72]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.25, 43],
+        [0, 1, 74],
+        [0, 1, 77],
+        [0.25, 0.25, 55],
+        [0.5, 0.25, 54],
+        [0.75, 0.25, 55],
+        [1, 0.25, 57],
+        [1, 1, 77],
+        [1, 1, 86],
+        [1.25, 0.25, 55],
+        [1.5, 0.25, 54],
+        [1.75, 0.25, 55],
+        [2, 1, 43],
+        [2, 0.25, 76],
+        [2.25, 0.25, 72],
+        [2.5, 0.25, 77],
+        [2.75, 0.25, 74],
+        [3, 0.25, 79],
+        [3.25, 0.25, 76],
+        [3.5, 0.25, 81],
+        [3.75, 0.25, 77],
+        [4, 0.25, 43],
+        [4, 1, 76],
+        [4, 1, 79],
+        [4.25, 0.25, 55],
+        [4.5, 0.25, 54],
+        [4.75, 0.25, 55],
+        [5, 0.25, 57],
+        [5, 1, 76],
+        [5, 1, 84],
+        [5.25, 0.25, 55],
+        [5.5, 0.25, 54],
+        [5.75, 0.25, 55],
+        [6, 1, 43],
+        [6, 0.25, 71],
+        [6.25, 0.25, 67],
+        [6.5, 0.25, 72],
+        [6.75, 0.25, 69],
+        [7, 0.25, 74],
+        [7.25, 0.25, 71],
+        [7.5, 0.25, 76],
+        [7.75, 0.25, 72],
+        [8, 0.25, 55],
+        [8, 1, 74],
+        [8, 1, 77],
+        [8.25, 0.25, 67],
+        [8.5, 0.25, 66],
+        [8.75, 0.25, 67],
+        [9, 0.25, 69],
+        [9, 1, 77],
+        [9, 1, 86],
+        [9.25, 0.25, 67],
+        [9.5, 0.25, 66],
+        [9.75, 0.25, 67],
+        [10, 1, 55],
+        [10, 0.25, 76],
+        [10.25, 0.25, 72],
+        [10.5, 0.25, 77],
+        [10.75, 0.25, 74],
+        [11, 0.25, 79],
+        [11.25, 0.25, 76],
+        [11.5, 0.25, 81],
+        [11.75, 0.25, 77],
+        [12, 0.25, 55],
+        [12, 1, 76],
+        [12, 1, 79],
+        [12.25, 0.25, 67],
+        [12.5, 0.25, 66],
+        [12.75, 0.25, 67],
+        [13, 0.25, 69],
+        [13, 1, 76],
+        [13, 1, 84],
+        [13.25, 0.25, 67],
+        [13.5, 0.25, 66],
+        [13.75, 0.25, 67],
+        [14, 1, 55],
+        [14, 0.25, 74],
+        [14, 0.25, 83],
+        [14.25, 0.25, 79],
+        [14.5, 0.25, 78],
+        [14.75, 0.25, 79],
+        [15, 0.25, 84],
+        [15.25, 0.25, 79],
+        [15.5, 0.25, 76],
+        [15.75, 0.25, 72],
+        [16, 0.25, 79],
+        [16.25, 0.25, 55],
+        [16.25, 0.25, 67],
+        [16.5, 0.25, 54],
+        [16.5, 0.25, 66],
+        [16.75, 0.25, 55],
+        [16.75, 0.25, 67],
+        [17, 0.25, 60],
+        [17, 0.25, 72],
+        [17.25, 0.25, 55],
+        [17.25, 0.25, 67],
+        [17.5, 0.25, 52],
+        [17.5, 0.25, 64],
+        [17.75, 0.25, 48],
+        [17.75, 0.25, 60]
+      ],
+      "explanation": "The same G supports two waves of changing harmony. Listen for the quick exchanges just before the bass finally moves to C.",
+      "explanationDe": "Dasselbe G trägt zwei Wellen wechselnder Harmonien. Achte auf den raschen Wechsel kurz bevor der Bass endlich zum C geht.",
+      "source": {
+        "name": "DCML · K279-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K279-1.harmonies.tsv#L132-L142",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 204,
+        "endQuarter": 222
+      },
+      "targets": [1, 3, 4]
+    },
+    {
+      "id": "dcml-k282-1-20",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 4",
+      "work": "K. 282 · I · Bars 20–22",
+      "period": "Classical",
+      "key": "Eb major",
+      "model": "Ponte",
+      "level": 2,
+      "bpm": 64,
+      "events": [
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "vii°/V",
+          "beats": 1,
+          "pedal": "V",
+          "notes": [46, 57, 63, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "vii°/V",
+          "beats": 1,
+          "pedal": "V",
+          "notes": [46, 57, 63, 72]
+        },
+        {
+          "roman": "vii°/V",
+          "beats": 1,
+          "pedal": "V",
+          "notes": [46, 57, 63, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 3,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [51, 58, 67, 75]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 58],
+        [0, 1, 62],
+        [0.125, 0.125, 70],
+        [0.25, 0.125, 69],
+        [0.375, 0.125, 70],
+        [0.5, 0.125, 69],
+        [0.625, 0.125, 70],
+        [0.75, 0.125, 72],
+        [0.875, 0.125, 70],
+        [1, 1, 58],
+        [1, 0.5, 60],
+        [1.125, 0.125, 75],
+        [1.25, 0.125, 74],
+        [1.375, 0.125, 75],
+        [1.5, 0.5, 63],
+        [1.5, 0.125, 74],
+        [1.625, 0.125, 72],
+        [1.75, 0.125, 70],
+        [1.875, 0.125, 69],
+        [2, 1, 58],
+        [2, 1, 62],
+        [2.125, 0.125, 70],
+        [2.25, 0.125, 69],
+        [2.375, 0.125, 70],
+        [2.5, 0.125, 69],
+        [2.625, 0.125, 70],
+        [2.75, 0.125, 72],
+        [2.875, 0.125, 70],
+        [3, 1, 58],
+        [3, 0.5, 60],
+        [3.125, 0.125, 75],
+        [3.25, 0.125, 74],
+        [3.375, 0.125, 75],
+        [3.5, 0.5, 63],
+        [3.5, 0.125, 74],
+        [3.625, 0.125, 72],
+        [3.75, 0.125, 70],
+        [3.875, 0.125, 69],
+        [4, 1, 58],
+        [4, 1, 63],
+        [4, 0.5, 69],
+        [4.5, 0.375, 72],
+        [4.875, 0.125, 70],
+        [5, 1, 58],
+        [5, 1, 62],
+        [5, 1, 70],
+        [6, 0.25, 71],
+        [6.25, 0.25, 72],
+        [6.5, 0.25, 74],
+        [6.75, 0.25, 72],
+        [7, 0.25, 70],
+        [7.25, 0.25, 68],
+        [7.5, 0.25, 67],
+        [7.75, 0.25, 65],
+        [8, 0.25, 51],
+        [8, 0.5, 67],
+        [8.25, 0.25, 55],
+        [8.5, 0.25, 58],
+        [8.75, 0.25, 63],
+        [9, 0.25, 51],
+        [9, 0.5, 70],
+        [9.25, 0.25, 55],
+        [9.5, 0.25, 58],
+        [9.75, 0.25, 63]
+      ],
+      "explanation": "B♭ stays in the bass while a diminished triad pulls repeatedly back to B♭ major. The opening theme then returns in E♭.",
+      "explanationDe": "Das B bleibt im Bass, während ein verminderter Dreiklang immer wieder nach B-Dur drängt. Dann kehrt das Anfangsthema in Es-Dur zurück.",
+      "source": {
+        "name": "DCML · K282-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K282-1.harmonies.tsv#L56-L62",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 76,
+        "endQuarter": 86
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k282-2-55",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 4",
+      "work": "K. 282 · II · Bars 55–61",
+      "period": "Classical",
+      "key": "Eb major",
+      "model": "Ponte",
+      "level": 1,
+      "bpm": 124,
+      "events": [
+        {
+          "roman": "V",
+          "beats": 6,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 3,
+          "notes": [46, 58, 67, 75]
+        },
+        {
+          "roman": "V7",
+          "beats": 1,
+          "notes": [46, 56, 65, 74]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [46, 56, 65, 74]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 3,
+          "notes": [46, 55, 63, 75]
+        },
+        {
+          "roman": "V7",
+          "beats": 3,
+          "notes": [46, 56, 65, 74]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [51, 58, 67, 75]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 46],
+        [0, 1, 58],
+        [0, 1, 82],
+        [2, 0.25, 46],
+        [2, 0.25, 58],
+        [2.25, 0.25, 47],
+        [2.25, 0.25, 59],
+        [2.5, 0.25, 46],
+        [2.5, 0.25, 58],
+        [2.75, 0.25, 45],
+        [2.75, 0.25, 57],
+        [3, 1, 46],
+        [3, 1, 58],
+        [5, 0.25, 70],
+        [5.25, 0.25, 72],
+        [5.5, 0.25, 70],
+        [5.75, 0.25, 69],
+        [6, 0.5, 63],
+        [6, 1, 67],
+        [6, 1, 70],
+        [6.5, 0.5, 58],
+        [7, 0.5, 63],
+        [7, 1, 67],
+        [7.5, 0.5, 58],
+        [7.75, 0.25, 70],
+        [8, 0.5, 63],
+        [8, 1, 67],
+        [8, 0.75, 75],
+        [8.5, 0.5, 58],
+        [8.75, 0.25, 75],
+        [9, 0.5, 65],
+        [9, 1, 68],
+        [9, 1, 75],
+        [9.5, 0.5, 58],
+        [10, 0.5, 65],
+        [10, 1, 68],
+        [10, 1, 74],
+        [10.5, 0.5, 58],
+        [11, 0.5, 65],
+        [11, 1, 68],
+        [11, 0.25, 70],
+        [11.25, 0.25, 72],
+        [11.5, 0.5, 58],
+        [11.5, 0.25, 70],
+        [11.75, 0.25, 69],
+        [12, 0.5, 63],
+        [12, 1, 67],
+        [12, 1, 70],
+        [12.5, 0.5, 58],
+        [13, 0.5, 63],
+        [13, 1, 67],
+        [13.5, 0.5, 58],
+        [13.75, 0.25, 70],
+        [14, 0.5, 63],
+        [14, 1, 67],
+        [14, 0.75, 79],
+        [14.5, 0.5, 58],
+        [14.75, 0.25, 79],
+        [15, 0.5, 62],
+        [15, 1, 65],
+        [15, 1, 82],
+        [15.5, 0.5, 58],
+        [16, 0.5, 62],
+        [16, 1, 65],
+        [16, 1, 80],
+        [16.5, 0.5, 58],
+        [17, 0.5, 62],
+        [17, 1, 65],
+        [17, 0.25, 80],
+        [17.25, 0.25, 82],
+        [17.5, 0.5, 58],
+        [17.5, 0.25, 80],
+        [17.75, 0.25, 77],
+        [18, 1, 63],
+        [18, 0.25, 79],
+        [18.25, 0.25, 80],
+        [18.5, 0.25, 79],
+        [18.75, 0.25, 75],
+        [19, 0.33333, 82],
+        [19.333333, 0.333337, 80],
+        [19.666667, 0.333333, 79]
+      ],
+      "explanation": "In the second minuet, B♭ holds the bridge together. E♭ major sounds twice over that bass before E♭ itself returns below.",
+      "explanationDe": "Im zweiten Menuett hält das B die Brücke zusammen. Es-Dur erklingt zweimal über diesem Bass, bevor das Es selbst im Bass zurückkehrt.",
+      "source": {
+        "name": "DCML · K282-2",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K282-2.harmonies.tsv#L101-L108",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 163,
+        "endQuarter": 183
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k283-1-63",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 5",
+      "work": "K. 283 · I · Bars 63–72",
+      "period": "Classical",
+      "key": "G major",
+      "model": "Ponte",
+      "level": 1,
+      "bpm": 154,
+      "events": [
+        {
+          "roman": "I6/4",
+          "beats": 3,
+          "notes": [50, 55, 67, 71]
+        },
+        {
+          "roman": "V7",
+          "beats": 6,
+          "notes": [50, 57, 66, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 3,
+          "notes": [50, 55, 67, 71]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [50, 55, 67, 71]
+        },
+        {
+          "roman": "V7",
+          "beats": 1,
+          "notes": [50, 57, 66, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 6,
+          "notes": [50, 57, 66, 74]
+        },
+        {
+          "roman": "V7",
+          "beats": 6,
+          "notes": [50, 57, 66, 72]
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [55, 59, 67, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 62],
+        [0, 0.5, 79],
+        [0, 0.5, 83],
+        [0.5, 0.5, 62],
+        [0.5, 0.5, 78],
+        [0.5, 0.5, 81],
+        [1, 0.5, 62],
+        [1, 0.5, 76],
+        [1, 0.5, 79],
+        [1.5, 0.5, 62],
+        [1.5, 0.5, 74],
+        [1.5, 0.5, 78],
+        [2, 0.5, 62],
+        [2, 0.5, 72],
+        [2, 0.5, 76],
+        [2.5, 0.5, 62],
+        [2.5, 0.5, 71],
+        [2.5, 0.5, 74],
+        [3, 0.5, 50],
+        [3, 1, 69],
+        [3, 1, 72],
+        [3.5, 0.5, 62],
+        [4, 0.5, 62],
+        [4.5, 0.5, 62],
+        [4.5, 0.16667, 74],
+        [4.666667, 0.166663, 72],
+        [4.833333, 0.166667, 71],
+        [5, 0.5, 62],
+        [5, 0.5, 72],
+        [5.5, 0.5, 62],
+        [5.5, 0.5, 72],
+        [6, 0.5, 62],
+        [6, 0.5, 78],
+        [6, 0.5, 81],
+        [6.5, 0.5, 62],
+        [6.5, 0.5, 76],
+        [6.5, 0.5, 79],
+        [7, 0.5, 62],
+        [7, 0.5, 74],
+        [7, 0.5, 78],
+        [7.5, 0.5, 62],
+        [7.5, 0.5, 72],
+        [7.5, 0.5, 76],
+        [8, 0.5, 62],
+        [8, 0.5, 71],
+        [8, 0.5, 74],
+        [8.5, 0.5, 62],
+        [8.5, 0.5, 69],
+        [8.5, 0.5, 72],
+        [9, 0.5, 50],
+        [9, 1, 67],
+        [9, 1, 71],
+        [9.5, 0.5, 62],
+        [10, 0.5, 62],
+        [10.5, 0.5, 62],
+        [10.5, 0.16667, 72],
+        [10.666667, 0.166663, 71],
+        [10.833333, 0.166667, 69],
+        [11, 0.5, 62],
+        [11, 0.5, 71],
+        [11.5, 0.5, 62],
+        [11.5, 0.5, 71],
+        [12, 0.5, 62],
+        [12, 0.5, 71],
+        [12, 0.5, 79],
+        [12.5, 0.5, 62],
+        [12.5, 0.5, 69],
+        [12.5, 0.5, 78],
+        [13, 0.5, 62],
+        [13, 0.5, 72],
+        [13, 0.5, 76],
+        [13.5, 0.5, 62],
+        [13.5, 0.5, 71],
+        [13.5, 0.5, 74],
+        [14, 0.5, 62],
+        [14, 0.5, 69],
+        [14, 0.5, 72],
+        [14.5, 0.5, 62],
+        [14.5, 0.5, 67],
+        [14.5, 0.5, 71],
+        [15, 1, 62],
+        [15, 1, 66],
+        [15, 1, 69],
+        [16.5, 0.25, 50],
+        [16.5, 0.25, 62],
+        [16.75, 0.25, 52],
+        [16.75, 0.25, 64],
+        [17, 0.5, 54],
+        [17, 0.5, 66],
+        [17.5, 0.5, 55],
+        [17.5, 0.5, 67],
+        [18, 1, 57],
+        [18, 1, 69],
+        [19.5, 0.25, 54],
+        [19.5, 0.25, 66],
+        [19.75, 0.25, 55],
+        [19.75, 0.25, 67],
+        [20, 0.5, 57],
+        [20, 0.5, 69],
+        [20.5, 0.5, 59],
+        [20.5, 0.5, 71],
+        [21, 1, 60],
+        [21, 1, 72],
+        [22.5, 0.25, 84],
+        [22.75, 0.25, 83],
+        [23, 0.5, 81],
+        [23.5, 0.25, 81],
+        [23.75, 0.25, 79],
+        [24, 0.5, 78],
+        [24.5, 0.25, 78],
+        [24.75, 0.25, 76],
+        [25, 0.5, 74],
+        [25.5, 0.25, 74],
+        [25.75, 0.25, 73],
+        [26, 0.75, 74],
+        [26.75, 0.25, 71],
+        [27, 0.5, 55],
+        [27, 1, 74],
+        [27.5, 0.5, 59],
+        [28, 0.5, 62],
+        [28.5, 0.5, 59],
+        [29, 0.5, 62],
+        [29, 1, 67],
+        [29.5, 0.5, 59]
+      ],
+      "explanation": "The D in the bass turns each apparent G major arrival into a six-four. Only the return of G in the bass releases the tension.",
+      "explanationDe": "Das D im Bass macht jeden scheinbaren G-Dur-Zielklang zum Quartsextakkord. Erst die Rückkehr des G im Bass löst die Spannung.",
+      "source": {
+        "name": "DCML · K283-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K283-1.harmonies.tsv#L175-L183",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Tal Soker"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 187,
+        "endQuarter": 217
+      },
+      "targets": [1, 2, 5]
+    },
+    {
+      "id": "dcml-k570-2-41",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 17",
+      "work": "K. 570 · II · Bars 41–44",
+      "period": "Classical",
+      "key": "Eb major",
+      "model": "Ponte",
+      "level": 3,
+      "bpm": 110,
+      "events": [
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [46, 62, 65, 70]
+        },
+        {
+          "roman": "vii°7/V",
+          "beats": 2,
+          "pedal": "V",
+          "notes": [46, 63, 66, 69, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [46, 62, 65, 70]
+        },
+        {
+          "roman": "vii°7/V",
+          "beats": 2,
+          "pedal": "V",
+          "notes": [46, 63, 66, 69, 72]
+        },
+        {
+          "roman": "V7",
+          "beats": 8,
+          "notes": [46, 62, 65, 68]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [46, 62, 65, 68]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [46, 62, 65, 68]
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [51, 63, 67, 70]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2.5, 70],
+        [0.5, 2, 58],
+        [1, 0.5, 62],
+        [1.5, 0.5, 65],
+        [2, 1, 66],
+        [2.5, 0.5, 69],
+        [3, 1, 63],
+        [3, 0.5, 78],
+        [3.5, 0.5, 69],
+        [4, 2.5, 70],
+        [4.5, 0.5, 58],
+        [5, 0.5, 62],
+        [5.5, 0.5, 65],
+        [6, 1, 66],
+        [6.5, 0.5, 69],
+        [7, 1, 63],
+        [7, 0.5, 78],
+        [7.5, 0.5, 69],
+        [8, 2.5, 70],
+        [8.5, 2, 58],
+        [9, 0.5, 62],
+        [9.5, 0.5, 65],
+        [10, 9, 68],
+        [10.5, 0.5, 74],
+        [11, 0.5, 77],
+        [11.5, 0.5, 80],
+        [12, 7, 58],
+        [12, 0.5, 83],
+        [12.5, 0.5, 84],
+        [13, 0.5, 86],
+        [13.5, 0.5, 84],
+        [14, 0.5, 82],
+        [14.5, 0.5, 80],
+        [15, 0.5, 79],
+        [15.5, 0.5, 77],
+        [16, 1.5, 75],
+        [17.5, 0.25, 77],
+        [17.75, 0.25, 75],
+        [18, 1, 74],
+        [20, 2, 39],
+        [20, 2, 51],
+        [20, 2, 67],
+        [20, 2, 70],
+        [22, 1, 63],
+        [22, 1, 67]
+      ],
+      "explanation": "Hear the diminished seventh move twice against the B♭ pedal. The long dominant seventh then delays the return to E♭.",
+      "explanationDe": "Zweimal bewegt sich der verminderte Septakkord über dem Orgelpunkt B. Der lange Dominantseptakkord verzögert die Rückkehr nach Es-Dur.",
+      "source": {
+        "name": "DCML · K570-2",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K570-2.harmonies.tsv#L193-L200",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 166,
+        "endQuarter": 177.5
+      },
+      "targets": [1, 2, 4]
+    },
+    {
+      "id": "dcml-k533-1-138",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 15",
+      "work": "K. 533 · I · Bars 138–145",
+      "period": "Classical",
+      "key": "F major",
+      "model": "Ponte",
+      "level": 3,
+      "bpm": 84,
+      "events": [
+        {
+          "roman": "V7",
+          "beats": 0.5,
+          "notes": [48, 55, 64, 70]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 0.5,
+          "notes": [48, 57, 65, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 0.5,
+          "notes": [48, 55, 64, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 0.5,
+          "notes": [48, 57, 65, 72]
+        },
+        {
+          "roman": "V7",
+          "beats": 0.5,
+          "notes": [48, 55, 64, 70]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 0.5,
+          "notes": [48, 57, 65, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 0.5,
+          "notes": [48, 55, 64, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 0.5,
+          "notes": [48, 57, 65, 72]
+        },
+        {
+          "roman": "V7",
+          "beats": 11.5,
+          "notes": [48, 55, 64, 70]
+        },
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [53, 57, 65, 72]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 60],
+        [0, 0.5, 64],
+        [0, 0.166665, 82],
+        [0.166667, 0.166668, 84],
+        [0.333333, 0.166667, 82],
+        [0.5, 0.5, 65],
+        [0.5, 0.166665, 81],
+        [0.666667, 0.166668, 82],
+        [0.833333, 0.166667, 81],
+        [1, 0.5, 67],
+        [1, 0.166665, 79],
+        [1.166667, 0.166668, 81],
+        [1.333333, 0.166667, 79],
+        [1.5, 0.5, 69],
+        [1.5, 0.166665, 77],
+        [1.666667, 0.166668, 79],
+        [1.833333, 0.166667, 77],
+        [2, 2, 60],
+        [2, 0.5, 70],
+        [2, 0.166665, 76],
+        [2.166667, 0.166668, 74],
+        [2.333333, 0.166667, 76],
+        [2.5, 0.5, 69],
+        [2.5, 0.166665, 77],
+        [2.666667, 0.166668, 76],
+        [2.833333, 0.166667, 77],
+        [3, 0.5, 67],
+        [3, 0.166665, 79],
+        [3.166667, 0.166668, 77],
+        [3.333333, 0.166667, 79],
+        [3.5, 0.5, 65],
+        [3.5, 0.166665, 81],
+        [3.666667, 0.166668, 79],
+        [3.833333, 0.166667, 81],
+        [4, 1, 60],
+        [4, 1, 64],
+        [4, 0.166665, 82],
+        [4.166667, 0.166668, 82],
+        [4.333333, 0.166667, 79],
+        [4.5, 0.166665, 76],
+        [4.666667, 0.166668, 79],
+        [4.833333, 0.166667, 76],
+        [5, 0.166665, 70],
+        [5.166667, 0.166668, 76],
+        [5.333333, 0.166667, 70],
+        [5.5, 0.166665, 67],
+        [5.666667, 0.166668, 70],
+        [5.833333, 0.166667, 67],
+        [6, 0.166665, 64],
+        [6.166667, 0.166668, 67],
+        [6.333333, 0.166667, 64],
+        [6.5, 0.166665, 58],
+        [6.666667, 0.166668, 64],
+        [6.833333, 0.166667, 58],
+        [7, 0.166665, 55],
+        [7.166667, 0.166668, 58],
+        [7.333333, 0.166667, 55],
+        [7.5, 0.166665, 52],
+        [7.666667, 0.166668, 55],
+        [7.833333, 0.166667, 52],
+        [8, 0.166665, 36],
+        [8, 0.166665, 48],
+        [8.166667, 0.166668, 40],
+        [8.166667, 0.166668, 52],
+        [8.333333, 0.166667, 43],
+        [8.333333, 0.166667, 55],
+        [8.5, 0.166665, 46],
+        [8.5, 0.166665, 58],
+        [8.666667, 0.166668, 43],
+        [8.666667, 0.166668, 55],
+        [8.833333, 0.166667, 40],
+        [8.833333, 0.166667, 52],
+        [9, 0.166665, 36],
+        [9, 0.166665, 48],
+        [9.166667, 0.166668, 40],
+        [9.166667, 0.166668, 52],
+        [9.333333, 0.166667, 43],
+        [9.333333, 0.166667, 55],
+        [9.5, 0.166665, 46],
+        [9.5, 0.166665, 58],
+        [9.666667, 0.166668, 43],
+        [9.666667, 0.166668, 55],
+        [9.833333, 0.166667, 40],
+        [9.833333, 0.166667, 52],
+        [10, 0.166665, 36],
+        [10, 0.166665, 48],
+        [10.166667, 0.166668, 40],
+        [10.166667, 0.166668, 52],
+        [10.333333, 0.166667, 43],
+        [10.333333, 0.166667, 55],
+        [10.5, 0.166665, 48],
+        [10.5, 0.166665, 60],
+        [10.666667, 0.166668, 52],
+        [10.666667, 0.166668, 64],
+        [10.833333, 0.166667, 55],
+        [10.833333, 0.166667, 67],
+        [11, 0.166665, 58],
+        [11, 0.166665, 70],
+        [11.166667, 0.166668, 55],
+        [11.166667, 0.166668, 67],
+        [11.333333, 0.166667, 52],
+        [11.333333, 0.166667, 64],
+        [11.5, 0.166665, 48],
+        [11.5, 0.166665, 60],
+        [11.666667, 0.166668, 52],
+        [11.666667, 0.166668, 64],
+        [11.833333, 0.166667, 55],
+        [11.833333, 0.166667, 67],
+        [12, 0.166665, 48],
+        [12, 0.166665, 60],
+        [12.166667, 0.166668, 52],
+        [12.166667, 0.166668, 64],
+        [12.333333, 0.166667, 55],
+        [12.333333, 0.166667, 67],
+        [12.5, 0.166665, 60],
+        [12.5, 0.166665, 72],
+        [12.666667, 0.166668, 64],
+        [12.666667, 0.166668, 76],
+        [12.833333, 0.166667, 67],
+        [12.833333, 0.166667, 79],
+        [13, 0.166665, 70],
+        [13, 0.166665, 82],
+        [13.166667, 0.166668, 67],
+        [13.166667, 0.166668, 79],
+        [13.333333, 0.166667, 64],
+        [13.333333, 0.166667, 76],
+        [13.5, 0.166665, 60],
+        [13.5, 0.166665, 72],
+        [13.666667, 0.166668, 64],
+        [13.666667, 0.166668, 76],
+        [13.833333, 0.166667, 67],
+        [13.833333, 0.166667, 79],
+        [14, 0.5, 70],
+        [14, 0.5, 82],
+        [14.5, 0.5, 48],
+        [14.5, 0.5, 64],
+        [14.5, 0.5, 67],
+        [14.5, 0.5, 70],
+        [15.5, 0.5, 72],
+        [16, 0.25, 70],
+        [16.25, 0.25, 69],
+        [16.5, 0.25, 67],
+        [16.75, 0.25, 65]
+      ],
+      "explanation": "The upper chords change quickly above C, then C7 takes up most of the bridge. Listen for the release into F major.",
+      "explanationDe": "Über C wechseln die Oberstimmen rasch, dann nimmt C7 den größten Teil der Überleitung ein. Achte auf die Entspannung beim Eintritt von F-Dur.",
+      "source": {
+        "name": "DCML · K533-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K533-1.harmonies.tsv#L328-L337",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 549,
+        "endQuarter": 583
+      },
+      "targets": [1, 2, 4]
+    },
+    {
+      "id": "dcml-k576-3-60",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 18",
+      "work": "K. 576 · III · Bars 60–65",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Ponte",
+      "level": 1,
+      "bpm": 100,
+      "events": [
+        {
+          "roman": "V7",
+          "beats": 1,
+          "notes": [45, 55, 64, 73]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [45, 57, 66, 74]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [45, 57, 64, 73]
+        },
+        {
+          "roman": "V7",
+          "beats": 5,
+          "notes": [45, 55, 64, 73]
+        },
+        {
+          "roman": "I6",
+          "beats": 2,
+          "notes": [42, 57, 66, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 67],
+        [0, 0.16667, 85],
+        [0.166667, 0.166663, 81],
+        [0.333333, 0.166667, 76],
+        [0.5, 0.16667, 73],
+        [0.666667, 0.166663, 69],
+        [0.833333, 0.166667, 64],
+        [1, 0.16667, 45],
+        [1, 0.5, 62],
+        [1.166667, 0.166663, 50],
+        [1.333333, 0.166667, 54],
+        [1.5, 0.16667, 57],
+        [1.666667, 0.166663, 62],
+        [1.833333, 0.166667, 66],
+        [2, 0.5, 69],
+        [2, 0.16667, 86],
+        [2.166667, 0.166663, 81],
+        [2.333333, 0.166667, 78],
+        [2.5, 0.16667, 74],
+        [2.666667, 0.166663, 69],
+        [2.833333, 0.166667, 66],
+        [3, 0.16667, 45],
+        [3, 0.5, 64],
+        [3.166667, 0.166663, 49],
+        [3.333333, 0.166667, 52],
+        [3.5, 0.16667, 57],
+        [3.666667, 0.166663, 61],
+        [3.833333, 0.166667, 64],
+        [4, 0.5, 67],
+        [4.166667, 0.166663, 69],
+        [4.333333, 0.166667, 73],
+        [4.5, 0.16667, 76],
+        [4.666667, 0.166663, 79],
+        [4.833333, 0.166667, 85],
+        [5, 0.16667, 88],
+        [5.166667, 0.166663, 79],
+        [5.333333, 0.166667, 88],
+        [5.5, 0.16667, 86],
+        [5.666667, 0.166663, 78],
+        [5.833333, 0.166667, 86],
+        [6, 0.16667, 85],
+        [6.166667, 0.166663, 76],
+        [6.333333, 0.166667, 85],
+        [6.5, 0.16667, 83],
+        [6.666667, 0.166663, 79],
+        [6.833333, 0.166667, 83],
+        [7, 0.16667, 81],
+        [7.166667, 0.166663, 78],
+        [7.333333, 0.166667, 81],
+        [7.5, 0.16667, 79],
+        [7.666667, 0.166663, 76],
+        [7.833333, 0.166667, 79],
+        [8, 0.16667, 78],
+        [8.166667, 0.166663, 74],
+        [8.333333, 0.166667, 78],
+        [8.5, 0.16667, 76],
+        [8.666667, 0.166663, 73],
+        [8.833333, 0.166667, 76],
+        [9, 0.75, 74],
+        [9.5, 0.5, 66],
+        [9.5, 0.5, 69],
+        [9.75, 0.125, 76],
+        [9.875, 0.125, 74],
+        [10, 0.5, 66],
+        [10, 0.5, 69],
+        [10, 0.5, 73],
+        [10.5, 0.5, 66],
+        [10.5, 0.5, 69],
+        [10.5, 0.5, 74]
+      ],
+      "explanation": "A D major triad sounds over A, but the bass stays on the dominant. After the long A7, F♯ brings the tonic back in first inversion.",
+      "explanationDe": "Der D-Dur-Dreiklang erklingt über A, doch der Bass bleibt auf der Dominante. Nach dem langen A7 bringt Fis die Tonika als Sextakkord zurück.",
+      "source": {
+        "name": "DCML · K576-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K576-3.harmonies.tsv#L131-L135",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 119,
+        "endQuarter": 130
+      },
+      "targets": [1, 2, 3]
+    },
+    {
+      "id": "dcml-02-4-9",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 2",
+      "work": "Op. 2 No. 2 · IV · Bars 9–13",
+      "period": "Classical",
+      "key": "A major",
+      "model": "Ponte",
+      "level": 2,
+      "bpm": 104,
+      "events": [
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [40, 56, 62, 71]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [40, 57, 64, 73]
+        },
+        {
+          "roman": "V",
+          "beats": 4,
+          "notes": [40, 56, 64, 71]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [40, 56, 62, 71]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 1,
+          "notes": [40, 57, 61, 69]
+        },
+        {
+          "roman": "viiø7/V",
+          "beats": 1,
+          "pedal": "V",
+          "notes": [40, 57, 63, 66, 73]
+        },
+        {
+          "roman": "V",
+          "beats": 4,
+          "notes": [40, 59, 64, 68]
+        },
+        {
+          "roman": "I",
+          "beats": 4,
+          "notes": [45, 61, 64, 69]
+        }
+      ],
+      "scoreNotes": [
+        [0, 4, 52],
+        [0, 2, 74],
+        [0.5, 0.5, 71],
+        [1, 0.5, 66],
+        [1.5, 0.5, 68],
+        [2, 2, 69],
+        [2, 2, 73],
+        [2.5, 0.5, 57],
+        [3, 0.5, 61],
+        [3.5, 0.5, 63],
+        [4, 2.5, 52],
+        [4, 0.5, 64],
+        [4, 3, 68],
+        [4, 3, 71],
+        [4.5, 0.5, 63],
+        [5, 0.5, 64],
+        [5.5, 0.5, 66],
+        [6, 1, 64],
+        [6.5, 0.5, 52],
+        [7, 0.5, 47],
+        [7.5, 0.5, 49],
+        [8, 4.5, 40],
+        [8, 2, 50],
+        [8, 2, 59],
+        [8.5, 0.5, 71],
+        [9, 0.5, 66],
+        [9.5, 0.5, 68],
+        [10, 1, 49],
+        [10, 2, 69],
+        [10.5, 0.5, 57],
+        [11, 1, 54],
+        [11, 0.5, 61],
+        [11.5, 0.5, 63],
+        [12, 1, 52],
+        [12, 1, 59],
+        [12, 1, 64],
+        [12, 1, 68],
+        [12.5, 0.5, 39],
+        [13, 0.5, 40],
+        [13.5, 0.5, 42],
+        [14, 0.5, 40],
+        [14.5, 0.5, 38],
+        [15, 0.5, 37],
+        [15.5, 0.5, 35],
+        [16, 0.5, 33],
+        [16.5, 0.5, 52],
+        [16.5, 0.25, 57],
+        [16.75, 0.25, 61],
+        [17, 0.5, 49],
+        [17, 0.16667, 64],
+        [17.166667, 0.166663, 69],
+        [17.333333, 0.166667, 73],
+        [17.5, 0.5, 52],
+        [17.5, 0.16667, 76],
+        [17.666667, 0.166663, 81],
+        [17.833333, 0.166667, 85],
+        [18, 0.5, 45],
+        [18, 1, 88],
+        [18.5, 0.5, 52],
+        [19, 0.5, 49],
+        [19, 1, 88],
+        [19.5, 0.5, 52]
+      ],
+      "explanation": "First E supports a simple exchange with A major. The second exchange adds a half-diminished chord before the return of the rondo theme.",
+      "explanationDe": "Zunächst trägt E einen einfachen Wechsel mit A-Dur. Beim zweiten Mal kommt vor der Wiederkehr des Rondothemas ein halbverminderter Septakkord hinzu.",
+      "source": {
+        "name": "DCML · 02-4",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/02-4.harmonies.tsv#L20-L27",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.2.0)",
+          "Victor Zheng (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 32,
+        "endQuarter": 52
+      },
+      "targets": [1, 2, 3, 5]
+    },
+    {
+      "id": "dcml-03-1-43",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 3",
+      "work": "Op. 2 No. 3 · I · Bars 43–47",
+      "period": "Classical",
+      "key": "G major",
+      "model": "Ponte",
+      "level": 2,
+      "bpm": 120,
+      "events": [
+        {
+          "roman": "V",
+          "beats": 3,
+          "notes": [50, 57, 62, 66]
+        },
+        {
+          "roman": "V7/V",
+          "beats": 1,
+          "pedal": "V",
+          "notes": [50, 57, 61, 64, 67]
+        },
+        {
+          "roman": "V",
+          "beats": 3,
+          "notes": [50, 57, 62, 66]
+        },
+        {
+          "roman": "V7/V",
+          "beats": 1,
+          "pedal": "V",
+          "notes": [50, 57, 61, 64, 67]
+        },
+        {
+          "roman": "V",
+          "beats": 8,
+          "notes": [50, 57, 62, 66]
+        },
+        {
+          "roman": "I",
+          "beats": 4,
+          "notes": [55, 59, 62, 67]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 50],
+        [0, 0.5, 62],
+        [0, 1, 74],
+        [0, 1, 78],
+        [0, 1, 81],
+        [0, 1, 86],
+        [0.5, 0.5, 54],
+        [0.5, 0.5, 57],
+        [1, 0.5, 54],
+        [1, 0.5, 57],
+        [1, 0.25, 86],
+        [1.25, 0.25, 85],
+        [1.5, 0.5, 54],
+        [1.5, 0.5, 57],
+        [1.5, 0.25, 83],
+        [1.75, 0.25, 81],
+        [2, 0.5, 54],
+        [2, 0.5, 57],
+        [2, 0.25, 79],
+        [2.25, 0.25, 78],
+        [2.5, 0.5, 54],
+        [2.5, 0.5, 57],
+        [2.5, 0.25, 76],
+        [2.75, 0.25, 74],
+        [3, 0.5, 50],
+        [3, 0.5, 64],
+        [3, 0.25, 73],
+        [3.25, 0.25, 74],
+        [3.5, 0.5, 55],
+        [3.5, 0.5, 57],
+        [3.5, 0.25, 76],
+        [3.75, 0.25, 73],
+        [4, 0.5, 50],
+        [4, 0.5, 62],
+        [4, 1, 74],
+        [4.5, 0.5, 54],
+        [4.5, 0.5, 57],
+        [5, 0.5, 54],
+        [5, 0.5, 57],
+        [5, 0.25, 74],
+        [5.25, 0.25, 73],
+        [5.5, 0.5, 54],
+        [5.5, 0.5, 57],
+        [5.5, 0.25, 71],
+        [5.75, 0.25, 69],
+        [6, 0.5, 54],
+        [6, 0.5, 57],
+        [6, 0.25, 67],
+        [6.25, 0.25, 66],
+        [6.5, 0.5, 54],
+        [6.5, 0.5, 57],
+        [6.5, 0.25, 64],
+        [6.75, 0.25, 62],
+        [7, 0.5, 50],
+        [7, 0.25, 61],
+        [7.25, 0.25, 62],
+        [7.5, 0.5, 55],
+        [7.5, 0.5, 57],
+        [7.5, 0.25, 64],
+        [7.75, 0.25, 61],
+        [8, 1, 50],
+        [8, 1, 54],
+        [8, 1, 57],
+        [8, 0.5, 62],
+        [8.5, 0.5, 61],
+        [9, 0.5, 62],
+        [9.5, 0.5, 64],
+        [10, 0.5, 66],
+        [10.5, 0.5, 64],
+        [11, 0.5, 66],
+        [11.5, 0.5, 67],
+        [12, 0.5, 69],
+        [12.5, 0.5, 68],
+        [13, 0.5, 69],
+        [13.5, 0.5, 71],
+        [14, 0.5, 74],
+        [14.5, 0.5, 72],
+        [15, 0.5, 71],
+        [15.5, 0.5, 69],
+        [16, 4, 43],
+        [16, 4, 50],
+        [16, 0.5, 67],
+        [16.5, 0.5, 62],
+        [17, 0.5, 61],
+        [17.5, 0.5, 62],
+        [18, 0.5, 67],
+        [18.5, 0.5, 62],
+        [19, 0.5, 71],
+        [19.5, 0.5, 62]
+      ],
+      "explanation": "In the local key of G, two brief A7 chords press against the D pedal. The dominant then stretches out before G returns.",
+      "explanationDe": "In der lokalen Tonart G-Dur reiben sich zwei kurze A7-Akkorde am Orgelpunkt D. Die Dominante dehnt sich vor der Rückkehr nach G-Dur aus.",
+      "source": {
+        "name": "DCML · 03-1",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/03-1.harmonies.tsv#L102-L108",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.2.0)",
+          "John Heilig (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 168,
+        "endQuarter": 188
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-08-1-233",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 8",
+      "work": "Op. 13 · I · Bars 233–245",
+      "period": "Classical",
+      "key": "C minor",
+      "model": "Ponte",
+      "level": 1,
+      "bpm": 104,
+      "events": [
+        {
+          "roman": "V7",
+          "beats": 8,
+          "notes": [43, 53, 62, 71]
+        },
+        {
+          "roman": "i6/4",
+          "beats": 8,
+          "notes": [43, 55, 63, 72]
+        },
+        {
+          "roman": "V7",
+          "beats": 8,
+          "notes": [43, 53, 62, 71]
+        },
+        {
+          "roman": "i",
+          "beats": 2,
+          "notes": [48, 55, 63, 72]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 55],
+        [0, 0.5, 83],
+        [0.5, 0.5, 43],
+        [0.5, 0.5, 62],
+        [0.5, 0.5, 65],
+        [1, 0.5, 50],
+        [1, 0.5, 62],
+        [1, 0.5, 65],
+        [1.5, 0.5, 51],
+        [1.5, 0.5, 62],
+        [1.5, 0.5, 65],
+        [2, 0.5, 53],
+        [2, 2, 55],
+        [2.5, 0.5, 62],
+        [2.5, 0.5, 65],
+        [2.5, 0.5, 67],
+        [3, 0.5, 62],
+        [3, 0.5, 65],
+        [3, 0.5, 77],
+        [3.5, 0.5, 62],
+        [3.5, 0.5, 65],
+        [3.5, 0.5, 75],
+        [4, 2, 55],
+        [4, 0.5, 75],
+        [4.5, 0.5, 62],
+        [4.5, 0.5, 65],
+        [4.5, 0.5, 74],
+        [5, 0.5, 62],
+        [5, 0.5, 65],
+        [5, 0.5, 74],
+        [5.5, 0.5, 62],
+        [5.5, 0.5, 65],
+        [5.5, 0.5, 72],
+        [6, 2, 55],
+        [6, 0.5, 72],
+        [6.5, 0.5, 62],
+        [6.5, 0.5, 65],
+        [6.5, 0.5, 71],
+        [7, 0.5, 62],
+        [7, 0.5, 65],
+        [7, 0.5, 69],
+        [7.5, 0.5, 62],
+        [7.5, 0.5, 65],
+        [7.5, 0.5, 71],
+        [8, 2, 55],
+        [8, 0.5, 72],
+        [8.5, 0.5, 43],
+        [8.5, 0.5, 60],
+        [8.5, 0.5, 63],
+        [9, 0.5, 48],
+        [9, 0.5, 60],
+        [9, 0.5, 63],
+        [9.5, 0.5, 50],
+        [9.5, 0.5, 60],
+        [9.5, 0.5, 63],
+        [10, 0.5, 51],
+        [10, 2, 55],
+        [10.5, 0.5, 60],
+        [10.5, 0.5, 63],
+        [10.5, 0.5, 79],
+        [11, 0.5, 60],
+        [11, 0.5, 63],
+        [11, 0.5, 84],
+        [11.5, 0.5, 60],
+        [11.5, 0.5, 63],
+        [11.5, 0.5, 86],
+        [12, 2, 55],
+        [12, 1.5, 87],
+        [12.5, 0.5, 60],
+        [12.5, 0.5, 63],
+        [13, 0.5, 60],
+        [13, 0.5, 63],
+        [13.5, 0.5, 60],
+        [13.5, 0.5, 63],
+        [13.5, 0.5, 84],
+        [14, 2, 55],
+        [14, 1.5, 87],
+        [14.5, 0.5, 60],
+        [14.5, 0.5, 63],
+        [15, 0.5, 60],
+        [15, 0.5, 63],
+        [15.5, 0.5, 60],
+        [15.5, 0.5, 63],
+        [15.5, 0.5, 84],
+        [16, 2, 55],
+        [16, 0.5, 83],
+        [16.5, 0.5, 43],
+        [16.5, 0.5, 62],
+        [16.5, 0.5, 65],
+        [17, 0.5, 50],
+        [17, 0.5, 62],
+        [17, 0.5, 65],
+        [17.5, 0.5, 51],
+        [17.5, 0.5, 62],
+        [17.5, 0.5, 65],
+        [18, 0.5, 53],
+        [18, 2, 55],
+        [18.5, 0.5, 62],
+        [18.5, 0.5, 65],
+        [18.5, 0.5, 79],
+        [19, 0.5, 62],
+        [19, 0.5, 65],
+        [19, 0.5, 89],
+        [19.5, 0.5, 62],
+        [19.5, 0.5, 65],
+        [19.5, 0.5, 87],
+        [20, 2, 55],
+        [20, 0.5, 87],
+        [20.5, 0.5, 62],
+        [20.5, 0.5, 65],
+        [20.5, 0.5, 86],
+        [21, 0.5, 62],
+        [21, 0.5, 65],
+        [21, 0.5, 86],
+        [21.5, 0.5, 62],
+        [21.5, 0.5, 65],
+        [21.5, 0.5, 84],
+        [22, 2, 55],
+        [22, 0.5, 84],
+        [22.5, 0.5, 62],
+        [22.5, 0.5, 65],
+        [22.5, 0.5, 83],
+        [23, 0.5, 62],
+        [23, 0.5, 65],
+        [23, 0.5, 81],
+        [23.5, 0.5, 62],
+        [23.5, 0.5, 65],
+        [23.5, 0.5, 83],
+        [24, 2, 60],
+        [24, 0.5, 86],
+        [24.5, 0.5, 63],
+        [24.5, 0.5, 67],
+        [24.5, 0.5, 84],
+        [25, 0.5, 63],
+        [25, 0.5, 67],
+        [25, 0.5, 84],
+        [25.5, 0.5, 63],
+        [25.5, 0.5, 67],
+        [25.5, 0.5, 82]
+      ],
+      "explanation": "In C minor, G7 frames a minor six-four. The bass stays on G for twelve bars before yielding to C.",
+      "explanationDe": "In c-Moll umrahmt G7 einen Mollquartsextakkord. Zwölf Takte lang bleibt das G im Bass, bevor es dem C weicht.",
+      "source": {
+        "name": "DCML · 08-1",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/08-1.harmonies.tsv#L395-L398",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.2.0)",
+          "John Heilig (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 936,
+        "endQuarter": 988
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-n09op59-3-03-17",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 9",
+      "work": "Op. 59 No. 3 · III · Bars 17–23",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Ponte",
+      "level": 3,
+      "bpm": 129,
+      "events": [
+        {
+          "roman": "V",
+          "beats": 3,
+          "notes": [43, 62, 67, 71]
+        },
+        {
+          "roman": "V7/V",
+          "beats": 3,
+          "pedal": "V",
+          "notes": [43, 62, 66, 69, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [43, 62, 67, 71]
+        },
+        {
+          "roman": "vii°",
+          "beats": 1,
+          "pedal": "V",
+          "notes": [43, 62, 65, 71]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [43, 60, 64, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 8,
+          "notes": [43, 59, 67, 74]
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 67],
+        [1, 2, 55],
+        [1, 2, 59],
+        [1, 2, 62],
+        [2, 0.25, 66],
+        [2.25, 0.25, 67],
+        [2.5, 0.25, 69],
+        [2.75, 0.25, 71],
+        [3, 1.5, 72],
+        [4, 2, 55],
+        [4, 2, 60],
+        [4, 2, 66],
+        [4.5, 0.5, 69],
+        [5, 0.25, 68],
+        [5.25, 0.25, 69],
+        [5.5, 0.25, 71],
+        [5.75, 0.25, 72],
+        [6, 0.5, 74],
+        [6.5, 0.5, 71],
+        [7, 1, 55],
+        [7, 1, 62],
+        [7, 1, 65],
+        [7, 0.25, 69],
+        [7.25, 0.25, 71],
+        [7.5, 0.25, 72],
+        [7.75, 0.25, 74],
+        [8, 2, 55],
+        [8, 2, 60],
+        [8, 2, 64],
+        [8, 0.5, 76],
+        [8.5, 0.5, 72],
+        [9, 0.25, 71],
+        [9.25, 0.25, 72],
+        [9.5, 0.25, 74],
+        [9.75, 0.25, 76],
+        [10, 1, 55],
+        [10, 1, 59],
+        [10, 1, 62],
+        [10, 0.25, 77],
+        [10.25, 0.25, 79],
+        [10.5, 0.25, 81],
+        [10.75, 0.25, 79],
+        [11, 0.25, 77],
+        [11.25, 0.25, 76],
+        [11.5, 0.25, 74],
+        [11.75, 0.25, 72],
+        [12, 0.25, 71],
+        [12.25, 0.25, 69],
+        [12.5, 0.25, 67],
+        [12.75, 0.25, 65],
+        [13, 0.25, 64],
+        [13.25, 0.25, 62],
+        [13.5, 0.25, 60],
+        [13.75, 0.25, 59],
+        [14, 0.25, 57],
+        [14.25, 0.25, 55],
+        [14.5, 0.25, 53],
+        [14.75, 0.25, 52],
+        [15, 0.25, 50],
+        [15.25, 0.25, 48],
+        [15.5, 0.25, 47],
+        [15.75, 0.25, 45],
+        [16, 0.25, 43],
+        [16.25, 0.25, 45],
+        [16.5, 0.25, 47],
+        [16.75, 0.25, 48],
+        [17, 0.25, 50],
+        [17.25, 0.25, 52],
+        [17.5, 0.25, 53],
+        [17.75, 0.25, 50],
+        [18, 2, 48],
+        [19, 2, 55],
+        [20, 0.25, 47],
+        [20.25, 0.25, 48],
+        [20.5, 0.25, 50],
+        [20.75, 0.25, 52]
+      ],
+      "explanation": "The quartet circles around G through several upper chords. Follow the long dominant at the end into the return of C major.",
+      "explanationDe": "Das Quartett umspielt G mit wechselnden Oberstimmen. Verfolge die lange Dominante am Ende bis zur Wiederkehr von C-Dur.",
+      "source": {
+        "name": "DCML · n09op59-3_03",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n09op59-3_03.harmonies.tsv#L48-L54",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 48,
+        "endQuarter": 69
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-n02op18-2-04-342",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 2",
+      "work": "Op. 18 No. 2 · IV · Bars 342–349",
+      "period": "Classical",
+      "key": "Bb major",
+      "model": "Ponte",
+      "level": 1,
+      "bpm": 124,
+      "events": [
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [41, 57, 63, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [41, 58, 62, 70]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [41, 57, 63, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [41, 58, 62, 70]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [41, 57, 63, 72]
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "notes": [41, 58, 62, 70]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [41, 57, 63, 72]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [46, 58, 65, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 14, 54],
+        [0, 2, 57],
+        [0, 0.5, 60],
+        [0, 2, 87],
+        [0.5, 0.5, 65],
+        [1, 0.5, 60],
+        [1.5, 0.5, 65],
+        [2, 2, 58],
+        [2, 0.5, 62],
+        [2, 0.5, 86],
+        [2.5, 0.5, 65],
+        [2.5, 0.5, 85],
+        [3, 0.5, 62],
+        [3, 0.5, 86],
+        [3.5, 0.5, 65],
+        [3.5, 0.5, 82],
+        [4, 2, 60],
+        [4, 0.5, 63],
+        [4, 1, 81],
+        [4.5, 0.5, 65],
+        [5, 0.5, 63],
+        [5, 1, 81],
+        [5.5, 0.5, 65],
+        [6, 2, 58],
+        [6, 0.5, 62],
+        [6, 1.5, 82],
+        [6.5, 0.5, 65],
+        [7, 0.5, 62],
+        [7.5, 0.5, 65],
+        [7.5, 0.25, 84],
+        [7.75, 0.25, 86],
+        [8, 2, 57],
+        [8, 0.5, 60],
+        [8, 2, 87],
+        [8.5, 0.5, 65],
+        [9, 0.5, 60],
+        [9.5, 0.5, 65],
+        [10, 2, 58],
+        [10, 0.5, 62],
+        [10, 0.5, 86],
+        [10.5, 0.5, 65],
+        [10.5, 0.5, 85],
+        [11, 0.5, 62],
+        [11, 0.5, 86],
+        [11.5, 0.5, 65],
+        [11.5, 0.5, 82],
+        [12, 2, 60],
+        [12, 0.5, 63],
+        [12, 1, 81],
+        [12.5, 0.5, 65],
+        [13, 0.5, 63],
+        [13, 1, 81],
+        [13.5, 0.5, 65],
+        [14, 2, 46],
+        [14, 2, 58],
+        [14, 0.5, 62],
+        [14, 1.5, 82],
+        [14.5, 0.5, 65],
+        [15, 0.5, 62],
+        [15.5, 0.5, 65],
+        [15.5, 0.5, 81]
+      ],
+      "explanation": "In this B♭ major passage, listen for F underneath each change. The repeated six-fours delay the arrival of B♭ in the bass.",
+      "explanationDe": "Achte in dieser B-Dur-Passage bei jedem Wechsel auf das F im Bass. Die wiederholten Quartsextakkorde verzögern den Eintritt des B im Bass.",
+      "source": {
+        "name": "DCML · n02op18-2_04",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n02op18-2_04.harmonies.tsv#L388-L395",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 682,
+        "endQuarter": 698
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k576-3-145",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 18",
+      "work": "K. 576 · III · Bars 145–146",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Romanesca",
+      "level": 1,
+      "bpm": 86,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [50, 57, 66, 74]
+        },
+        {
+          "roman": "V6",
+          "beats": 1,
+          "notes": [49, 57, 64, 73]
+        },
+        {
+          "roman": "vi",
+          "beats": 1,
+          "notes": [47, 59, 66, 74]
+        },
+        {
+          "roman": "iii6",
+          "beats": 1,
+          "notes": [45, 57, 66, 73]
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [43, 59, 67, 74]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [42, 57, 66, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 62],
+        [0, 2, 69],
+        [0, 0.33334, 78],
+        [0.333333, 0.333327, 79],
+        [0.666667, 0.333333, 78],
+        [1, 1, 61],
+        [1, 0.33334, 76],
+        [1.333333, 0.333327, 80],
+        [1.666667, 0.333333, 81],
+        [2, 1, 59],
+        [2, 2, 66],
+        [2, 0.33334, 74],
+        [2.333333, 0.333327, 76],
+        [2.666667, 0.333333, 74],
+        [3, 1, 57],
+        [3, 0.33334, 73],
+        [3.333333, 0.333327, 77],
+        [3.666667, 0.333333, 78],
+        [4, 1, 55],
+        [4, 2, 62],
+        [4, 0.33334, 71],
+        [4.333333, 0.333327, 72],
+        [4.666667, 0.333333, 71],
+        [5, 1, 54],
+        [5, 0.33334, 69],
+        [5.333333, 0.333327, 73],
+        [5.666667, 0.333333, 74]
+      ],
+      "explanation": "Each pair begins a step lower than the last. Root positions alternate with first inversions to let the bass walk down from D to F♯.",
+      "explanationDe": "Jedes Paar beginnt eine Stufe tiefer als das vorige. Grundstellungen und Sextakkorde wechseln sich ab. So geht der Bass von D bis Fis hinab.",
+      "source": {
+        "name": "DCML · K576-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K576-3.harmonies.tsv#L298-L303",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 289,
+        "endQuarter": 292
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-op04n03a-1",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 4 No. 3 · I · Bars 1–2",
+      "period": "Baroque",
+      "key": "A major",
+      "model": "Romanesca",
+      "level": 1,
+      "bpm": 76,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [45, 57, 64, 73]
+        },
+        {
+          "roman": "V6",
+          "beats": 1,
+          "notes": [44, 56, 64, 71]
+        },
+        {
+          "roman": "vi",
+          "beats": 1,
+          "notes": [42, 57, 66, 73]
+        },
+        {
+          "roman": "iii6",
+          "beats": 1,
+          "notes": [40, 56, 64, 73]
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [38, 57, 66, 74]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [37, 57, 64, 73]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 57],
+        [0, 0.5, 69],
+        [0.5, 0.5, 73],
+        [1, 1, 56],
+        [1, 0.5, 76],
+        [1.5, 0.5, 64],
+        [2, 1, 54],
+        [2, 1, 69],
+        [2.5, 0.5, 73],
+        [3, 1, 52],
+        [3, 0.5, 76],
+        [3.5, 0.5, 64],
+        [4, 1, 50],
+        [4, 1, 69],
+        [4, 0.5, 78],
+        [4.5, 0.5, 81],
+        [5, 1, 49],
+        [5, 0.5, 76],
+        [5.5, 0.5, 69]
+      ],
+      "explanation": "Follow A–G♯–F♯–E–D–C♯. The bass descends by step while the roots of each pair move by a fifth.",
+      "explanationDe": "Verfolge A–Gis–Fis–E–D–Cis. Der Bass geht stufenweise abwärts, die Grundtöne jedes Paares sind eine Quinte voneinander entfernt.",
+      "source": {
+        "name": "DCML · op04n03a",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op04n03a.harmonies.tsv#L2-L7",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.1.1)",
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 0,
+        "endQuarter": 6
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-op03n12f-33",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 3 No. 12 · VI · Bars 33–34",
+      "period": "Baroque",
+      "key": "A major",
+      "model": "Romanesca",
+      "level": 3,
+      "bpm": 80,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [45, 57, 64, 73]
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "notes": [40, 56, 64, 71]
+        },
+        {
+          "roman": "vi",
+          "beats": 1,
+          "notes": [42, 57, 66, 73]
+        },
+        {
+          "roman": "iii6",
+          "beats": 1,
+          "notes": [40, 56, 64, 73]
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [38, 57, 66, 74]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [37, 57, 64, 73]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 69],
+        [0, 1, 73],
+        [0.25, 0.25, 57],
+        [0.5, 0.5, 57],
+        [0.5, 0.25, 61],
+        [0.75, 0.25, 57],
+        [1, 0.5, 64],
+        [1, 1, 68],
+        [1, 1, 71],
+        [1.25, 0.25, 52],
+        [1.5, 0.5, 52],
+        [1.5, 0.25, 56],
+        [1.75, 0.25, 52],
+        [2, 1, 54],
+        [2.25, 0.25, 69],
+        [2.25, 0.25, 78],
+        [2.5, 0.25, 73],
+        [2.5, 0.25, 81],
+        [2.75, 0.25, 69],
+        [2.75, 0.25, 78],
+        [3, 1, 52],
+        [3, 0.25, 76],
+        [3, 1, 85],
+        [3.25, 0.25, 73],
+        [3.5, 0.25, 76],
+        [3.75, 0.25, 73],
+        [4, 1, 50],
+        [4, 1, 78],
+        [4.25, 0.25, 74],
+        [4.5, 0.25, 78],
+        [4.75, 0.25, 74],
+        [5, 1, 49],
+        [5, 1, 81],
+        [5.25, 0.25, 69],
+        [5.5, 0.25, 73],
+        [5.75, 0.25, 69]
+      ],
+      "explanation": "The first pair jumps from A to E. The next two pairs smooth out the same pattern with first inversions.",
+      "explanationDe": "Das erste Paar springt von A nach E. Bei den nächsten beiden Paaren glätten Sextakkorde denselben Verlauf.",
+      "source": {
+        "name": "DCML · op03n12f",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op03n12f.harmonies.tsv#L176-L181",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "John Heilig"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 128,
+        "endQuarter": 134
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-30-1-0",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 30",
+      "work": "Op. 109 · I · Pickup to bar 3",
+      "period": "Classical",
+      "key": "E major",
+      "model": "Romanesca",
+      "level": 2,
+      "bpm": 80,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [52, 56, 64, 71]
+        },
+        {
+          "roman": "V6",
+          "beats": 1,
+          "notes": [51, 54, 63, 71]
+        },
+        {
+          "roman": "vi",
+          "beats": 1,
+          "notes": [49, 56, 64, 73]
+        },
+        {
+          "roman": "iii6",
+          "beats": 1,
+          "notes": [47, 56, 63, 71]
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [45, 57, 64, 73]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [44, 56, 64, 71]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 68],
+        [0.25, 0.75, 71],
+        [0.5, 0.25, 52],
+        [0.75, 0.25, 59],
+        [1, 1, 71],
+        [1.25, 0.75, 66],
+        [1.5, 0.25, 63],
+        [1.75, 0.25, 51],
+        [2, 1, 64],
+        [2.25, 0.75, 68],
+        [2.5, 0.25, 49],
+        [2.75, 0.25, 56],
+        [3, 1, 68],
+        [3.25, 0.75, 63],
+        [3.5, 0.25, 59],
+        [3.75, 0.25, 47],
+        [4, 1, 61],
+        [4.25, 0.75, 64],
+        [4.5, 0.25, 45],
+        [4.75, 0.25, 52],
+        [5, 1, 64],
+        [5.25, 0.75, 59],
+        [5.5, 0.25, 56],
+        [5.75, 0.25, 44]
+      ],
+      "explanation": "Beneath the opening figuration, the bass walks down six notes. The pairs begin on E major, C♯ minor and A major.",
+      "explanationDe": "Unter der Figuration des Anfangs steigt der Bass in sechs Tönen ab. Die Paare beginnen mit E-Dur, cis-Moll und A-Dur.",
+      "source": {
+        "name": "DCML · 30-1",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/30-1.harmonies.tsv#L2-L7",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel (2.2.0)",
+          "Amelia Brey (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 0,
+        "endQuarter": 6
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-op03n06b-1",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 3 No. 6 · II · Bar 1",
+      "period": "Baroque",
+      "key": "E minor",
+      "model": "Lamentobass",
+      "level": 1,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2,
+          "notes": [52, 59, 67, 71]
+        },
+        {
+          "roman": "v6",
+          "beats": 2,
+          "notes": [50, 59, 66, 71]
+        },
+        {
+          "roman": "iv6",
+          "beats": 2,
+          "notes": [48, 57, 64, 72]
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "notes": [47, 57, 66, 75]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 52],
+        [0, 4, 71],
+        [2, 2, 50],
+        [4, 2, 48],
+        [4, 2, 64],
+        [6, 2, 47],
+        [6, 2, 66]
+      ],
+      "explanation": "E–D–C–B fills the descending fourth in equal steps of the beat. The reduction fills in the implied dominant seventh.",
+      "explanationDe": "E–D–C–H füllt die fallende Quarte in gleich langen Schritten aus. Die Reduktion ergänzt den angedeuteten Dominantseptakkord.",
+      "source": {
+        "name": "DCML · op03n06b",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op03n06b.harmonies.tsv#L2-L5",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Kyle Quarles"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 0,
+        "endQuarter": 4
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-op04n05c-1",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 4 No. 5 · III · Bars 1–3",
+      "period": "Baroque",
+      "key": "A minor",
+      "model": "Lamentobass",
+      "level": 2,
+      "bpm": 65,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 3,
+          "notes": [45, 57, 64, 72]
+        },
+        {
+          "roman": "v6",
+          "beats": 1,
+          "notes": [43, 55, 64, 71]
+        },
+        {
+          "roman": "iv6",
+          "beats": 2,
+          "notes": [41, 57, 65, 74]
+        },
+        {
+          "roman": "V",
+          "beats": 3,
+          "notes": [40, 56, 64, 71]
+        }
+      ],
+      "scoreNotes": [
+        [0, 3, 57],
+        [0, 1.5, 72],
+        [0, 1.5, 76],
+        [1.5, 0.5, 71],
+        [1.5, 0.5, 74],
+        [2, 1, 69],
+        [2, 1, 72],
+        [3, 1, 55],
+        [3, 1, 71],
+        [3, 1, 76],
+        [4, 2, 53],
+        [4, 2, 69],
+        [4, 2, 81],
+        [6, 3, 52],
+        [6, 3, 76],
+        [6, 3, 80]
+      ],
+      "explanation": "Hold the opening A in mind, then follow G and F down to E. The bass notes have different lengths but trace one descending fourth.",
+      "explanationDe": "Behalte das anfängliche A im Ohr. Folge dann G und F abwärts zum E. Die unterschiedlich langen Basstöne füllen eine fallende Quarte aus.",
+      "source": {
+        "name": "DCML · op04n05c",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op04n05c.harmonies.tsv#L2-L5",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Andrew Wilson"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 0,
+        "endQuarter": 9
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-op03n09c-2",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 3 No. 9 · III · Bars 2–4",
+      "period": "Baroque",
+      "key": "F minor",
+      "model": "Lamentobass",
+      "level": 2,
+      "bpm": 73,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2,
+          "notes": [53, 60, 68, 72]
+        },
+        {
+          "roman": "v6",
+          "beats": 2,
+          "notes": [51, 60, 67, 72]
+        },
+        {
+          "roman": "iv6",
+          "beats": 2,
+          "notes": [49, 58, 65, 73]
+        },
+        {
+          "roman": "V",
+          "beats": 3,
+          "notes": [48, 55, 64, 72]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 53],
+        [0, 2, 77],
+        [0, 1.5, 80],
+        [1.5, 0.5, 82],
+        [2, 2, 51],
+        [2, 2, 72],
+        [2, 1, 79],
+        [3, 1, 84],
+        [4, 2, 49],
+        [4, 1.5, 72],
+        [4, 1.5, 77],
+        [5.5, 0.5, 70],
+        [5.5, 0.5, 79],
+        [6, 3, 48],
+        [6, 3, 72],
+        [6, 3, 76]
+      ],
+      "explanation": "F–E♭–D♭–C outlines the minor tetrachord. The two middle bass notes are thirds of their chords.",
+      "explanationDe": "F–Es–Des–C umreißt den Molltetrachord. Die beiden mittleren Basstöne sind die Terzen ihrer Akkorde.",
+      "source": {
+        "name": "DCML · op03n09c",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op03n09c.harmonies.tsv#L4-L7",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "John Heilig"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 3,
+        "endQuarter": 12
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-n15op132-01-213",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 15",
+      "work": "Op. 132 · I · Bars 213–214",
+      "period": "Classical",
+      "key": "A minor",
+      "model": "Lamentobass",
+      "level": 3,
+      "bpm": 112,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2,
+          "notes": [45, 57, 64, 72]
+        },
+        {
+          "roman": "VII",
+          "beats": 2,
+          "notes": [43, 55, 62, 71]
+        },
+        {
+          "roman": "VI",
+          "beats": 2,
+          "notes": [41, 57, 65, 72]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "notes": [40, 56, 64, 71]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 45],
+        [0, 2, 57],
+        [0, 2, 69],
+        [0, 0.5, 83],
+        [0.5, 0.5, 81],
+        [1, 0.5, 83],
+        [1.5, 0.5, 81],
+        [2, 2, 43],
+        [2, 2, 55],
+        [2, 2, 67],
+        [2, 0.5, 83],
+        [2.5, 0.5, 81],
+        [3, 0.5, 83],
+        [3.5, 0.5, 81],
+        [4, 2, 41],
+        [4, 2, 53],
+        [4, 2, 65],
+        [4, 0.5, 83],
+        [4.5, 0.5, 81],
+        [5, 0.5, 83],
+        [5.5, 0.5, 81],
+        [6, 2, 40],
+        [6, 2, 52],
+        [6, 2, 56],
+        [6, 2, 83]
+      ],
+      "explanation": "Here A–G–F–E supports four root-position chords. The last half step leads to the major dominant of A minor.",
+      "explanationDe": "Hier trägt A–G–F–E vier Akkorde in Grundstellung. Der letzte Halbtonschritt führt zur Durdominante von a-Moll.",
+      "source": {
+        "name": "DCML · n15op132_01",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n15op132_01.harmonies.tsv#L506-L509",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 849,
+        "endQuarter": 853
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-op01n03b-44",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 1 No. 3 · II · Bars 44–45",
+      "period": "Baroque",
+      "key": "A major",
+      "model": "5–6-Konsekutive",
+      "level": 2,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [45, 61, 64, 76]
+        },
+        {
+          "roman": "vi6",
+          "beats": 0.5,
+          "notes": [45, 61, 66, 78]
+        },
+        {
+          "roman": "ii",
+          "beats": 1.5,
+          "notes": [47, 62, 66, 78]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 0.5,
+          "notes": [47, 62, 68, 80]
+        },
+        {
+          "roman": "iii",
+          "beats": 1.5,
+          "notes": [49, 64, 68, 80]
+        },
+        {
+          "roman": "I6",
+          "beats": 0.5,
+          "notes": [49, 64, 69, 81]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1.5, 45],
+        [0, 0.5, 69],
+        [0, 0.5, 73],
+        [0.5, 0.25, 73],
+        [0.5, 0.25, 76],
+        [0.75, 0.25, 71],
+        [0.75, 0.25, 74],
+        [1, 0.25, 69],
+        [1, 0.25, 73],
+        [1.25, 0.25, 68],
+        [1.25, 0.25, 71],
+        [1.5, 0.5, 45],
+        [1.5, 0.25, 66],
+        [1.5, 0.25, 69],
+        [1.75, 0.25, 64],
+        [1.75, 0.25, 68],
+        [2, 1.5, 47],
+        [2, 0.5, 62],
+        [2, 0.5, 66],
+        [2.5, 0.25, 74],
+        [2.5, 0.25, 78],
+        [2.75, 0.25, 73],
+        [2.75, 0.25, 76],
+        [3, 0.25, 71],
+        [3, 0.25, 74],
+        [3.25, 0.25, 69],
+        [3.25, 0.25, 73],
+        [3.5, 0.5, 47],
+        [3.5, 0.25, 68],
+        [3.5, 0.25, 71],
+        [3.75, 0.25, 66],
+        [3.75, 0.25, 69],
+        [4, 1.5, 49],
+        [4, 0.5, 64],
+        [4, 0.5, 68],
+        [4.5, 0.25, 76],
+        [4.5, 0.25, 80],
+        [4.75, 0.25, 74],
+        [4.75, 0.25, 78],
+        [5, 0.25, 73],
+        [5, 0.25, 76],
+        [5.25, 0.25, 71],
+        [5.25, 0.25, 74],
+        [5.5, 0.5, 49],
+        [5.5, 0.25, 69],
+        [5.5, 0.25, 73],
+        [5.75, 0.25, 68],
+        [5.75, 0.25, 71]
+      ],
+      "explanation": "On each bass note the fifth rises to a sixth just before the bass steps up. Listen for the long–short rhythm three times.",
+      "explanationDe": "Über jedem Basston steigt die Quinte kurz vor dem nächsten Bassschritt zur Sexte. Achte dreimal auf den Rhythmus lang–kurz.",
+      "source": {
+        "name": "DCML · op01n03b",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op01n03b.harmonies.tsv#L182-L187",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lars Opfermann (2.1.1)",
+          "Ya-Chuan Wu (2.1.1)",
+          "Hanné Becker (2.3.0)"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 172,
+        "endQuarter": 178
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-op03n05b-27",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 3 No. 5 · II · Bars 27–28",
+      "period": "Baroque",
+      "key": "F major",
+      "model": "5–6-Konsekutive",
+      "level": 1,
+      "bpm": 78,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [41, 57, 65, 72]
+        },
+        {
+          "roman": "vi6",
+          "beats": 1,
+          "notes": [41, 57, 65, 74]
+        },
+        {
+          "roman": "ii",
+          "beats": 1,
+          "notes": [43, 58, 67, 74]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 1,
+          "notes": [43, 58, 67, 76]
+        },
+        {
+          "roman": "iii",
+          "beats": 1,
+          "notes": [45, 60, 69, 76]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [45, 60, 69, 77]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 53],
+        [0, 0.5, 69],
+        [0, 0.5, 72],
+        [0.5, 0.5, 65],
+        [0.5, 0.5, 69],
+        [1, 1.5, 74],
+        [1.5, 0.5, 74],
+        [2, 2, 55],
+        [2, 0.5, 70],
+        [2.5, 0.5, 67],
+        [2.5, 0.5, 74],
+        [3, 0.5, 70],
+        [3, 1.5, 76],
+        [3.5, 0.5, 76],
+        [4, 2, 57],
+        [4, 0.5, 72],
+        [4.5, 0.5, 69],
+        [4.5, 0.5, 72],
+        [5, 1, 77],
+        [5.5, 0.5, 77]
+      ],
+      "explanation": "The bass takes two beats each on F, G and A. Above it the fifth rises to a sixth each time.",
+      "explanationDe": "Der Bass bleibt je zwei Schläge auf F, G und A. Darüber steigt jeweils die Quinte zur Sexte.",
+      "source": {
+        "name": "DCML · op03n05b",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op03n05b.harmonies.tsv#L103-L108",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "John Heilig"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 106,
+        "endQuarter": 112
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-op03n06c-33",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 3 No. 6 · III · Bars 33–34",
+      "period": "Baroque",
+      "key": "G major",
+      "model": "5–6-Konsekutive",
+      "level": 1,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [43, 59, 67, 74]
+        },
+        {
+          "roman": "vi6",
+          "beats": 1,
+          "notes": [43, 59, 67, 76]
+        },
+        {
+          "roman": "ii",
+          "beats": 1,
+          "notes": [45, 60, 69, 76]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 1,
+          "notes": [45, 60, 69, 78]
+        },
+        {
+          "roman": "iii",
+          "beats": 1,
+          "notes": [47, 62, 71, 78]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [47, 62, 71, 79]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 55],
+        [0, 0.5, 71],
+        [0, 1, 74],
+        [0.5, 0.5, 83],
+        [1, 1.5, 76],
+        [1, 0.5, 79],
+        [1.5, 0.5, 76],
+        [2, 1.5, 57],
+        [2, 0.5, 72],
+        [2.5, 0.25, 74],
+        [2.5, 0.5, 84],
+        [2.75, 0.25, 76],
+        [3, 2, 78],
+        [3, 0.5, 81],
+        [3.5, 0.25, 55],
+        [3.5, 0.5, 78],
+        [3.75, 0.25, 57],
+        [4, 0.5, 59],
+        [4, 2, 74],
+        [4.5, 0.5, 62],
+        [5, 0.5, 59],
+        [5, 1, 79],
+        [5.5, 0.5, 55]
+      ],
+      "explanation": "Follow the three bass steps G–A–B. Each note first carries a triad in root position, then a sixth chord.",
+      "explanationDe": "Verfolge die drei Bassstufen G–A–H. Über jedem Ton steht zuerst ein Dreiklang in Grundstellung, dann ein Sextakkord.",
+      "source": {
+        "name": "DCML · op03n06c",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op03n06c.harmonies.tsv#L129-L134",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Kyle Quarles"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 128,
+        "endQuarter": 134
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-op04n03b-42",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 4 No. 3 · II · Bars 42–44",
+      "period": "Baroque",
+      "key": "A major",
+      "model": "5–6-Konsekutive",
+      "level": 3,
+      "bpm": 96,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [45, 61, 64, 76]
+        },
+        {
+          "roman": "vi6",
+          "beats": 2,
+          "notes": [45, 61, 66, 78]
+        },
+        {
+          "roman": "ii",
+          "beats": 1,
+          "notes": [47, 62, 66, 78]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 2,
+          "notes": [47, 62, 68, 80]
+        },
+        {
+          "roman": "iii",
+          "beats": 1,
+          "notes": [49, 64, 68, 80]
+        },
+        {
+          "roman": "I6",
+          "beats": 2,
+          "notes": [49, 64, 69, 81]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 57],
+        [0, 0.5, 73],
+        [0, 1, 76],
+        [0.5, 0.5, 69],
+        [1, 1, 45],
+        [1, 1, 69],
+        [1, 0.5, 73],
+        [1.5, 0.5, 78],
+        [2, 1, 73],
+        [2, 0.5, 76],
+        [2.5, 0.5, 78],
+        [3, 1, 59],
+        [3, 1, 66],
+        [3, 0.5, 74],
+        [3.5, 0.5, 71],
+        [4, 1, 47],
+        [4, 1, 71],
+        [4, 0.5, 74],
+        [4.5, 0.5, 80],
+        [5, 1, 74],
+        [5, 0.5, 78],
+        [5.5, 0.5, 80],
+        [6, 1, 61],
+        [6, 0.5, 76],
+        [6.5, 0.5, 73],
+        [7, 1, 49],
+        [7, 1, 73],
+        [7, 0.5, 76],
+        [7.5, 0.5, 81],
+        [8, 1, 76],
+        [8, 0.5, 80],
+        [8.5, 0.5, 81]
+      ],
+      "explanation": "The sixth lasts twice as long as the preceding fifth. Listen for this reversal of emphasis above A, B and C♯.",
+      "explanationDe": "Die Sexte dauert doppelt so lange wie die vorangehende Quinte. Hör auf diese Gewichtsverlagerung über A, H und Cis.",
+      "source": {
+        "name": "DCML · op04n03b",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op04n03b.harmonies.tsv#L75-L80",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lydia Carlisi (2.1.1)",
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 123.5,
+        "endQuarter": 132.5
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-k281-3-3",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 3",
+      "work": "K. 281 · III · Bar 3",
+      "period": "Classical",
+      "key": "Bb major",
+      "model": "Prinner",
+      "level": 2,
+      "bpm": 96,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 2,
+          "notes": [51, 58, 67, 79]
+        },
+        {
+          "roman": "I6",
+          "beats": 2,
+          "notes": [50, 58, 65, 77]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 2,
+          "notes": [48, 57, 63, 75]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [46, 58, 65, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 2, 63],
+        [0, 4, 70],
+        [0, 1, 81],
+        [1, 1, 79],
+        [2, 2, 62],
+        [2, 1, 79],
+        [3, 1, 77],
+        [4, 2, 60],
+        [4, 2, 69],
+        [4, 1, 77],
+        [5, 1, 75],
+        [6, 2, 58],
+        [6, 2, 70],
+        [6, 1, 75],
+        [7, 1, 74]
+      ],
+      "explanation": "Hear past the upper neighbours to the descending G–F–E♭–D. The bass descends in parallel from E♭ to B♭.",
+      "explanationDe": "Hör durch die oberen Nebennoten hindurch die Linie G–F–Es–D. Der Bass fällt parallel von Es nach B.",
+      "source": {
+        "name": "DCML · K281-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K281-3.harmonies.tsv#L7-L10",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 10,
+        "endQuarter": 14
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k284-3-10",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 6",
+      "work": "K. 284 · III · Bar 10",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Prinner",
+      "level": 1,
+      "bpm": 86,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 3,
+          "notes": [43, 55, 62, 71]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [42, 54, 62, 69]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 1,
+          "notes": [40, 55, 61, 67]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [38, 57, 62, 66]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 67],
+        [0, 1, 83],
+        [1, 1, 66],
+        [1, 1, 82],
+        [2, 1, 67],
+        [2, 1, 83],
+        [3, 1, 66],
+        [3, 1, 81],
+        [4, 1, 64],
+        [4, 1, 79],
+        [5, 1, 62],
+        [5, 1, 78]
+      ],
+      "explanation": "The first stage lasts three times as long as the next. Sing B–A–G–F♯ over G–F♯–E–D.",
+      "explanationDe": "Die erste Station dauert dreimal so lange wie die nächste. Sing H–A–G–Fis über G–Fis–E–D.",
+      "source": {
+        "name": "DCML · K284-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K284-3.harmonies.tsv#L28-L31",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 39,
+        "endQuarter": 42
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k310-3-26",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 8",
+      "work": "K. 310 · III · Bars 26–27",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Prinner",
+      "level": 2,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 2,
+          "notes": [53, 60, 69, 81]
+        },
+        {
+          "roman": "I6",
+          "beats": 2,
+          "notes": [52, 60, 67, 79]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 2,
+          "notes": [50, 59, 65, 77]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 65],
+        [0, 1, 83],
+        [1, 1, 72],
+        [1, 1, 81],
+        [2, 1, 64],
+        [2, 1, 81],
+        [3, 1, 72],
+        [3, 1, 79],
+        [4, 1, 62],
+        [4, 1, 79],
+        [5, 1, 71],
+        [5, 1, 77],
+        [6, 1, 60],
+        [6, 1, 77],
+        [7, 1, 72],
+        [7, 1, 76]
+      ],
+      "explanation": "In C major the right hand ornaments a descent from A to E. Underneath, the bass follows F–E–D–C.",
+      "explanationDe": "In C-Dur verziert die rechte Hand den Abstieg von A nach E. Darunter verläuft der Bass F–E–D–C.",
+      "source": {
+        "name": "DCML · K310-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K310-3.harmonies.tsv#L46-L49",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 50,
+        "endQuarter": 54
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-op03n08a-2",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 3 No. 8 · I · Bars 2–3",
+      "period": "Baroque",
+      "key": "C major",
+      "model": "Prinner",
+      "level": 3,
+      "bpm": 84,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [41, 60, 69, 81]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [40, 60, 67, 79]
+        },
+        {
+          "roman": "ii7",
+          "beats": 1,
+          "notes": [38, 60, 69, 77]
+        },
+        {
+          "roman": "V7",
+          "beats": 1,
+          "notes": [43, 62, 71, 77]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1, 53],
+        [0, 0.5, 69],
+        [0, 1, 81],
+        [0.5, 0.5, 71],
+        [1, 1, 52],
+        [1, 1, 72],
+        [1, 1, 79],
+        [2, 1, 50],
+        [2, 1.5, 72],
+        [2, 2, 77],
+        [3, 1, 43],
+        [3.5, 0.5, 71],
+        [4, 1, 48],
+        [4, 1, 72],
+        [4, 2, 76],
+        [5, 1, 60],
+        [5, 1, 76]
+      ],
+      "explanation": "The upper line descends A–G–F, waits on F during the bass leap to G, then resolves to E.",
+      "explanationDe": "Die Oberstimme fällt A–G–F, bleibt beim Basssprung zum G auf F liegen und löst sich dann zum E auf.",
+      "source": {
+        "name": "DCML · op03n08a",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op03n08a.harmonies.tsv#L6-L10",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Matthew Chiu"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 6,
+        "endQuarter": 9
+      },
+      "targets": [1, 2, 3]
+    },
+    {
+      "id": "dcml-21-3-28",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 21",
+      "work": "Op. 53 · III · Bars 28–29",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Prinner",
+      "level": 1,
+      "bpm": 68,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [53, 60, 69, 81]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [52, 60, 67, 79]
+        },
+        {
+          "roman": "vii°6",
+          "beats": 1,
+          "notes": [50, 59, 65, 77]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 89],
+        [0.5, 0.5, 93],
+        [1, 0.5, 91],
+        [1.5, 0.5, 88],
+        [2, 0.5, 86],
+        [2.5, 0.5, 89],
+        [3, 0.5, 88],
+        [3.5, 0.5, 84]
+      ],
+      "explanation": "Listen to the parallel thirds A–G–F–E above F–E–D–C. The two lines arrive together on the tonic triad.",
+      "explanationDe": "Hör auf die parallelen Terzen A–G–F–E über F–E–D–C. Beide Linien erreichen gemeinsam den Tonikadreiklang.",
+      "source": {
+        "name": "DCML · 21-3",
+        "url": "https://github.com/DCMLab/beethoven_piano_sonatas/blob/main/harmonies/21-3.harmonies.tsv#L39-L42",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Adrian Nagel (2.3.0)"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 55,
+        "endQuarter": 57
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-n04op18-4-02-196",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 4",
+      "work": "Op. 18 No. 4 · II · Bars 196–197",
+      "period": "Classical",
+      "key": "C major",
+      "model": "Prinner",
+      "level": 3,
+      "bpm": 80,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 1,
+          "notes": [53, 60, 69, 81]
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "notes": [52, 60, 67, 79]
+        },
+        {
+          "roman": "V4/3",
+          "beats": 2,
+          "notes": [50, 59, 67, 77]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [48, 60, 67, 76]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 65],
+        [0, 1.5, 81],
+        [0.5, 0.5, 72],
+        [1, 0.5, 64],
+        [1.5, 0.5, 72],
+        [1.5, 0.5, 79],
+        [2, 0.5, 62],
+        [2, 0.5, 79],
+        [2.5, 0.5, 71],
+        [2.5, 0.5, 78],
+        [3, 0.5, 62],
+        [3, 0.5, 78],
+        [3.5, 0.5, 71],
+        [3.5, 0.5, 77],
+        [4, 0.5, 60],
+        [4, 0.5, 77],
+        [4.5, 0.5, 72],
+        [4.5, 0.5, 76]
+      ],
+      "explanation": "Follow the first violin from A to E through the passing notes. The bass descends from the fourth degree to the tonic.",
+      "explanationDe": "Folge der ersten Violine durch die Durchgangstöne von A nach E. Der Bass steigt von der vierten Stufe zur Tonika ab.",
+      "source": {
+        "name": "DCML · n04op18-4_02",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n04op18-4_02.harmonies.tsv#L268-L271",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 293,
+        "endQuarter": 295.5
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k281-2-21",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 3",
+      "work": "K. 281 · II · Bars 21–23",
+      "period": "Classical",
+      "key": "Bb major",
+      "model": "Meyer",
+      "level": 2,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [46, 62, 65, 70]
+        },
+        {
+          "roman": "V4/3",
+          "beats": 2,
+          "notes": [48, 63, 65, 69]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 1,
+          "notes": [45, 60, 65, 75]
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [46, 58, 65, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 58],
+        [0, 1, 74],
+        [0.5, 0.5, 62],
+        [1, 0.5, 65],
+        [1.5, 0.5, 62],
+        [2, 0.5, 65],
+        [2, 1, 82],
+        [2.5, 0.5, 62],
+        [3, 0.5, 60],
+        [3, 0.5, 82],
+        [3.5, 0.5, 63],
+        [3.5, 0.5, 81],
+        [4, 0.5, 65],
+        [4, 0.5, 84],
+        [4.5, 0.5, 63],
+        [4.5, 0.5, 81],
+        [5, 0.5, 57],
+        [5, 0.5, 77],
+        [5.5, 0.5, 60],
+        [5.5, 0.5, 75],
+        [6, 0.5, 58],
+        [6, 1, 74],
+        [6.5, 0.5, 62],
+        [7, 0.5, 65],
+        [7.5, 0.5, 62],
+        [8, 0.5, 58],
+        [8, 1, 74],
+        [8.5, 0.5, 62]
+      ],
+      "explanation": "In the local key of B♭, listen for B♭–A and E♭–D. Both pairs fall a semitone while the bass leaves B♭ and returns.",
+      "explanationDe": "Achte in der lokalen Tonart B-Dur auf B–A und Es–D. Beide Paare fallen um einen Halbton, während der Bass das B verlässt und zurückkehrt.",
+      "source": {
+        "name": "DCML · K281-2",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K281-2.harmonies.tsv#L28-L31",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 30,
+        "endQuarter": 34.5
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k283-1-72",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 5",
+      "work": "K. 283 · I · Bars 72–75",
+      "period": "Classical",
+      "key": "G major",
+      "model": "Meyer",
+      "level": 3,
+      "bpm": 114,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [43, 59, 62, 67]
+        },
+        {
+          "roman": "V4/3",
+          "beats": 3,
+          "notes": [45, 60, 62, 66]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 3,
+          "notes": [42, 57, 62, 72]
+        },
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [43, 55, 62, 71]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 55],
+        [0, 1, 74],
+        [0.5, 0.5, 59],
+        [1, 0.5, 62],
+        [1.5, 0.5, 59],
+        [2, 0.5, 62],
+        [2, 1, 67],
+        [2.5, 0.5, 59],
+        [3, 0.5, 57],
+        [3, 1, 66],
+        [3.5, 0.5, 60],
+        [4, 0.5, 62],
+        [4.5, 0.5, 60],
+        [5, 0.5, 62],
+        [5, 0.75, 81],
+        [5.5, 0.5, 60],
+        [5.75, 0.25, 78],
+        [6, 0.5, 54],
+        [6, 1, 81],
+        [6.5, 0.5, 57],
+        [7, 0.5, 62],
+        [7.5, 0.5, 57],
+        [8, 0.5, 62],
+        [8, 1, 72],
+        [8.5, 0.5, 57],
+        [9, 0.5, 55],
+        [9, 1, 71],
+        [9.5, 0.5, 59],
+        [9.5, 0.5, 62],
+        [10, 0.5, 57],
+        [10, 0.5, 60]
+      ],
+      "explanation": "The upper line outlines G–F♯ and C–B. The two dominant inversions put A and F♯ in the bass between the two Gs.",
+      "explanationDe": "Die Oberstimme zeichnet G–Fis und C–H nach. Die beiden Dominantumkehrungen setzen A und Fis zwischen die beiden G im Bass.",
+      "source": {
+        "name": "DCML · K283-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K283-1.harmonies.tsv#L183-L186",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Tal Soker"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 214,
+        "endQuarter": 224.5
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-n14op131-04-0",
+      "composer": "Ludwig van Beethoven",
+      "title": "String Quartet No. 14",
+      "work": "Op. 131 · IV · Pickup to bar 3",
+      "period": "Classical",
+      "key": "A major",
+      "model": "Meyer",
+      "level": 1,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [45, 61, 64, 69]
+        },
+        {
+          "roman": "V4/3",
+          "beats": 2,
+          "notes": [47, 62, 64, 68]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "notes": [44, 59, 64, 74]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [45, 57, 64, 73]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 45],
+        [0, 7.5, 52],
+        [0, 1.5, 61],
+        [0, 1, 69],
+        [0.5, 0.5, 45],
+        [1, 0.5, 45],
+        [1, 0.25, 71],
+        [1.25, 0.25, 69],
+        [1.5, 0.5, 62],
+        [1.5, 0.5, 68],
+        [2, 0.5, 47],
+        [2, 1, 68],
+        [2.5, 0.5, 47],
+        [3, 0.5, 47],
+        [3, 0.25, 69],
+        [3.25, 0.25, 68],
+        [3.5, 0.5, 74],
+        [4, 0.5, 44],
+        [4, 1.5, 59],
+        [4, 1, 74],
+        [4.5, 0.5, 44],
+        [5, 0.5, 44],
+        [5, 0.25, 76],
+        [5.25, 0.25, 74],
+        [5.5, 0.5, 57],
+        [5.5, 0.5, 73],
+        [6, 0.5, 45],
+        [6, 1, 73],
+        [6.5, 0.5, 45],
+        [7, 0.5, 45],
+        [7, 0.25, 74],
+        [7.25, 0.25, 73]
+      ],
+      "explanation": "Listen through the turns to A–G♯, then D–C♯. Two falling semitones frame the variation theme.",
+      "explanationDe": "Hör durch die Verzierungen hindurch A–Gis, dann D–Cis. Zwei fallende Halbtonschritte prägen das Variationsthema.",
+      "source": {
+        "name": "DCML · n14op131_04",
+        "url": "https://github.com/DCMLab/ABC/blob/main/harmonies/n14op131_04.harmonies.tsv#L2-L5",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Markus Neuwirth"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 0.5,
+        "endQuarter": 8
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-k281-3-39",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 3",
+      "work": "K. 281 · III · Bars 39–43",
+      "period": "Classical",
+      "key": "F major",
+      "model": "Quiescenza",
+      "level": 1,
+      "bpm": 120,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [41, 60, 69, 77]
+        },
+        {
+          "roman": "V7/IV",
+          "beats": 3,
+          "notes": [41, 60, 69, 75]
+        },
+        {
+          "roman": "IV6/4",
+          "beats": 1,
+          "notes": [41, 58, 70, 74]
+        },
+        {
+          "roman": "vii°",
+          "beats": 3,
+          "pedal": true,
+          "notes": [41, 58, 67, 76]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [41, 60, 69, 77]
+        },
+        {
+          "roman": "V7/IV",
+          "beats": 3,
+          "notes": [41, 60, 69, 75]
+        },
+        {
+          "roman": "IV6/4",
+          "beats": 1,
+          "notes": [41, 58, 70, 74]
+        },
+        {
+          "roman": "vii°",
+          "beats": 3,
+          "pedal": true,
+          "notes": [41, 58, 67, 76]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "notes": [41, 60, 69, 77]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 65],
+        [0, 1, 77],
+        [0.5, 0.5, 72],
+        [1, 0.5, 69],
+        [1, 3, 75],
+        [1.5, 0.5, 65],
+        [2, 0.5, 69],
+        [2.5, 0.5, 65],
+        [3, 0.5, 69],
+        [3.5, 0.5, 65],
+        [4, 0.5, 70],
+        [4, 1, 74],
+        [4.5, 0.5, 65],
+        [5, 0.5, 67],
+        [5, 3, 70],
+        [5, 3, 76],
+        [5.5, 0.5, 65],
+        [6, 0.5, 67],
+        [6.5, 0.5, 65],
+        [7, 0.5, 67],
+        [7.5, 0.5, 65],
+        [8, 0.5, 69],
+        [8, 1, 77],
+        [8.5, 0.5, 65],
+        [9, 0.5, 69],
+        [9, 3, 72],
+        [9, 3, 75],
+        [9.5, 0.5, 65],
+        [10, 0.5, 69],
+        [10.5, 0.5, 65],
+        [11, 0.5, 69],
+        [11.5, 0.5, 65],
+        [12, 0.5, 70],
+        [12, 1, 74],
+        [12.5, 0.5, 65],
+        [13, 0.5, 67],
+        [13, 3, 70],
+        [13, 3, 76],
+        [13.5, 0.5, 65],
+        [14, 0.5, 67],
+        [14.5, 0.5, 65],
+        [15, 0.5, 67],
+        [15.5, 0.5, 65],
+        [16, 2, 65],
+        [16, 2, 69],
+        [16, 2, 77]
+      ],
+      "explanation": "F remains below both statements. Above it E♭ falls to D and E natural rises to F. Compare the two versions of the seventh degree.",
+      "explanationDe": "Unter beiden Wendungen bleibt das F liegen. Darüber fällt Es nach D und E steigt nach F. Vergleiche die beiden Formen der siebten Stufe.",
+      "source": {
+        "name": "DCML · K281-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K281-3.harmonies.tsv#L99-L107",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 154,
+        "endQuarter": 172
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-k283-1-51",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 5",
+      "work": "K. 283 · I · Bars 51–53",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Quiescenza",
+      "level": 2,
+      "bpm": 104,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [50, 57, 66, 74]
+        },
+        {
+          "roman": "V7/IV",
+          "beats": 0.5,
+          "notes": [50, 57, 66, 72]
+        },
+        {
+          "roman": "IV6/4",
+          "beats": 0.5,
+          "notes": [50, 55, 67, 71]
+        },
+        {
+          "roman": "vii°",
+          "beats": 0.5,
+          "pedal": true,
+          "notes": [50, 55, 64, 73]
+        },
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [50, 57, 66, 74]
+        },
+        {
+          "roman": "V7/IV",
+          "beats": 0.5,
+          "notes": [50, 57, 66, 72]
+        },
+        {
+          "roman": "IV6/4",
+          "beats": 0.5,
+          "notes": [50, 55, 67, 71]
+        },
+        {
+          "roman": "vii°",
+          "beats": 0.5,
+          "pedal": true,
+          "notes": [50, 55, 64, 73]
+        },
+        {
+          "roman": "I",
+          "beats": 6,
+          "notes": [50, 57, 66, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.25, 50],
+        [0, 1, 74],
+        [0.25, 0.25, 62],
+        [0.5, 0.25, 61],
+        [0.75, 0.25, 62],
+        [1, 0.25, 50],
+        [1.25, 0.25, 62],
+        [1.5, 0.25, 61],
+        [1.5, 0.5, 66],
+        [1.5, 0.5, 69],
+        [1.5, 0.5, 72],
+        [1.75, 0.25, 62],
+        [2, 0.25, 50],
+        [2, 0.5, 62],
+        [2, 0.5, 67],
+        [2, 0.5, 71],
+        [2.25, 0.25, 62],
+        [2.5, 0.25, 61],
+        [2.5, 0.5, 64],
+        [2.5, 0.5, 67],
+        [2.5, 0.5, 73],
+        [2.75, 0.25, 62],
+        [3, 0.25, 50],
+        [3, 1, 66],
+        [3, 1, 69],
+        [3, 1, 74],
+        [3.25, 0.25, 62],
+        [3.5, 0.25, 61],
+        [3.75, 0.25, 62],
+        [4, 0.25, 50],
+        [4.25, 0.25, 62],
+        [4.5, 0.25, 61],
+        [4.5, 0.5, 78],
+        [4.5, 0.5, 81],
+        [4.5, 0.5, 84],
+        [4.75, 0.25, 62],
+        [5, 0.25, 50],
+        [5, 0.5, 74],
+        [5, 0.5, 79],
+        [5, 0.5, 83],
+        [5.25, 0.25, 62],
+        [5.5, 0.25, 61],
+        [5.5, 0.5, 76],
+        [5.5, 0.5, 79],
+        [5.5, 0.5, 85],
+        [5.75, 0.25, 62],
+        [6, 1, 50],
+        [6, 1, 78],
+        [6, 1, 81],
+        [6, 1, 86],
+        [9, 1, 81],
+        [10, 1, 62],
+        [10, 1, 66],
+        [11, 1, 62],
+        [11, 1, 66]
+      ],
+      "explanation": "Over the local tonic D, listen for C–B followed by C♯–D. The arpeggios trace that turn twice.",
+      "explanationDe": "Über der lokalen Tonika D hörst du C–H und dann Cis–D. Die Akkordbrechungen zeichnen diese Wendung zweimal nach.",
+      "source": {
+        "name": "DCML · K283-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K283-1.harmonies.tsv#L154-L162",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Tal Soker"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 151,
+        "endQuarter": 163
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-k283-3-25",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 5",
+      "work": "K. 283 · III · Bars 25–32",
+      "period": "Classical",
+      "key": "G major",
+      "model": "Quiescenza",
+      "level": 2,
+      "bpm": 112,
+      "events": [
+        {
+          "roman": "V7/IV",
+          "beats": 1.5,
+          "notes": [43, 62, 71, 77]
+        },
+        {
+          "roman": "IV6/4",
+          "beats": 1.5,
+          "notes": [43, 60, 72, 76]
+        },
+        {
+          "roman": "vii°",
+          "beats": 1.5,
+          "pedal": true,
+          "notes": [43, 60, 69, 78]
+        },
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [43, 62, 71, 79]
+        },
+        {
+          "roman": "V7/IV",
+          "beats": 1.5,
+          "notes": [43, 62, 71, 77]
+        },
+        {
+          "roman": "IV6/4",
+          "beats": 1.5,
+          "notes": [43, 60, 72, 76]
+        },
+        {
+          "roman": "vii°",
+          "beats": 1.5,
+          "pedal": true,
+          "notes": [43, 60, 69, 78]
+        },
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [43, 62, 71, 79]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.25, 43],
+        [0, 1.5, 62],
+        [0, 1.5, 65],
+        [0, 1.5, 71],
+        [0.25, 0.25, 55],
+        [0.5, 0.25, 54],
+        [0.75, 0.25, 55],
+        [1, 0.25, 57],
+        [1.25, 0.25, 55],
+        [1.5, 0.5, 43],
+        [1.5, 0.25, 64],
+        [1.75, 0.25, 67],
+        [2, 0.25, 72],
+        [2.25, 0.25, 67],
+        [2.5, 0.25, 76],
+        [2.75, 0.25, 72],
+        [3, 0.25, 43],
+        [3, 1.5, 69],
+        [3, 1.5, 72],
+        [3, 1.5, 78],
+        [3.25, 0.25, 55],
+        [3.5, 0.25, 54],
+        [3.75, 0.25, 55],
+        [4, 0.25, 57],
+        [4.25, 0.25, 55],
+        [4.5, 0.5, 43],
+        [4.5, 0.25, 79],
+        [4.75, 0.25, 83],
+        [5, 0.25, 79],
+        [5.25, 0.25, 74],
+        [5.5, 0.25, 71],
+        [5.75, 0.25, 67],
+        [6, 0.25, 43],
+        [6, 1.5, 62],
+        [6, 1.5, 65],
+        [6, 1.5, 71],
+        [6.25, 0.25, 55],
+        [6.5, 0.25, 54],
+        [6.75, 0.25, 55],
+        [7, 0.25, 57],
+        [7.25, 0.25, 55],
+        [7.5, 0.5, 43],
+        [7.5, 0.25, 64],
+        [7.75, 0.25, 67],
+        [8, 0.25, 72],
+        [8.25, 0.25, 67],
+        [8.5, 0.25, 76],
+        [8.75, 0.25, 72],
+        [9, 0.25, 43],
+        [9, 1.5, 69],
+        [9, 1.5, 72],
+        [9, 1.5, 78],
+        [9.25, 0.25, 55],
+        [9.5, 0.25, 54],
+        [9.75, 0.25, 55],
+        [10, 0.25, 57],
+        [10.25, 0.25, 55],
+        [10.5, 0.5, 43],
+        [10.5, 0.25, 79],
+        [10.75, 0.25, 81],
+        [11, 0.25, 83],
+        [11.25, 0.25, 79],
+        [11.5, 0.25, 78],
+        [11.75, 0.25, 75]
+      ],
+      "explanation": "The pedal is G. F natural resolves down to E, then F♯ leads back up to G. The exchange is repeated.",
+      "explanationDe": "Der Orgelpunkt ist G. F löst sich abwärts zum E auf, dann steigt Fis zurück zum G. Der Wechsel wiederholt sich.",
+      "source": {
+        "name": "DCML · K283-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K283-3.harmonies.tsv#L34-L41",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Tal Soker"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 36,
+        "endQuarter": 48
+      },
+      "targets": [1, 2, 3, 4]
+    },
+    {
+      "id": "dcml-k284-1-9",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 6",
+      "work": "K. 284 · I · Bars 9–10",
+      "period": "Classical",
+      "key": "D major",
+      "model": "Quiescenza",
+      "level": 3,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "V7/IV",
+          "beats": 1,
+          "notes": [50, 57, 66, 72]
+        },
+        {
+          "roman": "IV6/4",
+          "beats": 1,
+          "notes": [50, 55, 67, 71]
+        },
+        {
+          "roman": "V7",
+          "beats": 1,
+          "pedal": true,
+          "notes": [50, 57, 64, 67, 73]
+        },
+        {
+          "roman": "I",
+          "beats": 4,
+          "notes": [50, 57, 66, 74]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 50],
+        [0, 1, 60],
+        [0, 1, 66],
+        [0.5, 0.5, 50],
+        [1, 0.5, 50],
+        [1, 1, 59],
+        [1, 0.75, 67],
+        [1.5, 0.5, 50],
+        [1.75, 0.125, 69],
+        [1.875, 0.125, 71],
+        [2, 0.5, 50],
+        [2, 1, 61],
+        [2, 0.5, 69],
+        [2.5, 0.5, 50],
+        [2.5, 0.5, 67],
+        [3, 0.5, 50],
+        [3, 1, 62],
+        [3, 1, 66],
+        [3.5, 0.5, 50],
+        [4, 0.5, 50],
+        [4.5, 0.5, 50],
+        [5, 0.5, 38],
+        [5, 0.5, 50],
+        [5, 2, 62],
+        [5, 2, 66],
+        [5.5, 0.5, 50],
+        [6, 0.5, 50],
+        [6.5, 0.5, 50]
+      ],
+      "explanation": "The bass stays on D while C natural falls to B and C♯ rises to D. The two semitones move in opposite directions.",
+      "explanationDe": "Der Bass bleibt auf D, während C nach H fällt und Cis nach D steigt. Die beiden Halbtonschritte bewegen sich in Gegenrichtung.",
+      "source": {
+        "name": "DCML · K284-1",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K284-1.harmonies.tsv#L16-L19",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Tal Soker"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 35,
+        "endQuarter": 42
+      },
+      "targets": [1, 2]
+    },
+    {
+      "id": "dcml-op01n05d-18",
+      "composer": "Arcangelo Corelli",
+      "title": "Trio Sonata",
+      "work": "Op. 1 No. 5 · IV · Bars 18–22",
+      "period": "Baroque",
+      "key": "Bb major",
+      "model": "Quintfallsequenz",
+      "level": 3,
+      "bpm": 114,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [46, 58, 65, 74]
+        },
+        {
+          "roman": "IVmaj6/5",
+          "beats": 1.5,
+          "notes": [43, 58, 63, 74]
+        },
+        {
+          "roman": "vii°",
+          "beats": 1.5,
+          "notes": [45, 57, 63, 72]
+        },
+        {
+          "roman": "iii6/5",
+          "beats": 1.5,
+          "notes": [41, 57, 62, 72]
+        },
+        {
+          "roman": "vi",
+          "beats": 1.5,
+          "notes": [43, 55, 62, 70]
+        },
+        {
+          "roman": "ii6/5",
+          "beats": 1.5,
+          "notes": [39, 55, 60, 70]
+        },
+        {
+          "roman": "V",
+          "beats": 1.5,
+          "notes": [41, 53, 60, 69]
+        },
+        {
+          "roman": "I",
+          "beats": 1.5,
+          "notes": [46, 53, 62, 70]
+        }
+      ],
+      "scoreNotes": [
+        [0, 1.5, 58],
+        [0, 2, 74],
+        [0, 0.5, 77],
+        [0.5, 0.5, 75],
+        [1, 0.5, 74],
+        [1.5, 1.5, 55],
+        [1.5, 2, 75],
+        [2, 0.5, 72],
+        [2.5, 0.5, 70],
+        [3, 1.5, 57],
+        [3, 2, 72],
+        [3.5, 0.5, 74],
+        [4, 0.5, 72],
+        [4.5, 1.5, 53],
+        [4.5, 2, 74],
+        [5, 0.5, 70],
+        [5.5, 0.5, 69],
+        [6, 1.5, 55],
+        [6, 3, 70],
+        [6.5, 0.5, 72],
+        [7, 0.5, 70],
+        [7.5, 1.5, 51],
+        [7.5, 3, 72],
+        [9, 1.5, 53],
+        [9, 1.5, 69],
+        [10.5, 0.5, 46],
+        [10.5, 1.5, 70],
+        [10.5, 1.5, 74],
+        [11, 0.5, 50],
+        [11.5, 0.5, 46]
+      ],
+      "explanation": "Follow B♭–E♭–A–D–G–C–F–B♭ in the roots. Inversions and sevenths change the colour of alternate links.",
+      "explanationDe": "Verfolge die Grundtöne B–Es–A–D–G–C–F–B. Umkehrungen und Septimen färben jedes zweite Glied der Kette.",
+      "source": {
+        "name": "DCML · op01n05d",
+        "url": "https://github.com/DCMLab/corelli/blob/main/harmonies/op01n05d.harmonies.tsv#L36-L43",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Lars Opfermann (2.1.1)",
+          "Ya-Chuan Wu (2.1.1)",
+          "Hanné Becker (2.3.0)"
+        ],
+        "encoding": "CCARH / DCML",
+        "startQuarter": 52.5,
+        "endQuarter": 64.5
+      },
+      "targets": [1, 2, 3, 4, 5, 6]
+    },
+    {
+      "id": "dcml-k332-3-179",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 12",
+      "work": "K. 332 · III · Bars 179–183",
+      "period": "Classical",
+      "key": "F major",
+      "model": "Quintfallsequenz",
+      "level": 1,
+      "bpm": 150,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3,
+          "notes": [41, 53, 60, 69]
+        },
+        {
+          "roman": "IV",
+          "beats": 1.5,
+          "notes": [46, 53, 62, 70]
+        },
+        {
+          "roman": "vii°",
+          "beats": 1.5,
+          "notes": [40, 55, 64, 70]
+        },
+        {
+          "roman": "iii",
+          "beats": 1.5,
+          "notes": [45, 57, 64, 72]
+        },
+        {
+          "roman": "vi",
+          "beats": 1.5,
+          "notes": [50, 57, 65, 74]
+        },
+        {
+          "roman": "ii",
+          "beats": 1.5,
+          "notes": [43, 58, 67, 74]
+        },
+        {
+          "roman": "V",
+          "beats": 1.5,
+          "notes": [48, 60, 67, 76]
+        },
+        {
+          "roman": "I",
+          "beats": 1,
+          "notes": [53, 60, 69, 77]
+        }
+      ],
+      "scoreNotes": [
+        [0, 0.5, 65],
+        [0, 0.5, 69],
+        [0, 0.5, 72],
+        [0, 0.25, 81],
+        [0.25, 0.25, 79],
+        [0.5, 0.25, 77],
+        [0.75, 0.25, 79],
+        [1, 0.25, 81],
+        [1.25, 0.25, 82],
+        [1.5, 0.25, 84],
+        [1.75, 0.25, 82],
+        [2, 0.25, 81],
+        [2.25, 0.25, 82],
+        [2.5, 0.25, 84],
+        [2.75, 0.25, 85],
+        [3, 0.5, 46],
+        [3, 0.25, 86],
+        [3.25, 0.25, 74],
+        [3.5, 0.5, 58],
+        [3.5, 0.25, 86],
+        [3.75, 0.25, 84],
+        [4, 0.25, 82],
+        [4.25, 0.25, 81],
+        [4.5, 0.5, 52],
+        [4.5, 0.25, 79],
+        [4.75, 0.25, 78],
+        [5, 0.5, 64],
+        [5, 0.25, 79],
+        [5.25, 0.25, 81],
+        [5.5, 0.25, 82],
+        [5.75, 0.25, 83],
+        [6, 0.5, 45],
+        [6, 0.25, 84],
+        [6.25, 0.25, 72],
+        [6.5, 0.5, 57],
+        [6.5, 0.25, 84],
+        [6.75, 0.25, 82],
+        [7, 0.25, 81],
+        [7.25, 0.25, 79],
+        [7.5, 0.5, 50],
+        [7.5, 0.25, 77],
+        [7.75, 0.25, 76],
+        [8, 0.5, 62],
+        [8, 0.25, 77],
+        [8.25, 0.25, 79],
+        [8.5, 0.25, 80],
+        [8.75, 0.25, 81],
+        [9, 0.5, 43],
+        [9, 0.25, 82],
+        [9.25, 0.25, 84],
+        [9.5, 0.5, 45],
+        [9.5, 0.25, 82],
+        [9.75, 0.25, 81],
+        [10, 0.5, 46],
+        [10, 0.25, 79],
+        [10.25, 0.25, 77],
+        [10.5, 0.5, 48],
+        [10.5, 0.25, 76],
+        [10.75, 0.25, 77],
+        [11, 0.5, 50],
+        [11, 0.25, 76],
+        [11.25, 0.25, 74],
+        [11.5, 0.5, 52],
+        [11.5, 0.25, 72],
+        [11.75, 0.25, 70],
+        [12, 0.5, 53],
+        [12, 0.25, 69],
+        [12.25, 0.25, 72],
+        [12.5, 0.25, 77],
+        [12.75, 0.25, 79]
+      ],
+      "explanation": "From F the roots fall by diatonic fifths all the way back to F. The diminished triad on E keeps the chain in key.",
+      "explanationDe": "Von F aus fallen die Grundtöne in diatonischen Quinten bis zurück zum F. Der verminderte Dreiklang auf E hält die Kette in der Tonart.",
+      "source": {
+        "name": "DCML · K332-3",
+        "url": "https://github.com/DCMLab/mozart_piano_sonatas/blob/main/harmonies/K332-3.harmonies.tsv#L328-L335",
+        "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "annotators": [
+          "Uli Kneisel"
+        ],
+        "encoding": "DCML",
+        "startQuarter": 534,
+        "endQuarter": 547
+      },
+      "targets": [1, 2, 3, 4, 5, 6]
+    }
+  ]
+}
