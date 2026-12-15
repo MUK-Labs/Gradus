@@ -2125,3 +2125,118 @@ iframe {
     font-size: 16px;
   }
 }
+
+#songbookLink,
+.carolProgress {
+  font-size: 14px;
+  color: var(--green);
+}
+#songbookLink {
+  font-weight: 650;
+  min-height: 36px;
+  margin: -8px 0 12px;
+}
+.carolCover {
+  background: #193f36 url(assets/ornaments.svg) right 6% top / auto 100% no-repeat;
+  color: var(--white);
+  border-radius: 18px;
+  padding: 32px 36px;
+}
+.carolCover .eyebrow {
+  color: #ffda9d;
+}
+.carolCover h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 14px 0 3px;
+}
+.carolCover p {
+  color: #e2eee7;
+}
+.carolCover .primary {
+  margin-top: 21px;
+  color: #183e33;
+  background: #ffdfa5;
+  font-weight: 700;
+}
+.carolCover .primary:hover {
+  background: #ffedcd;
+}
+.carolProgress,
+.carolProgress b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.carolProgress {
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.carolProgress a {
+  min-height: 44px;
+  color: #655b56;
+}
+.carolProgress a:hover,
+#songbookLink:hover {
+  text-decoration: underline;
+}
+.carolList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+}
+.carolList a {
+  display: grid;
+  grid-template-columns: 35px 1fr auto;
+  height: 100%;
+  padding: 15px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.carolList a:hover {
+  border-color: #8ca697;
+  background: #f0f5ef;
+}
+.carolNumber {
+  font: 500 24px/1 var(--serif);
+  color: var(--wine);
+}
+.carolList small {
+  display: block;
+  color: #6a615b;
+  margin-top: 3px;
+}
+.carolList svg {
+  color: var(--green);
+}
+.carolList [role='img'] svg,
+.carolProgress b svg {
+  fill: #ffda88;
+  color: #966018;
+}
+@media (max-width: 860px) {
+  .carolCover {
+    background-size: 30% auto;
+    background-position: right 4% top;
+    padding: 25px;
+  }
+}
+@media (max-width: 620px) {
+  .carolCover {
+    background-size: 112px auto;
+    padding: 22px 18px;
+  }
+  .carolCover h1 {
+    margin-top: 40px;
+    font-size: clamp(26px, 7.3vw, 36px);
+  }
+  .carolList a {
+    padding: 13px;
+  }
+  .carolProgress {
+    font-size: 13px;
+  }
+}

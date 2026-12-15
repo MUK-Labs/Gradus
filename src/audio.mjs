@@ -27,12 +27,18 @@ async function loadSample(ctx, i) {
 export function score(piece, voice = 'all') {
   if (voice === 'score' && piece.scoreNotes) {
     const beat = 60 / piece.bpm
-    return piece.scoreNotes.map(([start, duration, midi]) => ({
+    const notes = piece.scoreNotes.map(([start, duration, midi]) => ({
       midi,
       time: start * beat,
       length: duration * beat * 0.98,
       volume: 0.8,
     }))
+    // For songs the score track stores the tune. Accompany it with the same
+    // voicings the learner can isolate in the reduction, at a softer dynamic.
+    if (piece.texture === 'song') {
+      for (const note of score(piece, 'all')) notes.push({ ...note, volume: note.volume * 0.56 })
+    }
+    return notes
   }
   if (voice === 'bass' && piece.scoreNotes)
     return piece.chords.map(({ notes, start, duration }) => ({

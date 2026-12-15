@@ -131,6 +131,9 @@ export function prepare(piece) {
     ![piece.composer, piece.title, piece.work, piece.period, piece.explanation].every(
       (s) => typeof s === 'string' && s.length && s.length <= 500,
     ) ||
+    (piece.titleDe !== undefined &&
+      (typeof piece.titleDe !== 'string' || !piece.titleDe.length || piece.titleDe.length > 500)) ||
+    (piece.texture === 'song' && !piece.scoreNotes) ||
     !Number.isFinite(piece.bpm) ||
     piece.bpm < 30 ||
     piece.bpm > 240 ||

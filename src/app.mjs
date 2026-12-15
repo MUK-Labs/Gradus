@@ -16,7 +16,9 @@ import {
 import { staff } from './staff.mjs'
 import { indexSongs, materialize, songView } from './songs.mjs'
 import { models, readPack, pack } from './music.mjs'
-import { newStats, levelFor, record, pick, puzzle, modeFromURL, modeURL, practiceMode, riepel } from './game.mjs'
+import {
+  newStats, levelFor, record, pick, puzzle, modeFromURL, modeURL, practiceMode, riepel, carolsEnabled,
+} from './game.mjs'
 import { pause, audition, setPlayer, refreshPlayer } from './player.mjs'
 import { icon } from './icons.mjs'
 
@@ -72,6 +74,7 @@ pageLabels()
 const settings = read('settings', { notation: 'roman', difficulty: '0', names: true })
 const stats = read('stats', newStats())
 const roundSize = 5
+const showCarols = carolsEnabled(new URL(location.href))
 let sessionSize = roundSize
 const levels = ['Adaptive', 'Foundation', 'Intermediate', 'Advanced']
 const modeLabel = { chord: 'Missing chords', model: 'Patterns' }
@@ -99,6 +102,7 @@ let collection = 'classical',
 let groups = {}
 const groupNames = {
   classical: 'Classical mix',
+  carols: 'Christmas songs',
   riepel: 'Riepel',
   patterns: 'Pattern studies',
   expansion: 'Classical expansion',
@@ -139,7 +143,7 @@ function practiceGroup(group, first, requested = mode) {
 function chooseCollection() {
   const sets = [
     'classical', 'riepel', 'patterns', 'expansion', 'bach',
-    'satb', 'recordings', 'romantic', 'hooktheory', 'imported',
+    'satb', 'recordings', 'romantic', 'hooktheory', 'imported', 'carols',
   ]
   const descriptions = [
     'Classical repertoire and studies',
@@ -152,6 +156,7 @@ function chooseCollection() {
     'Mixture, altered chords and modulations',
     'The searchable Sheet Sage collection',
     'Packs opened in this tab',
+    'Melody with piano accompaniment',
   ]
   dialog(
     t('Practice collection'),
@@ -252,6 +257,7 @@ for (const el of document.querySelectorAll('[data-icon]'))
 $('skip').insertAdjacentHTML('beforeend', icon('skip', 16))
 $('notationLabel').insertAdjacentHTML('beforeend', icon('down', 15))
 function counters() {
+  if (showCarols) $('songbookLink').innerHTML = icon('books', 16) + t('Christmas songbook')
   $('collection').innerHTML = icon('books', 17) + t(groupNames[collection]) + icon('down', 15)
   $('collection').title = t('Choose practice collection') + ' · ' + t(groupNames[collection])
   $('xp').innerHTML = icon('star', 21) + stats.xp + ' XP'
@@ -346,7 +352,8 @@ function begin(piece) {
   $('notationText').textContent = t(labels[notation])
   $('notationLabel').hidden = mode === 'model'
   counters()
-  setPlayer(current, mode === 'model' && q.level > 1 ? 'score' : 'all')
+  const fullScore = current.texture === 'song' || (mode === 'model' && q.level > 1)
+  setPlayer(current, fullScore ? 'score' : 'all')
   task()
   if (current.recording && ['recordings', 'romantic'].includes(collection)) listen(false)
 }
@@ -522,6 +529,7 @@ function answer(index) {
   const result = {
     mode,
     id: current.id,
+    collection,
     title: current.title,
     model: current.model,
     targets: q.targets,
@@ -716,7 +724,9 @@ function details(p) {
     `<h3>${esc(composerName(p))}</h3><p>${esc(workName(p))} · ${esc(keyName(p.key))} · ${p.bpm} BPM</p>
     <p>${
       p.scoreNotes
-        ? t('Compare the score on piano with the harmonic reduction or its bass line. The key shown is local.')
+        ? p.texture === 'song'
+          ? t('Listen to the tune with a Gradus harmonization, then isolate the chords or the bass.')
+          : t('Compare the score on piano with the harmonic reduction or its bass line. The key shown is local.')
         : p.texture === 'satb'
           ? t('The staves show the four pitches at each chord onset. Select a voice to hear its line.') +
             ' ' +
@@ -740,10 +750,8 @@ function details(p) {
     }
     ${
       s
-        ? `<p>${t('Analysis')} · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ${icon(
-            'external',
-            14,
-          )}</a></p>`
+        ? `<p>${t(p.texture === 'song' ? 'Melody' : 'Analysis')} ·
+          <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} ${icon('external', 14)}</a></p>`
         : ''
     }
     ${
@@ -960,14 +968,40 @@ function repertoire(filters = {}) {
   }
 }
 
+function songbook() {
+  const songs = groups.carols
+  const solved = (p) => stats.mastery['chord-' + p.id]?.right > 0
+  const exit = new URL(location.href)
+  exit.searchParams.delete('code')
+  exit.searchParams.delete('XMAS')
+  exit.hash = 'practice'
+  $('carols').innerHTML = `
+    <div class="carolCover">
+      <div class="eyebrow">${icon('star', 15)} ${t('Secret collection')}</div>
+      <h1>${t('Christmas songbook')}</h1>
+      <p>${t('Choose a song and find the missing chords.')}</p>
+      <a class="primary" href="#practice/carols">${icon('play', 15)} ${t('Mixed round · {n} songs', { n: roundSize })}</a>
+    </div>
+    <div class="carolProgress">
+      <b>${icon('star', 17)} ${t('{n} of {total} solved', { n: songs.filter(solved).length, total: songs.length })}</b>
+      <a href="${esc(exit.href)}">${t('Close songbook')} ${icon('close', 15)}</a>
+    </div>
+    <ol class="carolList">${songs.map((p, i) => `
+      <li><a href="#practice/carols/${p.id}">
+        <span class="carolNumber">${String(i + 1).padStart(2, '0')}</span>
+        <span><b>${esc(pieceTitle(p))}</b><small>${esc(keyName(p.key))} · ${t(levels[p.level])}</small></span>
+        ${solved(p) ? `<span role="img" aria-label="${t('Solved')}">${icon('star', 18)}</span>` : icon('right', 17)}
+      </a></li>`).join('')}</ol>`
+}
+
 function historyList(list) {
   return list
     .map((r) => {
-      const p = pieces.find((p) => p.id === r.id)
+      const p = (groups[r.collection] || pieces).find((p) => p.id === r.id)
       return `<div class="row"><span class="circle ${r.correct ? 'won' : 'missed'}">${icon(
         r.correct ? 'check' : r.skip ? 'skip' : 'close',
       )}</span>
-      <span><b>${esc(pieceTitle({ title: p?.title || r.title || r.id }))}</b><small>${t(
+      <span><b>${esc(pieceTitle(p || { title: r.title || r.id }))}</b><small>${t(
         modeLabel[r.mode],
       )} · ${t(levels[r.level])}</small></span>
       <span class="score">+${r.points} XP</span></div>`
@@ -993,7 +1027,7 @@ function progress() {
       )
       .join('')}
     <h2>${t('Recent puzzles')}</h2>${
-      historyList(stats.history.slice(0, 10)) ||
+      historyList(stats.history.filter((r) => showCarols || r.collection !== 'carols').slice(0, 10)) ||
       '<p>' + t('Complete a puzzle to see your results here.') + '</p>'
     }
     <p class="small">${t('Progress is stored in this browser.')}</p>`
@@ -1009,6 +1043,7 @@ function switchLanguage(next) {
   pageLabels()
   counters()
   if (current) translatePractice()
+  if (view === 'carols') songbook()
   if (view === 'progress') progress()
   if (view === 'repertoire') {
     const filters = Object.fromEntries(['type', 'subset', 'period', 'search'].map((id) => [id, $(id).value]))
@@ -1048,9 +1083,11 @@ async function route() {
   pause()
   if (view === 'practice' && location.hash !== '#practice') closeVideo()
   const pages = ['practice', 'repertoire', 'songs', 'progress']
+  if (showCarols) pages.push('carols')
   const [path, params] = location.hash.slice(1).split('?')
   const [page, set, id] = path.split('/')
-  view = pages.includes(page) ? page : 'practice'
+  view = showCarols && !page ? 'carols' : pages.includes(page) ? page : 'practice'
+  $('songbookLink').hidden = !showCarols || view === 'carols'
   for (const name of pages) $(name).hidden = name !== view
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#' + view) link.setAttribute('aria-current', 'page')
@@ -1070,6 +1107,7 @@ async function route() {
       $('pending').hidden = true
       $(view).hidden = false
     }
+    if (view === 'carols') songbook()
     if (view === 'songs') showSongs(new URLSearchParams(params).get('q') || '')
     const requested = modeFromURL(new URL(location.href))
     if (page === 'song') {
@@ -1137,6 +1175,8 @@ try {
     riepel: patterns.filter((p) => riepel.includes(p.model)),
     patterns, expansion, romantic, recordings, bach, satb, imported,
   }
+  // Keep the bonus collection out of the main library, search index and bulk export.
+  if (showCarols) groups.carols = readPack(await fetchData('carols'))
   // A direct link only needs the selected passage. Avoid rendering audio for a hidden puzzle.
   counters()
   window.addEventListener('hashchange', route)

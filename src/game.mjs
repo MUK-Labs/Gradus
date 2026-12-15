@@ -3,6 +3,11 @@ export const riepel = ['Monte', 'Fonte', 'Ponte']
 
 // Keep share links independent of the display language and internal IDs.
 const modeNames = { chord: 'akkorde', model: 'satzmodelle' }
+export function carolsEnabled(url) {
+  const params = url.searchParams
+  return params.get('code')?.toUpperCase() === 'XMAS' || params.get('XMAS') === ''
+}
+
 export function modeFromURL(url) {
   const value = url.searchParams.get('mode')?.trim().toLowerCase()
   return [modeNames.model, 'satzmodell', 'stazmodelle', 'patterns'].includes(value) ? 'model' : 'chord'

@@ -45,6 +45,19 @@ const de = {
   Intermediate: 'Mittelstufe',
   Advanced: 'Fortgeschritten',
   'Classical mix': 'Klassik-Mix',
+  'Christmas songs': 'Weihnachtslieder',
+  'Christmas songbook': 'Weihnachtsliederbuch',
+  'Secret collection': 'Geheime Sammlung',
+  'Choose a song and find the missing chords.': 'Wähle ein Lied und finde die fehlenden Akkorde.',
+  'Mixed round · {n} songs': 'Gemischte Runde · {n} Lieder',
+  '{n} of {total} solved': '{n} von {total} gelöst',
+  Solved: 'Gelöst',
+  'Close songbook': 'Liederbuch schließen',
+  'Melody with piano accompaniment': 'Melodie mit Klavierbegleitung',
+  'Listen to the tune with a Gradus harmonization, then isolate the chords or the bass.':
+    'Höre die Melodie mit einer Harmonisierung von Gradus. Höre dann die Akkorde oder den Bass einzeln.',
+  Melody: 'Melodie',
+  Traditional: 'Überliefert',
   'Pattern studies': 'Modellstudien',
   'Corelli, Mozart and Beethoven · score and reduction': 'Corelli, Mozart und Beethoven · Notentext und Reduktion',
   'Classical expansion': 'Klassik-Erweiterung',
@@ -294,10 +307,12 @@ export function keyName(key, lang = language) {
   const tonic = pitch(root, lang)
   return mode === 'major' ? tonic + '-Dur' : tonic.toLowerCase() + '-Moll'
 }
-export const pieceTitle = (p, lang = language) => (lang === 'de' ? germanTitle(p.title) : p.title)
+export const pieceTitle = (p, lang = language) => (lang === 'de' ? p.titleDe || germanTitle(p.title) : p.title)
 export const workName = (p, lang = language) => (lang === 'de' ? germanWork(p.work) : p.work)
-export const composerName = (p) =>
-  language === 'de' && p.composer === 'Gradus études' ? 'Gradus-Etüden' : p.composer
+export function composerName(p) {
+  if (language === 'de' && p.composer === 'Gradus études') return 'Gradus-Etüden'
+  return p.composer === 'Traditional' ? t('Traditional') : p.composer
+}
 export function explanation(p) {
   if (language !== 'de') return p.explanation
   if (typeof p.explanationDe === 'string') return p.explanationDe
