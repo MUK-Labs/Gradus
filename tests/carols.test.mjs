@@ -5,19 +5,33 @@ import { carolsEnabled, modeURL, practiceMode, puzzle } from '../src/game.mjs'
 import { pack, readPack } from '../src/music.mjs'
 import { pieceTitle } from '../src/i18n.mjs'
 import { score } from '../src/audio.mjs'
+import { adventDay } from '../src/advent.mjs'
 
 const data = (name) => JSON.parse(readFileSync(new URL('../data/' + name + '.json', import.meta.url)))
 const songs = readPack(data('carols'))
 
-test('only an explicit songbook parameter enables the collection', () => {
+test('only an explicit calendar parameter enables the collection', () => {
   const url = (query) => new URL(query, 'https://example.org/Gradus/')
-  for (const link of ['', '#carols', '#practice/carols/carol-stille-nacht', '?code=no', '?XMAS=0', '#songs?q=XMAS'])
+  for (const link of [
+    '', '#carols', '#practice/carols/carol-stille-nacht', '?code=no', '?XMAS=0', '#songs?q=XMAS',
+    '?lang=de#carols?code=XMAS', '?code=XMAS2026', '?mode=XMAS', '?calendar=XMAS',
+  ])
     assert.equal(carolsEnabled(url(link)), false, link)
   for (const link of ['?code=XMAS', '?lang=de&code=xmas#carols', '?XMAS']) {
     assert.ok(carolsEnabled(url(link)))
     assert.ok(carolsEnabled(modeURL(url(link), 'model')))
   }
   assert.equal(practiceMode('model', songs), 'chord')
+})
+
+test('the calendar marks only the local day from December 1 through 24', () => {
+  assert.equal(adventDay(new Date(2026, 10, 30, 23, 59)), null)
+  for (let day = 1; day <= songs.length; day++) {
+    assert.equal(adventDay(new Date(2026, 11, day)), day)
+    assert.equal(adventDay(new Date(2027, 11, day, 23, 59)), day)
+  }
+  assert.equal(adventDay(new Date(2026, 11, 25)), null)
+  assert.equal(adventDay(new Date(2027, 0, 1)), null)
 })
 
 test('24 distinct songs with bilingual notes stay separate from the ordinary repertoire', () => {

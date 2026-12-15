@@ -74,8 +74,9 @@ pageLabels()
 const settings = read('settings', { notation: 'roman', difficulty: '0', names: true })
 const stats = read('stats', newStats())
 const roundSize = 5
-const showCarols = carolsEnabled(new URL(location.href))
+let calendar
 let sessionSize = roundSize
+let singleDoor = false
 const levels = ['Adaptive', 'Foundation', 'Intermediate', 'Advanced']
 const modeLabel = { chord: 'Missing chords', model: 'Patterns' }
 const labels = { roman: 'Roman numerals', function: 'Functions', figures: 'Figured bass' }
@@ -257,7 +258,6 @@ for (const el of document.querySelectorAll('[data-icon]'))
 $('skip').insertAdjacentHTML('beforeend', icon('skip', 16))
 $('notationLabel').insertAdjacentHTML('beforeend', icon('down', 15))
 function counters() {
-  if (showCarols) $('songbookLink').innerHTML = icon('books', 16) + t('Christmas songbook')
   $('collection').innerHTML = icon('books', 17) + t(groupNames[collection]) + icon('down', 15)
   $('collection').title = t('Choose practice collection') + ' · ' + t(groupNames[collection])
   $('xp').innerHTML = icon('star', 21) + stats.xp + ' XP'
@@ -314,6 +314,7 @@ function begin(piece) {
           stats.history.slice(0, 4).map((h) => h.id),
         ))
   current = materialize(current)
+  if (collection === 'carols') calendar.reveal(current.id)
   if (collection === 'song' && location.hash.startsWith('#song/'))
     history.replaceState(null, '', '#song/' + current.id)
   const prefix = '#practice/' + collection + '/'
@@ -569,7 +570,7 @@ function renderFeedback(result) {
   )}</strong>
     <p>${esc(explanation(current))}</p></div>
     <button class="primary" id="next">${
-      results.length >= sessionSize ? t('See results') : t('Next puzzle')
+      singleDoor ? t('Back to calendar') : results.length >= sessionSize ? t('See results') : t('Next puzzle')
     } ${icon('arrow')}</button>`
   $('feedback').hidden = false
   $('next').onclick = next
@@ -586,6 +587,10 @@ function renderFeedback(result) {
 }
 function next() {
   if (!finished) return
+  if (singleDoor) {
+    location.hash = 'carols'
+    return
+  }
   if (results.length < sessionSize) {
     begin()
     $('practice').scrollIntoView({ block: 'start' })
@@ -617,7 +622,8 @@ function renderSummary() {
     }
 }
 function reset(piece) {
-  sessionSize = roundSize
+  singleDoor = collection === 'carols' && !!piece
+  sessionSize = singleDoor ? 1 : roundSize
   review = []
   results = []
   begin(piece)
@@ -695,7 +701,7 @@ function preferences() {
       if (!current || finished) counters()
       else {
         review = []
-        sessionSize = roundSize
+        sessionSize = singleDoor ? 1 : roundSize
         begin(current)
       }
     }
@@ -968,32 +974,6 @@ function repertoire(filters = {}) {
   }
 }
 
-function songbook() {
-  const songs = groups.carols
-  const solved = (p) => stats.mastery['chord-' + p.id]?.right > 0
-  const exit = new URL(location.href)
-  exit.searchParams.delete('code')
-  exit.searchParams.delete('XMAS')
-  exit.hash = 'practice'
-  $('carols').innerHTML = `
-    <div class="carolCover">
-      <div class="eyebrow">${icon('star', 15)} ${t('Secret collection')}</div>
-      <h1>${t('Christmas songbook')}</h1>
-      <p>${t('Choose a song and find the missing chords.')}</p>
-      <a class="primary" href="#practice/carols">${icon('play', 15)} ${t('Mixed round · {n} songs', { n: roundSize })}</a>
-    </div>
-    <div class="carolProgress">
-      <b>${icon('star', 17)} ${t('{n} of {total} solved', { n: songs.filter(solved).length, total: songs.length })}</b>
-      <a href="${esc(exit.href)}">${t('Close songbook')} ${icon('close', 15)}</a>
-    </div>
-    <ol class="carolList">${songs.map((p, i) => `
-      <li><a href="#practice/carols/${p.id}">
-        <span class="carolNumber">${String(i + 1).padStart(2, '0')}</span>
-        <span><b>${esc(pieceTitle(p))}</b><small>${esc(keyName(p.key))} · ${t(levels[p.level])}</small></span>
-        ${solved(p) ? `<span role="img" aria-label="${t('Solved')}">${icon('star', 18)}</span>` : icon('right', 17)}
-      </a></li>`).join('')}</ol>`
-}
-
 function historyList(list) {
   return list
     .map((r) => {
@@ -1027,7 +1007,7 @@ function progress() {
       )
       .join('')}
     <h2>${t('Recent puzzles')}</h2>${
-      historyList(stats.history.filter((r) => showCarols || r.collection !== 'carols').slice(0, 10)) ||
+      historyList(stats.history.filter((r) => calendar || r.collection !== 'carols').slice(0, 10)) ||
       '<p>' + t('Complete a puzzle to see your results here.') + '</p>'
     }
     <p class="small">${t('Progress is stored in this browser.')}</p>`
@@ -1043,7 +1023,7 @@ function switchLanguage(next) {
   pageLabels()
   counters()
   if (current) translatePractice()
-  if (view === 'carols') songbook()
+  calendar?.render(view)
   if (view === 'progress') progress()
   if (view === 'repertoire') {
     const filters = Object.fromEntries(['type', 'subset', 'period', 'search'].map((id) => [id, $(id).value]))
@@ -1083,11 +1063,10 @@ async function route() {
   pause()
   if (view === 'practice' && location.hash !== '#practice') closeVideo()
   const pages = ['practice', 'repertoire', 'songs', 'progress']
-  if (showCarols) pages.push('carols')
+  if (calendar) pages.push('carols')
   const [path, params] = location.hash.slice(1).split('?')
   const [page, set, id] = path.split('/')
-  view = showCarols && !page ? 'carols' : pages.includes(page) ? page : 'practice'
-  $('songbookLink').hidden = !showCarols || view === 'carols'
+  view = calendar && !page ? 'carols' : pages.includes(page) ? page : 'practice'
   for (const name of pages) $(name).hidden = name !== view
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#' + view) link.setAttribute('aria-current', 'page')
@@ -1107,7 +1086,7 @@ async function route() {
       $('pending').hidden = true
       $(view).hidden = false
     }
-    if (view === 'carols') songbook()
+    calendar?.render(view, singleDoor ? current?.id : null)
     if (view === 'songs') showSongs(new URLSearchParams(params).get('q') || '')
     const requested = modeFromURL(new URL(location.href))
     if (page === 'song') {
@@ -1176,7 +1155,11 @@ try {
     patterns, expansion, romantic, recordings, bach, satb, imported,
   }
   // Keep the bonus collection out of the main library, search index and bulk export.
-  if (showCarols) groups.carols = readPack(await fetchData('carols'))
+  if (carolsEnabled(new URL(location.href))) {
+    const [{ createCalendar }, data] = await Promise.all([import('./advent.mjs'), fetchData('carols')])
+    groups.carols = readPack(data)
+    calendar = createCalendar({ songs: groups.carols, stats, levels, roundSize, read, save, esc })
+  }
   // A direct link only needs the selected passage. Avoid rendering audio for a hidden puzzle.
   counters()
   window.addEventListener('hashchange', route)

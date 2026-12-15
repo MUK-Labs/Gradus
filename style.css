@@ -2126,34 +2126,36 @@ iframe {
   }
 }
 
-#songbookLink,
+#calendarLink,
 .carolProgress {
   font-size: 14px;
   color: var(--green);
 }
-#songbookLink {
+#calendarLink {
   font-weight: 650;
   min-height: 36px;
   margin: -8px 0 12px;
 }
 .carolCover {
-  background: #193f36 url(assets/ornaments.svg) right 6% top / auto 100% no-repeat;
+  background: #143937 url(assets/advent.svg) right bottom / auto 100% no-repeat;
   color: var(--white);
   border-radius: 18px;
-  padding: 32px 36px;
+  padding: 25px 32px;
 }
 .carolCover .eyebrow {
   color: #ffda9d;
 }
 .carolCover h1 {
-  font-size: clamp(32px, 5vw, 52px);
-  margin: 14px 0 3px;
+  font-size: clamp(36px, 5vw, 51px);
+  margin: 12px 0 0;
 }
 .carolCover p {
   color: #e2eee7;
+  max-width: 55%;
+  text-wrap: pretty;
 }
 .carolCover .primary {
-  margin-top: 21px;
+  margin-top: 16px;
   color: #183e33;
   background: #ffdfa5;
   font-weight: 700;
@@ -2168,75 +2170,237 @@ iframe {
   gap: 7px;
 }
 .carolProgress {
-  justify-content: space-between;
-  padding: 10px 0;
+  gap: 24px;
+  padding: 8px 0;
 }
-.carolProgress a {
+.carolProgress b {
+  margin-right: auto;
+}
+.carolProgress a,
+.carolProgress button {
   min-height: 44px;
   color: #655b56;
 }
 .carolProgress a:hover,
-#songbookLink:hover {
+.carolProgress button:enabled:hover,
+#calendarLink:hover {
   text-decoration: underline;
 }
-.carolList {
+.doors {
   margin: 0;
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
 }
-.carolList a {
-  display: grid;
-  grid-template-columns: 35px 1fr auto;
+.door {
+  --paint: #8b3041;
+  --gold: #fdd79c;
+  position: relative;
+  perspective: 580px;
+  min-height: 142px;
+  border-radius: 50% 50% 9px 9px / 34% 34% 9px 9px;
+  background: #673c24;
+  box-shadow: 0 2px 0 #462719, 0 5px 7px #391c1024;
+}
+.door:nth-child(5n + 2) { --paint: #175c50; }
+.door:nth-child(5n + 3) { --paint: #324d69; }
+.door:nth-child(5n + 4) { --paint: #9c4a31; }
+.door:nth-child(5n) { --paint: #1c4743; }
+.door:last-child { --paint: #772039; }
+.door[aria-current] {
+  outline: 2px solid #d39235;
+  outline-offset: 3px;
+}
+.doorFront,
+.doorSong {
+  width: 100%;
+  min-height: inherit;
+  border-radius: inherit;
+  flex-direction: column;
+  text-align: center;
+}
+.doorFront {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   height: 100%;
-  padding: 15px 18px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--white);
+  color: var(--gold);
+  background:
+    radial-gradient(circle at 87% 62%, #fff3bd 0 1px, #eab261 2px 4px, #673c24 5px, transparent 6px),
+    linear-gradient(115deg, #fff5dd14, transparent 50%, #19051125), var(--paint);
+  border: 1px solid #311c1c55;
+  box-shadow: inset 0 1px 3px #fff4bc64, inset 0 -3px 5px #0f021832;
+  gap: 10px;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  transition: transform 230ms ease;
 }
-.carolList a:hover {
-  border-color: #8ca697;
-  background: #f0f5ef;
+.doorFront::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  border: 1px solid #ffdd9e9c;
 }
-.carolNumber {
-  font: 500 24px/1 var(--serif);
+.doorFront::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 38%;
+  width: 5px;
+  height: 13px;
+  background: #dbad6c;
+  border-radius: 1px;
+  box-shadow: 0 43px #dbad6c;
+}
+.doorFront > svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.doorFront > span:first-of-type {
+  font: 500 46px/1 var(--serif);
+  color: #fff3d4;
+}
+.doorFront small {
+  background: var(--gold);
+  color: #512518;
+  padding: 3px 9px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.doorFront .earned {
+  position: absolute;
+  bottom: 11px;
+  right: 12px;
+}
+@media (hover: hover) {
+  .doorFront:enabled:hover {
+    transform: rotateY(-9deg);
+  }
+}
+.open .doorFront {
+  pointer-events: none;
+  opacity: 1;
+  transform: rotateY(-105deg);
+  visibility: hidden;
+  transition: transform 520ms ease-in-out, visibility 0s 520ms;
+}
+.door:not(.open) .doorSong {
+  visibility: hidden;
+}
+.doorSong {
+  height: 100%;
+  gap: 4px;
+  padding: 12px 8px 9px;
+  border: 2px solid #ad7940;
+  background: radial-gradient(ellipse at center, #fffaf0 20%, #ffe6af);
+  box-shadow: inset 0 2px 9px #8f4d1840;
   color: var(--wine);
 }
-.carolList small {
+.doorSong:hover {
+  background: #fff4d8;
+}
+.doorSong b {
+  font: 600 17px/1.1 var(--serif);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.doorSong small {
+  font-size: 12px;
+  color: #674933;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.doorSong small span {
   display: block;
-  color: #6a615b;
-  margin-top: 3px;
 }
-.carolList svg {
-  color: var(--green);
+.doorDate {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #795635;
 }
-.carolList [role='img'] svg,
+.earned svg,
 .carolProgress b svg {
   fill: #ffda88;
   color: #966018;
 }
 @media (max-width: 860px) {
   .carolCover {
-    background-size: 30% auto;
-    background-position: right 4% top;
-    padding: 25px;
+    background-size: 55% 100%;
+    padding: 22px;
+  }
+  .doors {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 @media (max-width: 620px) {
   .carolCover {
-    background-size: 112px auto;
-    padding: 22px 18px;
+    background: #143937 url(assets/ornaments.svg) right 3% top / 30% auto no-repeat;
+    padding: 20px 16px;
   }
   .carolCover h1 {
-    margin-top: 40px;
-    font-size: clamp(26px, 7.3vw, 36px);
+    margin-top: 20px;
+    font-size: clamp(26px, 7.1vw, 39px);
   }
-  .carolList a {
-    padding: 13px;
+  .carolCover p {
+    max-width: unset;
+    margin-top: 8px;
+    font-size: 14px;
   }
   .carolProgress {
-    font-size: 13px;
+    font-size: 12px;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .carolProgress b {
+    margin: 0;
+  }
+  .carolProgress :is(a, button, b) {
+    gap: 3px;
+  }
+  .carolProgress button svg {
+    display: none;
+  }
+  .doors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .doorFront > span:first-of-type {
+    font-size: 37px;
+  }
+  .doorSong b {
+    font-size: 15px;
+  }
+  .doorSong {
+    padding-inline: 5px;
+  }
+}
+@media (max-width: 440px) {
+  .carolProgress a span {
+    display: none;
+  }
+  .carolProgress a {
+    width: 40px;
+  }
+}
+@media (max-width: 359px) {
+  .doors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .carolProgress {
+    gap: 2px;
   }
 }
