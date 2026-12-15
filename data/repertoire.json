@@ -1,5 +1,5 @@
 {
-  "format": "stufen/1",
+  "format": "gradus/1",
   "pieces": [
     {
       "id": "bwv846",
@@ -798,7 +798,7 @@
     },
     {
       "id": "study-a",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study A",
       "work": "Piano reduction",
       "period": "Studies",
@@ -836,7 +836,7 @@
     },
     {
       "id": "study-b",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study B",
       "work": "Piano reduction",
       "period": "Studies",
@@ -873,7 +873,7 @@
     },
     {
       "id": "study-c",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study C",
       "work": "Piano reduction",
       "period": "Studies",
@@ -915,7 +915,7 @@
     },
     {
       "id": "quintfall",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study D",
       "work": "Piano reduction",
       "period": "Studies",
@@ -969,7 +969,7 @@
     },
     {
       "id": "fonte",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study E",
       "work": "Piano reduction",
       "period": "Studies",
@@ -1003,7 +1003,7 @@
     },
     {
       "id": "monte",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study F",
       "work": "Piano reduction",
       "period": "Studies",
@@ -1037,7 +1037,7 @@
     },
     {
       "id": "romanesca",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study G",
       "work": "Piano reduction",
       "period": "Studies",
@@ -1081,7 +1081,7 @@
     },
     {
       "id": "fonte2",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study H",
       "work": "Piano reduction",
       "period": "Studies",
@@ -1115,7 +1115,7 @@
     },
     {
       "id": "monte2",
-      "composer": "Stufen études",
+      "composer": "Gradus études",
       "title": "Harmony Study J",
       "work": "Piano reduction",
       "period": "Studies",

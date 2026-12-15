@@ -201,6 +201,32 @@ nav a[aria-current]::after {
   font-weight: 650;
   font-size: 14px;
 }
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.languages button {
+  min-width: 33px;
+  min-height: 26px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  border-radius: 6px;
+}
+.languages button:hover {
+  color: var(--wine);
+}
+.languages [aria-pressed='true'] {
+  color: var(--wine);
+  background: var(--white);
+  box-shadow: 0 1px 3px #34151320;
+}
 .account a {
   gap: 6px;
   white-space: nowrap;
@@ -1830,6 +1856,9 @@ iframe {
   nav a {
     font-size: 11.5px;
   }
+  #step .stepLabel {
+    display: none;
+  }
   .bar .session {
     gap: 5px;
   }
@@ -1843,5 +1872,146 @@ iframe {
   }
   .songRow button.primary svg {
     display: none;
+  }
+}
+/* Allow room for the language switch and longer German labels. */
+@media (max-width: 1120px) {
+  .top {
+    padding-inline: 20px;
+    grid-template-columns: auto 1fr auto;
+  }
+  .top nav {
+    justify-content: center;
+    gap: 21px;
+  }
+  .account {
+    gap: 12px;
+  }
+}
+@media (min-width: 841px) and (max-width: 1030px) {
+  #step .meter {
+    display: none;
+  }
+  .bar {
+    gap: 12px;
+  }
+  .switch button {
+    padding-inline: 10px;
+  }
+  .bar .session {
+    gap: 12px;
+  }
+}
+@media (min-width: 841px) and (max-width: 950px) {
+  nav a svg {
+    display: none;
+  }
+  .switch button {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 840px) {
+  .top {
+    grid-template-columns: 1fr auto;
+  }
+  .top nav {
+    justify-content: space-between;
+    gap: 6px;
+  }
+}
+@media (max-width: 620px) {
+  .top {
+    padding-inline: 14px;
+  }
+  .account {
+    gap: 10px;
+  }
+  .languages {
+    padding: 2px;
+  }
+  .languages button {
+    min-width: 28px;
+    min-height: 26px;
+    font-size: 11px;
+  }
+  :lang(de) .question {
+    flex-wrap: wrap;
+  }
+  :lang(de) .question > div {
+    margin-left: auto;
+  }
+  :lang(de) .switch button {
+    padding-inline: 6px;
+  }
+  .notation {
+    white-space: nowrap;
+  }
+  .answerBar .eyebrow {
+    line-height: 1.35;
+  }
+  .row .score {
+    text-align: right;
+  }
+  .options button {
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 430px) {
+  .account {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .account a {
+    gap: 3px;
+  }
+  .account a svg {
+    width: 17px;
+  }
+  .account #settings::before {
+    display: none;
+  }
+  .brand {
+    font-size: 27px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 23px;
+  }
+  :lang(de) .question h2 {
+    width: 100%;
+  }
+  :lang(de) .question {
+    gap: 4px;
+  }
+  :lang(de) .question > div {
+    margin-left: 0;
+  }
+  .switch button {
+    font-size: 13px;
+  }
+  #collection {
+    max-width: none;
+  }
+  .session {
+    flex-shrink: 0;
+  }
+}
+@media (max-width: 360px) {
+  .top {
+    padding-inline: 10px;
+  }
+  .brand img,
+  .switch button svg {
+    display: none;
+  }
+  .brand {
+    font-size: 25px;
+  }
+  .account a svg {
+    width: 15px;
+  }
+  .songRow button.primary {
+    padding: 8px;
+    font-size: 12px;
   }
 }

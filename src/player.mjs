@@ -1,10 +1,12 @@
+import { t, keyName, composerName, pieceTitle, workName, number } from './i18n.mjs'
 import * as audio from './audio.mjs'
 import { icon } from './icons.mjs'
 
 const $ = (id) => document.getElementById(id)
 const speed = () => Number($('speed').value)
 const time = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
-let piece,
+let audioMessage,
+  piece,
   loading,
   token = 0,
   offset = 0,
@@ -22,7 +24,7 @@ function update() {
   const index = piece.chords.findLastIndex((c) => c.start <= offset + 0.001)
   for (const [i, cell] of [...$('sequence').children].entries())
     cell.classList.toggle('sounding', playing && index === i)
-  $('play').setAttribute('aria-label', playing ? 'Pause excerpt' : 'Play excerpt')
+  $('play').setAttribute('aria-label', t(playing ? 'Pause excerpt' : 'Play excerpt'))
   if ($('play').dataset.playing !== String(playing)) {
     $('play').innerHTML = icon(playing ? 'pause' : 'play', 24)
     $('play').dataset.playing = playing
@@ -75,7 +77,8 @@ function load() {
     .catch(() => {
       if (loading !== current) return
       loading = null
-      $('audioError').textContent = 'Piano could not load. Press play to retry.'
+      audioMessage = 'Piano could not load. Press play to retry.'
+      $('audioError').textContent = t(audioMessage)
       $('audioError').hidden = false
     })
 }
@@ -98,7 +101,8 @@ async function start(index) {
     tick()
   } catch {
     if (t === token) {
-      $('audioError').textContent = 'Playback unavailable. Check your audio settings and try again.'
+      audioMessage = 'Playback unavailable. Check your audio settings and try again.'
+      $('audioError').textContent = t(audioMessage)
       $('audioError').hidden = false
     }
   }
@@ -109,12 +113,18 @@ export function setPlayer(next) {
   piece = next
   $('voice').value = 'all'
   $('choir').hidden = next.texture !== 'satb'
-  $('composer').textContent = piece.composer
-  $('performance').hidden = !piece.recording
-  $('title').textContent = piece.title
-  $('title').classList.toggle('long', piece.title.length > 24)
-  $('details').textContent = piece.work + '  ·  ' + piece.key.replace('b', '♭').replace('#', '♯')
   load()
+  refreshPlayer()
+}
+export function refreshPlayer() {
+  for (const option of $('speed').options) option.textContent = number(Number(option.value)) + '×'
+  $('speedText').textContent = number(speed()) + '×'
+  if (audioMessage) $('audioError').textContent = t(audioMessage)
+  $('composer').textContent = composerName(piece)
+  $('performance').hidden = !piece.recording
+  $('title').textContent = pieceTitle(piece)
+  $('title').classList.toggle('long', pieceTitle(piece).length > 24)
+  $('details').textContent = workName(piece) + '  ·  ' + keyName(piece.key)
   update()
 }
 export const audition = (index) => start(index)
@@ -127,7 +137,7 @@ $('loop').onclick = () => {
 $('speed').onchange = () => {
   const resume = playing
   pause()
-  $('speedText').textContent = speed() + '×'
+  $('speedText').textContent = number(speed()) + '×'
   load()
   update()
   if (resume) start()

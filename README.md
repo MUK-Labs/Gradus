@@ -1,17 +1,19 @@
-# Stufen
+# Gradus
 
-[Play Stufen](https://muk-labs.github.io/Stufen/) · [Song search](https://muk-labs.github.io/Stufen/#songs) · [Repertoire](https://muk-labs.github.io/Stufen/#repertoire) · [📝 ToDo](https://trello.com/c/nJwmxiqA/85-stufen)
+[Play Gradus](https://muk-labs.github.io/Gradus/) · [Song search](https://muk-labs.github.io/Gradus/#songs) · [Repertoire](https://muk-labs.github.io/Gradus/#repertoire) · [📝 ToDo](https://trello.com/c/nJwmxiqA)
 
-An ear trainer for tonal harmony. Start the player and listen for the missing chord, or choose **Satzmodelle** to identify a Fonte, Monte, Romanesca or Quintfallsequenz. Switch between Roman numerals (Stufen), harmonic functions and figured bass. Select a chord in the timeline to hear it by itself.
+An ear trainer for tonal harmony. Start the player and listen for the missing chord, or choose **Patterns** (**Satzmodelle**) to identify a Fonte, Monte, Romanesca or a sequence of falling fifths (Quintfallsequenz). Switch between Roman numerals (Stufen), harmonic functions and figured bass. Select a chord in the timeline to hear it by itself.
+
+Choose **EN** or **DE** in the header to change languages during a session. Gradus starts in your browser’s language when supported and remembers your choice on this device. Share an [English](https://muk-labs.github.io/Gradus/?lang=en) or [German](https://muk-labs.github.io/Gradus/?lang=de) link to set the language explicitly. German uses H for B natural and B for B flat. The underlying data uses international note names in both languages.
 
 ## Choose a collection
 
 The collection menu above the player switches between practice sets. **Repertoire** lets you filter the 167 built-in excerpts and practice a selection. The sets overlap.
 
-- [Classical mix](https://muk-labs.github.io/Stufen/#practice/classical) starts with 14 repertoire excerpts and nine studies, plus the 20-piece [classical expansion](https://muk-labs.github.io/Stufen/#practice/expansion), 12 Romantic excerpts and 12 Bach excerpts with independent voices.
-- [Bach chorales](https://muk-labs.github.io/Stufen/#practice/bach) includes 100 four-part reductions and the 12 [Coursework-G excerpts](https://muk-labs.github.io/Stufen/#practice/satb). The staves show the four pitches at each chord onset. Play the full texture or isolate soprano, alto, tenor or bass. The 12 course excerpts also play the notes between chord changes.
-- [YouTube excerpts](https://muk-labs.github.io/Stufen/#practice/recordings) opens a timed performance alongside each of 12 Classical and 12 [Romantic listening](https://muk-labs.github.io/Stufen/#practice/romantic) examples from Coursework-G. Start the video to hear the performance. **Replay excerpt** returns to the selected window. The piano button plays a separate reduction with its own timeline. Video timing is approximate and access depends on YouTube and the uploader.
-- [Song search](https://muk-labs.github.io/Stufen/#songs?q=Four%20Seasons) looks up titles, artists and composers. Choose a passage and select **Generate puzzle** or press Enter for the first playable result. Try [Vivaldi’s Winter](https://muk-labs.github.io/Stufen/#song/ht-yvmrqLGvoOW). The URL identifies the passage and a new playthrough can move the gap. A session stays with that song. [HookTheory practice](https://muk-labs.github.io/Stufen/#practice/hooktheory) draws from the full playable catalogue.
+- [Classical mix](https://muk-labs.github.io/Gradus/#practice/classical) starts with 14 repertoire excerpts and nine studies, plus the 20-piece [classical expansion](https://muk-labs.github.io/Gradus/#practice/expansion), 12 Romantic excerpts and 12 Bach excerpts with independent voices.
+- [Bach chorales](https://muk-labs.github.io/Gradus/#practice/bach) includes 100 four-part reductions and the 12 [Coursework-G excerpts](https://muk-labs.github.io/Gradus/#practice/satb). The staves show the four pitches at each chord onset. Play the full texture or isolate soprano, alto, tenor or bass. The 12 course excerpts also play the notes between chord changes.
+- [YouTube excerpts](https://muk-labs.github.io/Gradus/#practice/recordings) opens a timed performance alongside each of 12 Classical and 12 [Romantic listening](https://muk-labs.github.io/Gradus/#practice/romantic) examples from Coursework-G. Start the video to hear the performance. **Replay excerpt** returns to the selected window. The piano button plays a separate reduction with its own timeline. Video timing is approximate and access depends on YouTube and the uploader.
+- [Song search](https://muk-labs.github.io/Gradus/#songs?q=Four%20Seasons) looks up titles, artists and composers. Choose a passage and select **Generate puzzle** or press Enter for the first playable result. Try [Vivaldi’s Winter](https://muk-labs.github.io/Gradus/#song/ht-yvmrqLGvoOW). The URL identifies the passage and a new playthrough can move the gap. A session stays with that song. [HookTheory practice](https://muk-labs.github.io/Gradus/#practice/hooktheory) draws from the full playable catalogue.
 
 ## Practice
 
@@ -25,11 +27,11 @@ The collection menu above the player switches between practice sets. **Repertoir
 
 In **Repertoire**, export the filtered list or open an excerpt’s information panel to export one piece. Import a JSON pack to practice it locally until reload. The importer keeps existing IDs, adds up to 500 new excerpts per tab and limits files to 4 MB. Use new IDs for edited versions.
 
-[The repertoire file](data/repertoire.json) is a working example of the `stufen/1` format. A minimal pack looks like this.
+[The repertoire file](data/repertoire.json) is a working example of the `gradus/1` format. Gradus also reads earlier `stufen/1` packs. A minimal pack looks like this.
 
 ```json
 {
-  "format": "stufen/1",
+  "format": "gradus/1",
   "pieces": [{
     "id": "cadence-in-f",
     "composer": "Keyboard studies",
@@ -57,11 +59,11 @@ Each event is a chord with a duration in beats. Its onset is the sum of precedin
 - Optional `notes` are ascending MIDI pitches with the correct bass and all chord tones. The default is a block chord. The `waltz` texture splits bass and upper voices. The `prelude` texture requires five notes per event.
 - For `texture` set to `satb`, supply four MIDI pitches in each event’s `voices` array in soprano, alto, tenor, bass order. For independent rhythms use a piece-level `parts` array instead. Each of the four parts contains consecutive `[startBeat, durationBeats, midiPitch]` triples covering the whole excerpt. See [the reductions](data/bach.json) and [the moving parts](data/chorales.json).
 - The [Romantic examples](data/romantic.json) include selected augmented-sixth and open-fifth spellings and use `pedal: true` for a tonic pedal under the upper harmony.
-- Optional `targets` lists zero-based gap candidates. The default is the interior chords. Set `model` to a supported pattern to include the excerpt in Satzmodelle. Optional `source` and `recording` objects carry attribution and a YouTube window in seconds. No performance audio is embedded in the JSON.
+- Optional `targets` lists zero-based gap candidates. The default is the interior chords. Set `model` to a supported pattern to include the excerpt in **Patterns**. Optional `source` and `recording` objects carry attribution and a YouTube window in seconds. No performance audio is embedded in the JSON.
 
 ## HookTheory
 
-The [Chord Crush guide](https://www.hooktheory.com/support/chordcrush) describes puzzles based on TheoryTab. The [Hooktheory API](https://www.hooktheory.com/api/trends/docs) documents progression searches and probabilities. Stufen uses its own portable format. Direct Chord Crush file compatibility is unverified.
+The [Chord Crush guide](https://www.hooktheory.com/support/chordcrush) describes puzzles based on TheoryTab. The [Hooktheory API](https://www.hooktheory.com/api/trends/docs) documents progression searches and probabilities. Gradus uses its own portable format. Direct Chord Crush file compatibility is unverified.
 
 Search runs in the browser over a snapshot from [Sheet Sage’s HookTheory release](https://github.com/chrisdonahue/sheetsage#hooktheory-dataset). It loads on demand. The 26,175 annotated sections correspond to 15,213 artist/title pages. Of these, 10,623 have at least one usable section, giving 16,351 playable passages including the 20 curated excerpts. Other titles link to TheoryTab. The snapshot does not update live.
 
@@ -73,7 +75,7 @@ node tools/hooktheory.mjs ~/Downloads/Hooktheory.json.gz ~/Downloads/practice.js
 
 The count is optional and defaults to 20 (maximum 500). Add a TheoryTab ID after the count to select a specific entry. The destination must be a new file. The converter reads compressed or plain JSON locally. It prefers the opening, then searches later in the section for 4–8 consecutive supported harmonies in a single major or minor key. It stops at rests, unsupported chords and key changes. Chord lengths, inversions, attribution and the source beat range are retained. Tempo is averaged from alignment points or defaults to 90 BPM. The piano plays a generated reduction. Melody, recorded audio and tempo changes are omitted. Automatic analyses are worth checking by ear.
 
-The adapted Sheet Sage data in [expansion.json](data/expansion.json), [sheetsage.json](data/sheetsage.json) and [song-index.json](data/song-index.json) and the corresponding exported analyses are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Credit the original TheoryTab annotators listed per entry and Chris Donahue, John Thickstun and Percy Liang, *Melody Transcription via Generative Pre-training*, ISMIR 2022. Stufen selects and compacts passages, normalizes titles and harmonic labels, assigns practice levels and adds selected pattern labels. Keep attribution and license information when sharing adaptations and observe the noncommercial and share-alike terms.
+The adapted Sheet Sage data in [expansion.json](data/expansion.json), [sheetsage.json](data/sheetsage.json) and [song-index.json](data/song-index.json) and the corresponding exported analyses are distributed under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Credit the original TheoryTab annotators listed per entry and Chris Donahue, John Thickstun and Percy Liang, *Melody Transcription via Generative Pre-training*, ISMIR 2022. Gradus selects and compacts passages, normalizes titles and harmonic labels, assigns practice levels and adds selected pattern labels. Keep attribution and license information when sharing adaptations and observe the noncommercial and share-alike terms.
 
 ## Development
 
@@ -96,11 +98,11 @@ node --test tests/*.mjs
 
 ## Credits
 
-The [Bach Chorales Melody-Harmony Corpus](https://github.com/MusicCogCompLab/BCMH) is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [100 excerpts](data/bach.json) adapt the corpus reductions, based on KernScores encodings edited by Craig Stuart Sapp. Stufen selects continuous passages, checks the four pitches against the harmony, and normalizes keys, figures and durations.
+The [Bach Chorales Melody-Harmony Corpus](https://github.com/MusicCogCompLab/BCMH) is used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [100 excerpts](data/bach.json) adapt the corpus reductions, based on KernScores encodings edited by Craig Stuart Sapp. Gradus selects continuous passages, checks the four pitches against the harmony, and normalizes keys, figures and durations.
 
 Sears, D. R. W., Verbeten, J. E., & Percival, H. M. (2023). [Does order matter? Harmonic priming effects for scrambled tonal chord sequences](https://doi.org/10.1037/xhp0001103). *Journal of Experimental Psychology: Human Perception and Performance*.
 
-The 12 additional Bach excerpts use [music21’s Bach corpus](https://github.com/cuthbertLab/music21/tree/master/music21/corpus/bach), with encodings by Margaret Greentree and analyses by Andrew Jones and Dmitri Tymoczko, revised by Tymoczko and Hamish Robb. Each excerpt links to its score and analysis. Stufen’s player, notation and exercises are independent implementations. For further practice see [The Music Arcade’s Chorale Ear Trainer](https://themusicarcade.com/chorale-ears.html), [G Major Music Theory](https://www.gmajormusictheory.org/Listening/progressions/Progressions.html) and [Open Music Academy’s Bruckner material](https://openmusic.academy/docs/knLez34g2TU49obiYFoJpD).
+The 12 additional Bach excerpts use [music21’s Bach corpus](https://github.com/cuthbertLab/music21/tree/master/music21/corpus/bach), with encodings by Margaret Greentree and analyses by Andrew Jones and Dmitri Tymoczko, revised by Tymoczko and Hamish Robb. Each excerpt links to its score and analysis. Gradus’s player, notation and exercises are independent implementations. For further practice see [The Music Arcade’s Chorale Ear Trainer](https://themusicarcade.com/chorale-ears.html), [G Major Music Theory](https://www.gmajormusictheory.org/Listening/progressions/Progressions.html) and [Open Music Academy’s Bruckner material](https://openmusic.academy/docs/knLez34g2TU49obiYFoJpD).
 
 The individual references are attached to the excerpts. They include Robert Hutchinson’s [Music Theory for the 21st-Century Classroom](https://musictheory.pugetsound.edu/mt21c/) and the Mozart example from [Grzeschik and Kaiser](https://openmusic.academy/docs/U4ebkK3nBPKDYzHBBDuqGH/kurzanleitung-perspektiven-auf-harmonik). See [Open Music Theory](https://openmusictheory.github.io/schemataSummary.html) for background on galant schemata.
 

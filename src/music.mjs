@@ -258,16 +258,16 @@ export function prepare(piece) {
 
 export function readPack(data, max = 500) {
   if (
-    data?.format !== 'stufen/1' ||
+    !['gradus/1', 'stufen/1'].includes(data?.format) ||
     !Array.isArray(data.pieces) ||
     !data.pieces.length ||
     data.pieces.length > max
   )
-    throw Error('Choose a stufen/1 pack with up to 500 new pieces.')
+    throw Error('Choose a Gradus pack with up to 500 new pieces.')
   if (new Set(data.pieces.map((p) => p.id)).size !== data.pieces.length) throw Error('Duplicate piece IDs')
   return data.pieces.map(prepare)
 }
 
 export function pack(pieces) {
-  return { format: 'stufen/1', pieces: pieces.map(({ chords, length, ...piece }) => piece) }
+  return { format: 'gradus/1', pieces: pieces.map(({ chords, length, ...piece }) => piece) }
 }

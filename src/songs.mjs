@@ -1,3 +1,5 @@
+import { keyName, language, number, t } from './i18n.mjs'
+import { germanTitle } from './repertoire-de.mjs'
 import { sheetSummary, sheetEntry, title, sourceURL } from './sheetsage.mjs'
 import { icon } from './icons.mjs'
 
@@ -11,7 +13,6 @@ const normalize = (s) =>
     .replace(/[\u0300-\u036f'’]/g, '')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
-const keyLabel = (k) => k.replace('b', '♭').replace('#', '♯')
 export const materialize = (p) => (p.chords ? p : sheetEntry(p.row))
 
 export function indexSongs(expansion, rows, links) {
@@ -36,29 +37,37 @@ export function indexSongs(expansion, rows, links) {
   for (const [, artist, song, , url] of links) add(artist, song, null, url)
   const entries = [...songs.values()]
   for (const e of entries) {
+    e.deTitle = germanTitle(e.song)
     e.terms = normalize(
-      [e.artist, e.song, e.url.split('/').slice(-2).join(' '), ...e.passages.map((p) => p.work)].join(' '),
+      [
+        e.artist,
+        e.song,
+        e.deTitle,
+        e.url.split('/').slice(-2).join(' '),
+        ...e.passages.map((p) => p.work),
+      ].join(' '),
     )
     e.terms += ' ' + e.terms.replace(/([aou])e/g, '$1')
   }
   return { available, entries }
 }
 export function searchSongs(entries, query) {
-  const phrase = normalize(query).replace(/^the /, '')
+  const phrase = normalize(query).replace(/^(the|die) /, '')
   const tokens = phrase.split(' ')
   const rank = (e) => {
     const song = normalize(e.song).replace(/^the /, '')
+    const german = normalize(e.deTitle).replace(/^die /, '')
     const artist = normalize(e.artist).replace(/^the /, '')
     const relevance =
-      song === phrase
+      song === phrase || german === phrase
         ? 30
-        : song.startsWith(phrase)
+        : song.startsWith(phrase) || german.startsWith(phrase)
           ? 25
           : artist === phrase
             ? 20
             : artist.endsWith(' ' + phrase)
               ? 15
-              : song.includes(phrase)
+              : song.includes(phrase) || german.includes(phrase)
                 ? 10
                 : 0
     return (e.passages.length ? 100 : 0) + relevance + (e.passages.length && !e.passages[0].row ? 1 : 0)
@@ -70,27 +79,31 @@ export function searchSongs(entries, query) {
     .map(([e]) => e)
 }
 
-export function songView(index, generate, initial) {
+export function songView(index, generate, initial, restore = false) {
   const root = $('songs')
-  root.innerHTML = `<div class="songHero"><div class="eyebrow">Sheet Sage · HookTheory</div><h1>Find a song</h1>
-   <p>Search ${index.entries.length.toLocaleString(
-     'en-US',
-   )} titles and turn a passage into a piano puzzle.</p>
-   <div class="query">${icon(
-     'search',
-     21,
-   )}<input type="search" id="songQuery" placeholder="Song title, artist or composer" aria-label="Search HookTheory songs" autocomplete="off"></div>
-   <div class="examples">${['Four Seasons', 'Mozart', 'Beatles', 'Coldplay', 'Chopin']
+  const rows = restore ? [...root.querySelectorAll('.songRow')] : []
+  const selections = rows.map((row) => row.querySelector('select')?.selectedIndex)
+  root.innerHTML = `<div class="songHero"><div class="eyebrow">Sheet Sage · HookTheory</div><h1>${t(
+    'Find a song',
+  )}</h1>
+   <p>${t('Search {n} titles and turn a passage into a piano puzzle.', {
+     n: number(index.entries.length),
+   })}</p>
+   <div class="query">${icon('search', 21)}<input type="search" id="songQuery" placeholder="${t(
+     'Song title, artist or composer',
+   )}" aria-label="${t('Search HookTheory songs')}" autocomplete="off"></div>
+   <div class="examples">${[t('Four Seasons'), 'Mozart', 'Beatles', 'Coldplay', 'Chopin']
      .map((term) => '<button>' + term + '</button>')
      .join('')}</div>
    </div><div class="pageHead"><h2 id="songHeading"></h2><button class="plain" id="shuffleSong">${icon(
      'music',
      16,
-   )} Surprise me</button></div>
-   <div id="songRows"></div><button id="moreSongs" class="plain">Show more</button>
-   <p class="small">This searchable snapshot contains ${index.available.length.toLocaleString(
-     'en-US',
-   )} piano passages. For songs without a compatible chord passage, open the original TheoryTab.
+   )} ${t('Surprise me')}</button></div>
+   <div id="songRows"></div><button id="moreSongs" class="plain">${t('Show more')}</button>
+   <p class="small">${t(
+     'This searchable snapshot contains {n} piano passages. For songs without a compatible chord passage, open the original TheoryTab.',
+     { n: number(index.available.length) },
+   )}
    <a target="_blank" rel="noopener" href="https://github.com/chrisdonahue/sheetsage#hooktheory-dataset">Sheet Sage · Donahue, Thickstun &amp; Liang</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></p>`
   const input = $('songQuery')
   input.value = initial
@@ -98,18 +111,19 @@ export function songView(index, generate, initial) {
   function more() {
     const subset = results.slice(shown, shown + 20)
     for (const e of subset) {
+      const name = language === 'de' ? e.deTitle : e.song
       const div = document.createElement('div')
       div.className = 'songRow row'
-      div.innerHTML = `<div class="trackTitle"><b>${clean(e.song)}</b><small>${clean(e.artist)}</small></div>`
+      div.innerHTML = `<div class="trackTitle"><b>${clean(name)}</b><small>${clean(e.artist)}</small></div>`
       if (e.passages.length) {
         const select = document.createElement('select')
-        select.setAttribute('aria-label', 'Passage from ' + e.song)
+        select.setAttribute('aria-label', t('Passage from') + ' ' + name)
         e.passages.forEach((p, i) => {
           const count = p.events?.length || p.row[7].length
-          const key = keyLabel(p.key)
+          const key = keyName(p.key)
           select.add(
             new Option(
-              (e.passages.length > 1 ? '#' + (i + 1) + ' · ' : '') + key + ' · ' + count + ' chords',
+              (e.passages.length > 1 ? '#' + (i + 1) + ' · ' : '') + key + ' · ' + count + ' ' + t('chords'),
               i,
             ),
           )
@@ -117,7 +131,7 @@ export function songView(index, generate, initial) {
         select.disabled = e.passages.length === 1
         const button = document.createElement('button')
         button.className = 'primary'
-        button.innerHTML = 'Generate puzzle ' + icon('arrow', 16)
+        button.innerHTML = t('Generate puzzle') + ' ' + icon('arrow', 16)
         button.onclick = () => generate(e.passages, Number(select.value))
         div.append(select, button)
       } else {
@@ -125,7 +139,7 @@ export function songView(index, generate, initial) {
         link.href = e.url
         link.target = '_blank'
         link.rel = 'noopener'
-        link.innerHTML = 'View TheoryTab ' + icon('external', 16)
+        link.innerHTML = t('View TheoryTab') + ' ' + icon('external', 16)
         div.append(link)
       }
       $('songRows').append(div)
@@ -138,11 +152,11 @@ export function songView(index, generate, initial) {
     results = text ? searchSongs(index.entries, text) : index.entries.slice(0, 20)
     shown = 0
     $('songHeading').textContent = text
-      ? results.length.toLocaleString('en-US') + ' ' + (results.length === 1 ? 'song' : 'songs')
-      : 'Classical picks'
+      ? number(results.length) + ' ' + t(results.length === 1 ? 'song' : 'songs')
+      : t('Classical picks')
     $('songRows').textContent = results.length
       ? ''
-      : 'No match. Try a shorter title or an artist’s last name.'
+      : t('No match. Try a shorter title or an artist’s last name.')
     more()
     if (location.hash.startsWith('#songs'))
       history.replaceState(null, '', '#songs' + (text ? '?q=' + encodeURIComponent(text) : ''))
@@ -164,4 +178,9 @@ export function songView(index, generate, initial) {
       search()
     }
   search()
+  while (shown < Math.min(rows.length, results.length)) more()
+  for (const [i, row] of [...$('songRows').children].entries()) {
+    const select = row.querySelector('select')
+    if (select && selections[i] != null) select.selectedIndex = selections[i]
+  }
 }

@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#faf8f3" />
-    <title>Stufen · Classical ear training</title>
+    <title data-i18n>Gradus · Classical ear training</title>
     <meta
       name="description"
-      content="Train your harmonic ear with classical repertoire. Find the missing chords and recognize Satzmodelle."
+      content="Train your harmonic ear with classical repertoire. Find the missing chords and recognize harmonic patterns."
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="style.css" />
@@ -17,16 +17,20 @@
   <body>
     <header>
       <div class="top">
-        <a class="brand" href="#practice"><img src="assets/mark.svg" alt="" width="34" />Stufen</a>
+        <a class="brand" href="#practice"><img src="assets/mark.svg" alt="" width="34" />Gradus</a>
         <nav aria-label="Main">
-          <a href="#practice" data-icon="headphones">Practice</a>
-          <a href="#repertoire" data-icon="books">Repertoire</a>
-          <a href="#songs" data-icon="search">Song search</a>
-          <a href="#progress" data-icon="chart">Progress</a>
+          <a href="#practice" data-icon="headphones" data-i18n>Practice</a>
+          <a href="#repertoire" data-icon="books" data-i18n>Repertoire</a>
+          <a href="#songs" data-icon="search" data-i18n>Song search</a>
+          <a href="#progress" data-icon="chart" data-i18n>Progress</a>
         </nav>
         <div class="account">
           <a href="#progress" id="streak" title="Correct answers in a row"></a>
           <a href="#progress" id="xp" title="Experience points"></a>
+          <div class="languages" role="group" aria-label="Language">
+            <button type="button" lang="en" data-lang="en" aria-label="English">EN</button>
+            <button type="button" lang="de" data-lang="de" aria-label="Deutsch">DE</button>
+          </div>
           <button id="settings" class="icon" aria-label="Settings" data-icon="gear"></button>
         </div>
       </div>
@@ -35,22 +39,22 @@
       <section id="practice" aria-label="Practice">
         <div class="bar">
           <div class="switch" aria-label="Exercise type" role="group">
-            <button data-mode="chord" data-icon="puzzle" aria-pressed="true">Missing chords</button>
-            <button data-mode="model" data-icon="layers" aria-pressed="false">Satzmodelle</button>
+            <button data-mode="chord" data-icon="puzzle" aria-pressed="true" data-i18n>Missing chords</button>
+            <button data-mode="model" data-icon="layers" aria-pressed="false" data-i18n>Patterns</button>
           </div>
           <button id="collection" class="plain" aria-label="Choose practice collection"></button>
           <div class="session">
             <div id="step"></div>
-            <button class="plain" id="difficulty" data-icon="sliders">Adaptive</button>
+            <button class="plain" id="difficulty" data-icon="sliders" data-i18n>Adaptive</button>
           </div>
         </div>
         <div id="game">
           <article class="player">
             <div class="painting"></div>
             <div class="byline" id="composer"></div>
-            <h1 id="title">Loading repertoire…</h1>
+            <h1 id="title" data-i18n>Loading repertoire…</h1>
             <div class="meta">
-              <span id="details"></span><button id="performance" hidden>Recording</button>
+              <span id="details"></span><button id="performance" hidden data-i18n>Recording</button>
             </div>
             <button
               class="info icon"
@@ -94,15 +98,15 @@
           </article>
           <div id="video" hidden></div>
           <div id="choir" hidden>
-            <span>Four-part chorale</span>
+            <span data-i18n>Four-part chorale</span>
             <label
-              >Listen to
+              ><span data-i18n>Listen to</span>
               <select id="voice">
-                <option value="all">All voices</option>
-                <option value="0">Soprano</option>
-                <option value="1">Alto</option>
-                <option value="2">Tenor</option>
-                <option value="3">Bass</option>
+                <option value="all" data-i18n>All voices</option>
+                <option value="0" data-i18n>Soprano</option>
+                <option value="1" data-i18n>Alto</option>
+                <option value="2" data-i18n>Tenor</option>
+                <option value="3" data-i18n>Bass</option>
               </select></label
             >
           </div>
@@ -110,22 +114,22 @@
           <div class="question">
             <h2 id="question"></h2>
             <div>
-              <button id="hint" class="plain" data-icon="bulb">Hint</button>
-              <button id="skip" class="plain">Skip</button>
+              <button id="hint" class="plain" data-icon="bulb" data-i18n>Hint</button>
+              <button id="skip" class="plain" data-i18n>Skip</button>
             </div>
           </div>
           <div id="clue" role="status" hidden></div>
           <div id="sequence" aria-label="Chord progression"></div>
           <div id="answerBlock">
             <div class="answerBar">
-              <div class="eyebrow" id="instruction">Choose a chord</div>
+              <div class="eyebrow" id="instruction" data-i18n>Choose a chord</div>
               <div class="line"></div>
               <label class="notation" id="notationLabel"
                 ><span id="notationText"></span>
                 <select id="notation" aria-label="Analysis notation">
-                  <option value="roman">Stufen</option>
-                  <option value="function">Functions</option>
-                  <option value="figures">Figured bass</option>
+                  <option value="roman" data-i18n>Roman numerals</option>
+                  <option value="function" data-i18n>Functions</option>
+                  <option value="figures" data-i18n>Figured bass</option>
                 </select>
               </label>
             </div>
@@ -139,9 +143,14 @@
       <section id="repertoire" hidden></section>
       <section id="songs" hidden></section>
       <section id="progress" hidden></section>
-      <p role="status" id="pending" hidden>Loading the song index…</p>
+      <p role="status" id="pending" hidden data-i18n>Loading the song index…</p>
       <div role="alert" id="error" hidden></div>
-      <noscript>Enable JavaScript to play the piano excerpts and check your answers.</noscript>
+      <noscript
+        >Enable JavaScript to play the piano excerpts and check your answers.
+        <span lang="de"
+          >Aktiviere JavaScript, um die Klavierbeispiele zu hören und deine Antworten zu prüfen.</span
+        ></noscript
+      >
     </main>
     <dialog id="modal" aria-labelledby="modalTitle"></dialog>
   </body>
