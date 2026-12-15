@@ -1,0 +1,107 @@
+import { harmony, models } from './music.mjs'
+
+const shuffle = (list) => {
+  const items = [...list]
+  for (let n = items.length - 1; n > 0; n--) {
+    const i = Math.floor(Math.random() * (n + 1))
+    ;[items[i], items[n]] = [items[n], items[i]]
+  }
+  return items
+}
+
+export function newStats() {
+  return {
+    xp: 0,
+    streak: 0,
+    best: 0,
+    total: 0,
+    correct: 0,
+    skill: { chord: 0, model: 0 },
+    history: [],
+    mastery: {},
+  }
+}
+
+export const levelFor = (stats, mode, setting) => Number(setting) || 1 + Math.floor(stats.skill[mode] / 3)
+
+export function record(stats, result, adaptive) {
+  const { id, mode, correct, hint, level, skip } = result
+  const points = correct ? (level + 1) * (hint ? 5 : 10) : 0
+  stats.total++
+  stats.correct += +correct
+  stats.xp += points
+  stats.streak = correct ? stats.streak + 1 : 0
+  stats.best = Math.max(stats.streak, stats.best)
+  const key = mode + '-' + id
+  const entry = (stats.mastery[key] ??= { right: 0, total: 0 })
+  entry.total++
+  entry.right += +correct
+  if (adaptive && !skip) {
+    const change = correct ? (hint ? 0 : 1) : -2
+    stats.skill[mode] = Math.min(8, Math.max(0, stats.skill[mode] + change))
+  }
+  stats.history = [{ ...result, points }, ...stats.history].slice(0, 50)
+  return points
+}
+
+export function pick(pieces, mode, level, history, recent) {
+  const all = pieces.filter((p) => mode === 'chord' || p.model)
+  const eligible = all.filter((p) => p.level <= level)
+  const candidates = eligible.length ? eligible : all
+  const fresh = candidates.filter((p) => !recent.includes(p.id))
+  const pool = fresh.length ? fresh : candidates.filter((p) => p.id !== recent[0] || candidates.length === 1)
+  const last = history.find((h) => h.mode === mode)
+  const weighted = pool.flatMap((p) => {
+    const missed = history.find((h) => h.id === p.id && h.mode === mode)?.correct === false
+    const weight = (missed ? 2 : 1) * (p.level === level ? 3 : 1)
+    return Array(weight).fill(p)
+  })
+  const priority = shuffle(weighted).find((p) => mode === 'chord' || p.model !== last?.model)
+  return priority || shuffle(pool)[0]
+}
+
+const major = ['I', 'IV', 'V', 'vi', 'ii', 'iii', 'V7', 'ii6', 'I6', 'V6', 'V6/5', 'ii4/2', 'IV6', 'V4/3']
+const minor = ['i', 'iv', 'V', 'VI', 'III', 'VII', 'V7', 'ii°6', 'i6', 'V6', 'V6/5', 'iiø4/2', 'iv6', 'V4/3']
+
+export function puzzle(piece, mode, level, notation, first = false, again) {
+  if (mode === 'model') {
+    return {
+      answers: shuffle(Object.keys(models)),
+      expected: piece.model,
+      targets: [],
+      level,
+      mode,
+      notation,
+    }
+  }
+  const indices = piece.targets || piece.chords.map((_, i) => i).slice(1, -1)
+  const targets =
+    again || (first ? indices : shuffle(indices)).slice(0, level === 3 ? 2 : 1).sort((a, b) => a - b)
+  const expected = piece.chords[targets[0]]
+  const scale = piece.key.endsWith('major') ? major : minor
+  const alternatives = scale.map((r) => harmony(piece.key, r))
+  const pool =
+    level === 1
+      ? shuffle(alternatives.slice(0, 7))
+      : shuffle([...alternatives, ...piece.chords]).sort(
+          (a, b) => Number(b.names[0] === expected.names[0]) - Number(a.names[0] === expected.names[0]),
+        )
+  const options = []
+  for (const chord of [...targets.map((i) => piece.chords[i]), ...pool]) {
+    if (options.some((c) => c.name === chord.name)) continue
+    const needed = targets.some((i) => piece.chords[i].name === chord.name)
+    if (
+      !needed &&
+      options.some(
+        (c) =>
+          c.roman === chord.roman ||
+          c.figures === chord.figures ||
+          (c.function && c.function === chord.function),
+      )
+    )
+      continue
+    options.push(chord)
+    if (options.length === 4) break
+  }
+  return { answers: shuffle(options), expected, targets, level, mode, notation }
+}

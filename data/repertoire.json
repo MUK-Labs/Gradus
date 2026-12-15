@@ -1,0 +1,1151 @@
+{
+  "format": "stufen/1",
+  "pieces": [
+    {
+      "id": "bwv846",
+      "composer": "Johann Sebastian Bach",
+      "title": "Prelude in C Major",
+      "work": "BWV 846 · Bars 1–4",
+      "period": "Baroque",
+      "key": "C major",
+      "level": 1,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 4,
+          "function": "T",
+          "notes": [
+            48,
+            52,
+            55,
+            60,
+            64
+          ]
+        },
+        {
+          "roman": "ii4/2",
+          "beats": 4,
+          "function": "Sp⁷₇",
+          "notes": [
+            48,
+            50,
+            57,
+            62,
+            65
+          ]
+        },
+        {
+          "roman": "V6/5",
+          "beats": 4,
+          "function": "D⁷₃",
+          "notes": [
+            47,
+            50,
+            55,
+            62,
+            65
+          ]
+        },
+        {
+          "roman": "I",
+          "beats": 4,
+          "function": "T",
+          "notes": [
+            48,
+            52,
+            55,
+            60,
+            64
+          ]
+        }
+      ],
+      "explanation": "The bass stays on C under D minor seventh, then dips to B. That B is the third of G7 and leads back up to C.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.4.9",
+        "url": "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html#TonicPredominantDominantTonicProgression-4"
+      },
+      "recording": {
+        "youtube": "vqM4tCZ7RV8",
+        "start": 0,
+        "end": 14,
+        "by": "Enrica Cavallo"
+      },
+      "texture": "prelude",
+      "targets": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "op2-3",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 3",
+      "work": "Op. 2 No. 3 · I · Bars 1–4",
+      "period": "Classical",
+      "key": "C major",
+      "level": 1,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "Listen for the F that turns G major into G7. It wants to fall to E as the bass returns to C.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.4.5",
+        "url": "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html#TonicDominantTonicProgression-4"
+      },
+      "recording": {
+        "youtube": "o1iUR3GG4DQ",
+        "start": 0,
+        "end": 7,
+        "by": "Murray Perahia"
+      },
+      "targets": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "op34-1",
+      "composer": "Frédéric Chopin",
+      "title": "Grande valse brillante",
+      "work": "Op. 34 No. 1 · After the introduction",
+      "period": "Romantic",
+      "key": "Ab major",
+      "level": 1,
+      "bpm": 150,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3,
+          "function": "T"
+        },
+        {
+          "roman": "IV",
+          "beats": 3,
+          "function": "S"
+        },
+        {
+          "roman": "V",
+          "beats": 3,
+          "function": "D"
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "function": "T"
+        }
+      ],
+      "explanation": "The bass moves from A♭ to D♭, then rises a step to E♭. Each bar starts with the root of its chord.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.4.13",
+        "url": "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html#TonicPredominantDominantTonicProgression-9"
+      },
+      "recording": {
+        "youtube": "MS5pov3xu94",
+        "start": 16,
+        "end": 20,
+        "by": "Chopin Institute"
+      },
+      "texture": "waltz"
+    },
+    {
+      "id": "rigoletto",
+      "composer": "Giuseppe Verdi",
+      "title": "La donna è mobile",
+      "work": "Rigoletto · Act III",
+      "period": "Romantic",
+      "key": "B major",
+      "level": 1,
+      "bpm": 100,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3,
+          "function": "T"
+        },
+        {
+          "roman": "V",
+          "beats": 3,
+          "function": "D"
+        },
+        {
+          "roman": "V",
+          "beats": 3,
+          "function": "D"
+        },
+        {
+          "roman": "I6/4",
+          "beats": 3,
+          "function": "T₅"
+        }
+      ],
+      "explanation": "F♯ stays in the bass as the last chord arrives. The B major triad above it is in second inversion.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.4.6",
+        "url": "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html#TonicDominantTonicProgression-5"
+      },
+      "recording": {
+        "youtube": "4iUwkJuRdiY",
+        "start": 12,
+        "end": 19,
+        "by": "AndreaBocelliVEVO"
+      },
+      "texture": "waltz",
+      "targets": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "k283",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 5",
+      "work": "K. 283 · I · Opening",
+      "period": "Classical",
+      "key": "G major",
+      "level": 2,
+      "bpm": 80,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "V4/3",
+          "beats": 2,
+          "function": "D⁷₅"
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "function": "D⁷₃"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "The same dominant seventh appears twice. Listen to its bass step down from A to F♯ before rising to G.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.4.4",
+        "url": "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html#TonicDominantTonicProgression-3"
+      },
+      "recording": {
+        "youtube": "OmQQoohTW80",
+        "start": 0,
+        "end": 7,
+        "by": "Lang Lang"
+      },
+      "targets": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "k525",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Eine kleine Nachtmusik",
+      "work": "K. 525 · I · Local key",
+      "period": "Classical",
+      "key": "D major",
+      "level": 2,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "ii6/5",
+          "beats": 2,
+          "function": "Sp⁷₃"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        }
+      ],
+      "explanation": "E minor seventh over G prepares the dominant. The phrase stops on A major, making this a half cadence.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 7.4.10",
+        "url": "https://musictheory.pugetsound.edu/mt21c/cadences.html#HalfCadenceExamples-3"
+      },
+      "recording": {
+        "youtube": "TpPuLwtDQrY",
+        "start": 43,
+        "end": 51,
+        "by": "János Rolla"
+      }
+    },
+    {
+      "id": "k492",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Voi che sapete",
+      "work": "K. 492 · Act II",
+      "period": "Classical",
+      "key": "Bb major",
+      "level": 2,
+      "bpm": 64,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "ii6",
+          "beats": 2,
+          "function": "Sp₃"
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "function": "D⁶₄"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "function": "Tp"
+        }
+      ],
+      "explanation": "Over F, the fourth and sixth resolve into the dominant. The bass then steps up to G instead of returning to B♭.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 7.4.6",
+        "url": "https://musictheory.pugetsound.edu/mt21c/cadences.html#DeceptiveCadenceExamples-3"
+      },
+      "recording": {
+        "youtube": "53geSxS8-Ak",
+        "start": 142,
+        "end": 152,
+        "by": "Joyce DiDonato"
+      },
+      "targets": [
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "id": "k550",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Symphony No. 40",
+      "work": "K. 550 · I · Opening",
+      "period": "Classical",
+      "key": "G minor",
+      "level": 3,
+      "bpm": 65,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2,
+          "function": "t"
+        },
+        {
+          "roman": "iiø4/2",
+          "beats": 2,
+          "function": "s⁵⁶₅"
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "function": "D⁷₃"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "i",
+          "beats": 2,
+          "function": "t"
+        }
+      ],
+      "explanation": "G remains in the bass under A–C–E♭–G, then moves down to F♯, the leading tone. The root of both dominant chords is D.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.4.10",
+        "url": "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html#TonicPredominantDominantTonicProgression-5"
+      },
+      "recording": {
+        "youtube": "O0PChj-uQPo",
+        "start": 0,
+        "end": 10,
+        "by": "Nikolaus Harnoncourt"
+      }
+    },
+    {
+      "id": "pathetique",
+      "composer": "Ludwig van Beethoven",
+      "title": "Sonata Pathétique",
+      "work": "Op. 13 · I · Local key",
+      "period": "Classical",
+      "key": "Eb major",
+      "level": 2,
+      "bpm": 75,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "function": "Tp"
+        },
+        {
+          "roman": "ii6/5",
+          "beats": 2,
+          "function": "Sp⁷₃"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        }
+      ],
+      "explanation": "The roots C, F and B♭ fall by fifths. A♭ in the bass under F minor seventh signals first inversion.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.4.16",
+        "url": "https://musictheory.pugetsound.edu/mt21c/HarmonicFunction.html#tonic-tonprol-predom-dom-2-5"
+      },
+      "recording": {
+        "youtube": "SSeveT_9ZxE",
+        "start": 197,
+        "end": 205,
+        "by": "Van Cliburn"
+      }
+    },
+    {
+      "id": "k282",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 4",
+      "work": "K. 282 · Adagio · Bars 1–2",
+      "period": "Classical",
+      "key": "Eb major",
+      "level": 3,
+      "bpm": 48,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "V6",
+          "beats": 1.5,
+          "function": "D₃"
+        },
+        {
+          "roman": "vii°6/V",
+          "beats": 0.5,
+          "function": "D̸D⁷₅"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        },
+        {
+          "roman": "V4/2/ii",
+          "beats": 1,
+          "function": "(D⁷₇)"
+        },
+        {
+          "roman": "ii6",
+          "beats": 1,
+          "function": "Sp₃"
+        }
+      ],
+      "explanation": "A–C–E♭ over C points to B♭. Later, E natural leads to F while the seventh of C7 falls from B♭ to A♭.",
+      "source": {
+        "name": "F. Grzeschik & U. Kaiser · Perspektiven auf Harmonik",
+        "url": "https://openmusic.academy/docs/U4ebkK3nBPKDYzHBBDuqGH/kurzanleitung-perspektiven-auf-harmonik"
+      },
+      "targets": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "pachelbel",
+      "composer": "Johann Pachelbel",
+      "title": "Canon in D",
+      "work": "P. 37 · Ground bass",
+      "period": "Baroque",
+      "key": "D major",
+      "level": 1,
+      "bpm": 84,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T",
+          "notes": [
+            50,
+            57,
+            62,
+            66
+          ]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D",
+          "notes": [
+            45,
+            57,
+            61,
+            64
+          ]
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "function": "Tp",
+          "notes": [
+            47,
+            54,
+            59,
+            62
+          ]
+        },
+        {
+          "roman": "iii",
+          "beats": 2,
+          "function": "Dp",
+          "notes": [
+            42,
+            54,
+            57,
+            61
+          ]
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S",
+          "notes": [
+            43,
+            55,
+            59,
+            62
+          ]
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T",
+          "notes": [
+            38,
+            54,
+            57,
+            62
+          ]
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S",
+          "notes": [
+            43,
+            55,
+            59,
+            62
+          ]
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D",
+          "notes": [
+            45,
+            52,
+            57,
+            61
+          ]
+        }
+      ],
+      "explanation": "The first three pairs repeat the same fifth motion a step lower each time. The last two chords turn the bass back toward the opening.",
+      "model": "Romanesca"
+    },
+    {
+      "id": "passacaglia",
+      "composer": "G. F. Handel & Johan Halvorsen",
+      "title": "Passacaglia",
+      "work": "After HWV 432 · Opening",
+      "period": "Romantic",
+      "key": "G minor",
+      "level": 2,
+      "bpm": 60,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2,
+          "function": "t"
+        },
+        {
+          "roman": "iv6",
+          "beats": 2,
+          "function": "s₃"
+        },
+        {
+          "roman": "VII",
+          "beats": 2,
+          "function": "dP"
+        },
+        {
+          "roman": "III",
+          "beats": 2,
+          "function": "tP"
+        },
+        {
+          "roman": "VI",
+          "beats": 2,
+          "function": "sP"
+        },
+        {
+          "roman": "ii°6",
+          "beats": 2,
+          "function": "s⁶"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        },
+        {
+          "roman": "i",
+          "beats": 2,
+          "function": "t"
+        }
+      ],
+      "explanation": "Follow the roots G–C–F–B♭–E♭–A–D–G. Inversions soften the jumps in the bass, but the root sequence continues.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.1.2",
+        "url": "https://musictheory.pugetsound.edu/mt21c/CircleOfFifths.html#handel-passacaglia"
+      },
+      "recording": {
+        "youtube": "f6jvsEb-Usk",
+        "start": 0,
+        "end": 17,
+        "by": "Daria Zappa"
+      },
+      "model": "Quintfallsequenz"
+    },
+    {
+      "id": "k545",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Sonata No. 16",
+      "work": "K. 545 · I · Local key",
+      "period": "Classical",
+      "key": "G major",
+      "level": 3,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "I6",
+          "beats": 2,
+          "function": "T₃"
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S"
+        },
+        {
+          "roman": "vii°6",
+          "beats": 2,
+          "function": "D̸⁷₅"
+        },
+        {
+          "roman": "iii",
+          "beats": 2,
+          "function": "Dp"
+        },
+        {
+          "roman": "vi6",
+          "beats": 2,
+          "function": "Tp₃"
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "function": "Sp"
+        },
+        {
+          "roman": "V6",
+          "beats": 2,
+          "function": "D₃"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "Each root falls a diatonic fifth. Alternating inversions let the bass move more smoothly through the sequence.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.1.5",
+        "url": "https://musictheory.pugetsound.edu/mt21c/CircleOfFifths.html#mozart-k545-st"
+      },
+      "recording": {
+        "youtube": "5NkzTTkqTB4",
+        "start": 34,
+        "end": 43,
+        "by": "Diane Hidy"
+      },
+      "model": "Quintfallsequenz"
+    },
+    {
+      "id": "bwv1047",
+      "composer": "Johann Sebastian Bach",
+      "title": "Brandenburg Concerto No. 2",
+      "work": "BWV 1047 · I · Local key",
+      "period": "Baroque",
+      "key": "D minor",
+      "level": 3,
+      "bpm": 96,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2,
+          "function": "t"
+        },
+        {
+          "roman": "iv7",
+          "beats": 2,
+          "function": "s⁷"
+        },
+        {
+          "roman": "VII7",
+          "beats": 2,
+          "function": "dP⁷"
+        },
+        {
+          "roman": "IIImaj7",
+          "beats": 2,
+          "function": "tPᴹ⁷"
+        },
+        {
+          "roman": "VImaj7",
+          "beats": 2,
+          "function": "sPᴹ⁷"
+        },
+        {
+          "roman": "ii7",
+          "beats": 2,
+          "function": "Sp⁷"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "i",
+          "beats": 2,
+          "function": "t"
+        }
+      ],
+      "explanation": "The sequence passes through E minor seventh with B natural. Listen for C♯ in the following dominant before D minor returns.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 9.1.1",
+        "url": "https://musictheory.pugetsound.edu/mt21c/CircleOfFifths.html#CircleOfFifths-3"
+      },
+      "recording": {
+        "youtube": "dHrvGOd6G20",
+        "start": 76,
+        "end": 86,
+        "by": "Trevor Pinnock"
+      },
+      "model": "Quintfallsequenz"
+    },
+    {
+      "id": "study-a",
+      "composer": "Stufen études",
+      "title": "Harmony Study A",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "C major",
+      "level": 1,
+      "bpm": 80,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "function": "Tp"
+        },
+        {
+          "roman": "ii6",
+          "beats": 2,
+          "function": "Sp₃"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "F in the bass supports D minor in first inversion. Its D and F continue into G7, where F resolves down to E."
+    },
+    {
+      "id": "study-b",
+      "composer": "Stufen études",
+      "title": "Harmony Study B",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "C major",
+      "level": 2,
+      "bpm": 76,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S"
+        },
+        {
+          "roman": "I6/4",
+          "beats": 2,
+          "function": "D⁶₄"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "function": "Tp"
+        }
+      ],
+      "explanation": "The bass holds G while the upper voices resolve. The expected return to C is diverted to A minor.",
+      "targets": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": "study-c",
+      "composer": "Stufen études",
+      "title": "Harmony Study C",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "G major",
+      "level": 2,
+      "bpm": 80,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "V7/ii",
+          "beats": 2,
+          "function": "(D⁷)"
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "function": "Sp"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "The G♯ in E7 leads to A, briefly making A minor sound like home. D7 brings the progression back to G.",
+      "targets": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "quintfall",
+      "composer": "Stufen études",
+      "title": "Harmony Study D",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "C major",
+      "level": 1,
+      "bpm": 108,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S"
+        },
+        {
+          "roman": "vii°",
+          "beats": 2,
+          "function": "D̸⁷"
+        },
+        {
+          "roman": "iii",
+          "beats": 2,
+          "function": "Dp"
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "function": "Tp"
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "function": "Sp"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "Follow the roots down by fifths. F to B is a diminished fifth, keeping the sequence inside C major.",
+      "model": "Quintfallsequenz"
+    },
+    {
+      "id": "fonte",
+      "composer": "Stufen études",
+      "title": "Harmony Study E",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "C major",
+      "level": 1,
+      "bpm": 70,
+      "events": [
+        {
+          "roman": "V6/5/ii",
+          "beats": 2,
+          "function": "(D⁷₃)"
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "function": "Sp"
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "function": "D⁷₃"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "C♯ rises to D, then B rises to C. A minor-key arrival is echoed a step lower in major.",
+      "model": "Fonte"
+    },
+    {
+      "id": "monte",
+      "composer": "Stufen études",
+      "title": "Harmony Study F",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "G major",
+      "level": 1,
+      "bpm": 70,
+      "events": [
+        {
+          "roman": "V6/5/IV",
+          "beats": 2,
+          "function": "(D⁷₃)"
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S"
+        },
+        {
+          "roman": "V6/5/V",
+          "beats": 2,
+          "function": "DD⁷₃"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        }
+      ],
+      "explanation": "B rises to C and C♯ rises to D. Each leading tone points to a new local tonic one step higher.",
+      "model": "Monte"
+    },
+    {
+      "id": "romanesca",
+      "composer": "Stufen études",
+      "title": "Harmony Study G",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "F major",
+      "level": 2,
+      "bpm": 88,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        },
+        {
+          "roman": "V6",
+          "beats": 2,
+          "function": "D₃"
+        },
+        {
+          "roman": "vi",
+          "beats": 2,
+          "function": "Tp"
+        },
+        {
+          "roman": "iii6",
+          "beats": 2,
+          "function": "Dp₃"
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S"
+        },
+        {
+          "roman": "I6",
+          "beats": 2,
+          "function": "T₃"
+        }
+      ],
+      "explanation": "The bass walks down six steps. Alternating root position and first inversion produces the stepwise Romanesca.",
+      "model": "Romanesca"
+    },
+    {
+      "id": "fonte2",
+      "composer": "Stufen études",
+      "title": "Harmony Study H",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "Bb major",
+      "level": 2,
+      "bpm": 86,
+      "events": [
+        {
+          "roman": "V7/ii",
+          "beats": 2,
+          "function": "(D⁷)"
+        },
+        {
+          "roman": "ii",
+          "beats": 2,
+          "function": "Sp"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "function": "D⁷"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "function": "T"
+        }
+      ],
+      "explanation": "G7 resolves into C minor. The same gesture returns a step lower when F7 leads into B♭ major.",
+      "model": "Fonte"
+    },
+    {
+      "id": "monte2",
+      "composer": "Stufen études",
+      "title": "Harmony Study J",
+      "work": "Piano reduction",
+      "period": "Studies",
+      "key": "D major",
+      "level": 2,
+      "bpm": 86,
+      "events": [
+        {
+          "roman": "V7/IV",
+          "beats": 2,
+          "function": "(D⁷)"
+        },
+        {
+          "roman": "IV",
+          "beats": 2,
+          "function": "S"
+        },
+        {
+          "roman": "V7/V",
+          "beats": 2,
+          "function": "DD⁷"
+        },
+        {
+          "roman": "V",
+          "beats": 2,
+          "function": "D"
+        }
+      ],
+      "explanation": "The first pair tonicizes G. The second tonicizes A, shifting the whole gesture a step up.",
+      "model": "Monte"
+    }
+  ]
+}
