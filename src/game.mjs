@@ -63,7 +63,7 @@ export function pick(pieces, mode, level, history, recent) {
 const major = ['I', 'IV', 'V', 'vi', 'ii', 'iii', 'V7', 'ii6', 'I6', 'V6', 'V6/5', 'ii4/2', 'IV6', 'V4/3']
 const minor = ['i', 'iv', 'V', 'VI', 'III', 'VII', 'V7', 'ii°6', 'i6', 'V6', 'V6/5', 'iiø4/2', 'iv6', 'V4/3']
 
-export function puzzle(piece, mode, level, notation, first = false, again) {
+export function puzzle(piece, mode, level, notation, first = false, again, previous = []) {
   if (mode === 'model') {
     return {
       answers: shuffle(Object.keys(models)),
@@ -75,15 +75,24 @@ export function puzzle(piece, mode, level, notation, first = false, again) {
     }
   }
   const indices = piece.targets || piece.chords.map((_, i) => i).slice(1, -1)
+  const order = first ? indices : shuffle(indices)
+  // When practicing one passage, favor gaps the last puzzle left visible.
+  if (!first && previous.length)
+    order.sort((a, b) => Number(previous.includes(a)) - Number(previous.includes(b)))
+  // Reuse a single answer palette only within one local key.
   const targets =
-    again || (first ? indices : shuffle(indices)).slice(0, level === 3 ? 2 : 1).sort((a, b) => a - b)
+    again ||
+    order
+      .filter((i) => piece.chords[i].key === piece.chords[order[0]].key)
+      .slice(0, level === 3 ? 2 : 1)
+      .sort((a, b) => a - b)
   const expected = piece.chords[targets[0]]
-  const scale = piece.key.endsWith('major') ? major : minor
-  const alternatives = scale.map((r) => harmony(piece.key, r))
+  const scale = expected.key.endsWith('major') ? major : minor
+  const alternatives = scale.map((r) => harmony(expected.key, r))
   const pool =
     level === 1
       ? shuffle(alternatives.slice(0, 7))
-      : shuffle([...alternatives, ...piece.chords]).sort(
+      : shuffle([...alternatives, ...piece.chords.filter((c) => c.key === expected.key)]).sort(
           (a, b) => Number(b.names[0] === expected.names[0]) - Number(a.names[0] === expected.names[0]),
         )
   const options = []

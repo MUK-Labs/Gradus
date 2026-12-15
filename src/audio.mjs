@@ -24,12 +24,31 @@ async function loadSample(ctx, i) {
   return sampleCache.get(i)
 }
 
-export function score(piece) {
+export function score(piece, voice = 'all') {
+  const volume = [0.89, 0.68, 0.68, 0.85]
+  const include = (i) => voice === 'all' || Number(voice) === i
+  if (piece.parts) {
+    const beat = 60 / piece.bpm
+    return piece.parts.flatMap((part, i) =>
+      include(i)
+        ? part.map(([start, duration, midi]) => ({
+            midi,
+            time: start * beat,
+            length: duration * beat * 0.98,
+            volume: volume[i],
+          }))
+        : [],
+    )
+  }
   const events = []
-  for (const { start, duration, notes } of piece.chords) {
+  for (const { start, duration, notes, voices } of piece.chords) {
     const add = (i, t, len, volume) =>
       events.push({ midi: notes[i], time: start + t * duration, length: len * duration, volume })
-    if (piece.texture === 'prelude') {
+    if (voices) {
+      voices.forEach((midi, i) => {
+        if (include(i)) events.push({ midi, time: start, length: duration * 0.96, volume: volume[i] })
+      })
+    } else if (piece.texture === 'prelude') {
       for (const half of [0, 8]) {
         const pattern = [0, 1, 2, 3, 4, 2, 3, 4]
         pattern.forEach((v, i) =>
@@ -52,9 +71,9 @@ export function score(piece) {
 }
 
 // Render once per tempo. Seeking and looping use the same buffer as the waveform.
-export async function render(piece, speed) {
+export async function render(piece, speed, voice) {
   const ctx = new OfflineAudioContext(2, Math.ceil((piece.length * rate) / speed), rate)
-  const events = score(piece)
+  const events = score(piece, voice)
   const keys = new Set(events.map((e) => sampleIndex(e.midi)))
   const bank = new Map(await Promise.all([...keys].map(async (i) => [i, await loadSample(ctx, i)])))
   for (const note of events) {

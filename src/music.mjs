@@ -33,7 +33,29 @@ export function parseKey(key) {
 
 // Roman figures describe inversions. Continuo figures instead count the actual
 // intervals above the sounding bass, including alterations to the key signature.
+// Less common sonorities in the listening collection use explicit spellings.
+const special = {
+  'G minor It+6': [['E♭', 'G', 'C♯'], [51, 55, 61, 67], 'E♭ ♯6/3'],
+  'G minor Fr+6': [['E♭', 'G', 'A', 'C♯'], [51, 55, 57, 61], 'E♭ ♯6/4/3'],
+  'Bb major EnGer+6': [['G♭', 'B♭', 'C♯', 'E'], [42, 58, 61, 64], 'G♭ ♮6/♯4/3'],
+  'C major I(no3)': [['C', 'G'], [48, 55, 60], 'C 5'],
+  'G# minor III(no3)': [['B', 'F♯'], [47, 54, 59], 'B 5'],
+}
 export function harmony(key, roman, fn) {
+  const other = special[key + ' ' + roman]
+  if (other) {
+    const [names, notes, figures] = other
+    return {
+      roman,
+      names,
+      notes,
+      figures,
+      pcs: notes.slice(0, names.length).map((n) => n % 12),
+      bass: names[0],
+      name: roman.endsWith('(no3)') ? names[0] + '5' : names.join('–'),
+      function: fn || null,
+    }
+  }
   const { tonic, letter, mode, scale } = parseKey(key)
   const match =
     /^(VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(°|ø|maj)?(6\/4|6\/5|4\/3|4\/2|7|6)?(?:\/(ii|IV|V|vi))?$/.exec(
@@ -108,15 +130,67 @@ export function prepare(piece) {
     piece.bpm > 240 ||
     !Array.isArray(piece.events) ||
     piece.events.length < 3 ||
-    piece.events.length > 8 ||
+    piece.events.length > 16 ||
     (piece.model && (typeof piece.model !== 'string' || !Object.hasOwn(models, piece.model)))
   )
     throw Error('Invalid piece metadata')
   parseKey(piece.key)
-  let length = 0
+  const totalBeats = piece.events.reduce((sum, e) => sum + e.beats, 0)
+  const isPitch = (n) => Number.isInteger(n) && n >= 33 && n <= 84
+  if (
+    piece.parts &&
+    (!Array.isArray(piece.parts) ||
+      piece.parts.length !== 4 ||
+      !piece.parts.every(
+        (part) =>
+          Array.isArray(part) &&
+          part.length > 0 &&
+          part.length <= 256 &&
+          part.every(
+            (n, i) =>
+              Array.isArray(n) &&
+              n.length === 3 &&
+              isPitch(n[2]) &&
+              Number.isFinite(n[0]) &&
+              Number.isFinite(n[1]) &&
+              n[1] >= 0.0625 &&
+              n[0] === (i === 0 ? 0 : part[i - 1][0] + part[i - 1][1]) &&
+              n[0] + n[1] <= totalBeats,
+          ) &&
+          part.at(-1)[0] + part.at(-1)[1] === totalBeats,
+      ))
+  )
+    throw Error('Expected four complete voices')
+  let length = 0,
+    beat = 0
   const chords = piece.events.map((event) => {
     if (typeof event.roman !== 'string') throw Error('Expected a Roman numeral')
-    const chord = harmony(piece.key, event.roman, event.function)
+    const key = event.key ?? piece.key
+    if (typeof key !== 'string') throw Error('Expected a local key')
+    const chord = harmony(key, event.roman, event.function)
+    if (event.pedal) {
+      const { tonic } = parseKey(key)
+      chord.notes = [36 + tonic, ...chord.notes.slice(1)]
+      chord.bass = key.split(' ')[0].replace('b', '♭').replace('#', '♯')
+      chord.name += '/' + chord.bass
+      chord.pedal = true
+      chord.figures = null
+    }
+    const voices = piece.parts
+      ? piece.parts.map((part) => part.find((n) => beat >= n[0] && beat < n[0] + n[1])[2])
+      : event.voices
+    if (
+      voices &&
+      (!Array.isArray(voices) ||
+        voices.length !== 4 ||
+        !voices.every(isPitch) ||
+        (!piece.parts &&
+          (voices[3] % 12 !== chord.notes[0] % 12 ||
+            !voices.every((m) => chord.pcs.includes(m % 12)) ||
+            !chord.pcs.every((pc) => voices.some((m) => m % 12 === pc)))))
+    )
+      throw Error('Invalid SATB voicing')
+    if (piece.texture === 'satb' && !voices) throw Error('Missing SATB pitches')
     if (
       !Number.isFinite(event.beats) ||
       event.beats < 0.125 ||
@@ -146,7 +220,8 @@ export function prepare(piece) {
     const duration = (event.beats * 60) / piece.bpm
     const start = length
     length += duration
-    return { ...chord, start, duration }
+    beat += event.beats
+    return { ...chord, key, voices, start, duration }
   })
   if (length > 60) throw Error('Excerpts must be at most one minute at normal speed')
   if (piece.texture === 'prelude' && chords.some((c) => c.notes.length !== 5))

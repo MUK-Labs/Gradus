@@ -66,7 +66,7 @@ function draw(buffer) {
 function load() {
   $('waveform').replaceChildren()
   $('audioError').hidden = true
-  const current = audio.render(piece, speed())
+  const current = audio.render(piece, speed(), $('voice').value)
   loading = current
   current
     .then((buffer) => {
@@ -107,6 +107,8 @@ async function start(index) {
 export function setPlayer(next) {
   pause(true)
   piece = next
+  $('voice').value = 'all'
+  $('choir').hidden = next.texture !== 'satb'
   $('composer').textContent = piece.composer
   $('performance').hidden = !piece.recording
   $('title').textContent = piece.title
@@ -141,4 +143,11 @@ $('seek').oninput = () => {
 $('seek').onchange = () => {
   if (resumeSeek) start()
   resumeSeek = undefined
+}
+
+$('voice').onchange = () => {
+  const playingBefore = playing
+  pause(true)
+  load()
+  if (playingBefore) start()
 }

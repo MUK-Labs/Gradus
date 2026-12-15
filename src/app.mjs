@@ -1,3 +1,5 @@
+import { staff } from './staff.mjs'
+import { indexSongs, materialize, songView } from './songs.mjs'
 import { models, readPack, pack } from './music.mjs'
 import { newStats, levelFor, record, pick, puzzle } from './game.mjs'
 import { pause, audition, setPlayer } from './player.mjs'
@@ -49,11 +51,142 @@ let library,
 let finished = false
 const level = () => levelFor(stats, mode, settings.difficulty)
 
+let collection = 'classical',
+  catalogue,
+  loadingSongs,
+  generation = 0
+let groups = {}
+const groupNames = {
+  classical: 'Classical mix',
+  expansion: 'Classical expansion',
+  bach: 'Bach chorales',
+  satb: 'Bach · Coursework-G',
+  recordings: 'YouTube excerpts',
+  romantic: 'Romantic listening',
+  hooktheory: 'HookTheory',
+  imported: 'My imports',
+  song: 'Selected song',
+}
+const fetchData = async (name) => {
+  const response = await fetch('./data/' + name + '.json')
+  if (!response.ok) throw Error('Could not load ' + name)
+  return response.json()
+}
+function songsReady() {
+  loadingSongs ??= Promise.all([fetchData('sheetsage'), fetchData('song-index')])
+    .then(([rows, links]) => {
+      catalogue = indexSongs(groups.expansion, rows, links)
+      groups.hooktheory = catalogue.available
+      return catalogue
+    })
+    .catch((error) => {
+      loadingSongs = null
+      throw error
+    })
+  return loadingSongs
+}
+function practiceGroup(group, first) {
+  collection = group
+  pieces = groups[group]
+  if (mode === 'model' && !pieces.some((p) => p.model)) mode = 'chord'
+  reset(first)
+}
+function chooseCollection() {
+  const sets = ['classical', 'expansion', 'bach', 'satb', 'recordings', 'romantic', 'hooktheory', 'imported']
+  const descriptions = [
+    'Classical repertoire and studies',
+    '20 selected Sheet Sage passages',
+    '100 BCMH reductions and 12 complete voice excerpts',
+    'All four voices with passing notes',
+    'Classical and Romantic performances',
+    'Mixture, altered chords and modulations',
+    'The searchable Sheet Sage collection',
+    'Packs opened in this tab',
+  ]
+  dialog(
+    'Practice collection',
+    '<div class="sets">' +
+      sets
+        .map((key, i) => {
+          const count = groups[key]?.length ?? (key === 'hooktheory' ? 16351 : 0)
+          return !count
+            ? ''
+            : '<button data-set="' +
+                key +
+                '" class="row ' +
+                (key === collection ? 'selected' : '') +
+                '"><span><b>' +
+                groupNames[key] +
+                '</b><small>' +
+                descriptions[i] +
+                '</small></span><span>' +
+                count.toLocaleString('en-US') +
+                '</span></button>'
+        })
+        .join('') +
+      '</div><a id="openSearch" href="#songs">' +
+      icon('search') +
+      ' Search by title or artist</a>',
+  )
+  $('openSearch').onclick = () => modal.close()
+  for (const b of modal.querySelectorAll('[data-set]'))
+    b.onclick = () => {
+      modal.close()
+      const hash = '#practice/' + b.dataset.set
+      if (location.hash === hash) route()
+      else location.hash = hash
+    }
+}
+$('collection').onclick = chooseCollection
+function closeVideo() {
+  $('video').hidden = true
+  $('video').replaceChildren()
+  $('performance').innerHTML = icon('play', 11) + ' Recording'
+}
+function performancePlayer(r, autoplay = true) {
+  return `<iframe title="Performance on YouTube" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" src="https://www.youtube-nocookie.com/embed/${
+    r.youtube
+  }?autoplay=${Number(autoplay)}&amp;start=${r.start}&amp;end=${r.end}&amp;playsinline=1&amp;rel=0"></iframe>`
+}
+function listen(autoplay = true) {
+  if (!$('video').hidden) {
+    closeVideo()
+    return
+  }
+  pause(true)
+  const r = current.recording
+  $('video').hidden = false
+  $('video').innerHTML =
+    performancePlayer(r, autoplay) +
+    `<div><div class="eyebrow">Original recording</div><h3>${esc(r.by)}</h3>
+    <p>${r.start}–${r.end} seconds · ${r.end - r.start}s excerpt</p>
+    <button class="plain" id="replayVideo">${icon('repeat', 16)} Replay excerpt</button>
+    <button class="plain" id="usePiano">${icon('music', 16)} Play piano version</button>
+    <button class="plain" id="closeVideo">${icon('close', 16)} Close</button>
+    <p><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${r.youtube}&amp;t=${
+      r.start
+    }s">Open on YouTube ${icon('external', 14)}</a></p></div>`
+  $('performance').textContent = 'Close recording'
+  $('closeVideo').onclick = closeVideo
+  $('usePiano').onclick = () => {
+    $('play').click()
+    $('play').focus()
+  }
+  $('replayVideo').onclick = () => {
+    closeVideo()
+    listen()
+  }
+}
+$('play').addEventListener('click', closeVideo)
+$('seek').addEventListener('input', closeVideo)
+
 for (const el of document.querySelectorAll('[data-icon]'))
   el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon))
 $('skip').insertAdjacentHTML('beforeend', icon('skip', 16))
 $('notationLabel').insertAdjacentHTML('beforeend', icon('down', 15))
 function counters() {
+  $('collection').innerHTML = icon('books', 17) + groupNames[collection] + icon('down', 15)
+  $('collection').title = 'Choose practice collection · ' + groupNames[collection]
   $('xp').innerHTML = icon('star', 21) + stats.xp + ' XP'
   $('streak').innerHTML = icon('flame', 21) + stats.streak
   $('streak').setAttribute('aria-label', stats.streak + ' correct in a row')
@@ -85,10 +218,17 @@ function counters() {
 }
 
 function begin(piece) {
+  closeVideo()
   $('summary').hidden = true
   $('game').hidden = false
   const retry = review.shift()
-  const fresh = !stats.total && !results.length && !piece && mode === 'chord' && level() === 1
+  const fresh =
+    collection === 'classical' &&
+    !stats.total &&
+    !results.length &&
+    !piece &&
+    mode === 'chord' &&
+    level() === 1
   current =
     piece ||
     (retry && pieces.find((p) => p.id === retry.id)) ||
@@ -101,9 +241,20 @@ function begin(piece) {
           stats.history,
           stats.history.slice(0, 4).map((h) => h.id),
         ))
-  const notation =
-    settings.notation === 'function' && current.chords.some((c) => !c.function) ? 'roman' : settings.notation
-  q = puzzle(current, mode, level(), notation, fresh, retry?.targets)
+  current = materialize(current)
+  if (collection === 'song' && location.hash.startsWith('#song/'))
+    history.replaceState(null, '', '#song/' + current.id)
+  let notation = current.chords.some((c) => !c[settings.notation]) ? 'roman' : settings.notation
+  const last = results.at(-1)
+  q = puzzle(
+    current,
+    mode,
+    level(),
+    notation,
+    fresh,
+    retry?.targets,
+    last?.id === current.id ? last.targets : [],
+  )
   stage = 0
   hint = false
   guessed = []
@@ -114,15 +265,21 @@ function begin(piece) {
   $('answerBlock').hidden = false
   $('hint').disabled = false
   $('hint').hidden = $('skip').hidden = false
+  for (const name of ['function', 'figures']) {
+    const unavailable =
+      current.chords.some((c) => !c[name]) ||
+      (mode === 'chord' &&
+        (q.answers.some((c) => !c[name]) || new Set(q.answers.map((c) => c[name])).size !== q.answers.length))
+    $('notation').querySelector('[value="' + name + '"]').disabled = unavailable
+    if (unavailable && notation === name) q.notation = notation = 'roman'
+  }
   $('notation').value = notation
-  const unavailable =
-    current.chords.some((c) => !c.function) || (mode === 'chord' && q.answers.some((c) => !c.function))
-  $('notation').querySelector('[value="function"]').disabled = unavailable
   $('notationText').textContent = labels[notation]
   $('notationLabel').hidden = mode === 'model'
   counters()
   setPlayer(current)
   task()
+  if (current.recording && ['recordings', 'romantic'].includes(collection)) listen(false)
 }
 
 function symbol(c) {
@@ -153,8 +310,15 @@ function symbol(c) {
 }
 function sequence() {
   const { chords } = current
-  $('sequence').style.setProperty('--count', chords.length)
-  $('sequence').className = chords.length > 5 ? 'dense' : ''
+  const choir = current.texture === 'satb'
+  const columns = chords.length <= 8 ? chords.length : Math.ceil(chords.length / 2)
+  $('sequence').style.setProperty('--count', columns)
+  $('sequence').className = [
+    chords.length > 5 ? 'dense' : '',
+    chords.length > 8 ? 'long' : '',
+    choir ? 'chorale' : '',
+  ].join(' ')
+  const modulates = chords.some((c) => c.key !== current.key)
   $('sequence').innerHTML = chords
     .map((c, i) => {
       const target = q.targets.indexOf(i)
@@ -178,6 +342,12 @@ function sequence() {
       const showName = !hidden && (settings.names || finished)
       const desc = 'Play chord ' + (i + 1) + (hidden ? '' : ', ' + shown.name + ', ' + shown[q.notation])
       return `<button class="cell ${status}" aria-label="${esc(desc)}" title="${esc(desc)}" data-index="${i}">
+      ${
+        modulates && (!i || chords[i - 1].key !== c.key)
+          ? '<span class="localKey">' + esc(keyName(c.key)) + '</span>'
+          : ''
+      }
+      ${choir && !hidden && (target < 0 || finished) ? staff(c) : ''}
       <span class="symbol">${primary}</span>${
         showName
           ? '<span class="name">' + esc(shown.name) + '</span>'
@@ -188,7 +358,11 @@ function sequence() {
       ${target >= 0 && finished ? icon(status === 'right' ? 'check' : 'close', 17) : ''}</button>`
     })
     .join('')
-  for (const btn of $('sequence').children) btn.onclick = () => audition(Number(btn.dataset.index))
+  for (const btn of $('sequence').children)
+    btn.onclick = () => {
+      closeVideo()
+      audition(Number(btn.dataset.index))
+    }
 }
 function task() {
   const model = mode === 'model'
@@ -203,6 +377,8 @@ function task() {
     : multiple
       ? 'Choose chord ' + (stage + 1) + ' of ' + q.targets.length
       : 'Choose a chord'
+  if (!model && current.chords.some((c) => c.key !== current.key))
+    $('instruction').textContent += ' · ' + keyName(q.expected.key)
   sequence()
   $('answers').className = model ? 'models' : ''
   $('answers').innerHTML = q.answers
@@ -232,7 +408,7 @@ function showHint() {
               ' has ' +
               c.bass +
               ' in the bass and ' +
-              c.names.length +
+              (c.names.length + Number(!!c.pedal && !c.names.includes(c.bass))) +
               ' distinct notes.'
             )
           })
@@ -251,6 +427,8 @@ function answer(index) {
       stage++
       sequence()
       $('instruction').textContent = 'Choose chord ' + (stage + 1) + ' of ' + q.targets.length
+      if (current.chords.some((c) => c.key !== current.key))
+        $('instruction').textContent += ' · ' + keyName(q.expected.key)
       return
     }
   }
@@ -261,6 +439,7 @@ function answer(index) {
   const result = {
     mode,
     id: current.id,
+    title: current.title,
     model: current.model,
     targets: q.targets,
     correct,
@@ -303,9 +482,10 @@ function next() {
   if (!finished) return
   if (results.length < sessionSize) {
     begin()
-    $('practice').scrollIntoView({ block: 'nearest' })
+    $('practice').scrollIntoView({ block: 'start' })
   } else {
     pause(true)
+    closeVideo()
     $('game').hidden = true
     $('summary').hidden = false
     const missed = results.filter((r) => !r.correct)
@@ -346,10 +526,14 @@ for (const button of document.querySelectorAll('[data-mode]'))
   button.onclick = () => {
     if (mode === button.dataset.mode) return
     mode = button.dataset.mode
-    reset()
+    if (mode === 'model' && !pieces.some((p) => p.model)) practiceGroup('classical')
+    else reset()
+    if (location.hash.startsWith('#practice/') || location.hash.startsWith('#song/'))
+      history.replaceState(null, '', '#practice')
   }
 
 function dialog(title, content) {
+  closeVideo()
   pause()
   modal.innerHTML = `<div class="dialogHead"><h2 id="modalTitle">${esc(
     title,
@@ -417,9 +601,14 @@ function details(p) {
     p.title,
     `<h3>${esc(p.composer)}</h3><p>${esc(p.work)} · ${esc(keyName(p.key))} · ${p.bpm} BPM</p>
     <p>${
-      p.texture === 'prelude'
-        ? 'The piano plays the arpeggios of the opening four bars.'
-        : 'The piano plays a harmonic reduction. The original rhythm and texture may differ.'
+      p.texture === 'satb'
+        ? 'The staves show the four pitches at each chord onset. Select a voice to hear its line. ' +
+          (p.parts
+            ? 'The piano also plays the moving notes between these attacks.'
+            : 'This is a four-part harmonic reduction.')
+        : p.texture === 'prelude'
+          ? 'The piano plays the arpeggios of the opening four bars.'
+          : 'The piano plays a harmonic reduction. The original rhythm and texture may differ.'
     }</p>
     ${
       r
@@ -441,46 +630,79 @@ function details(p) {
         : ''
     }
     ${
-      s?.annotators && Array.isArray(s.annotators)
+      s?.license === 'https://creativecommons.org/licenses/by-nc-sa/3.0/' && Array.isArray(s.annotators)
         ? '<p class="small">Adapted from annotations by ' +
           esc(s.annotators.join(', ')) +
           '. <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/" target="_blank" rel="noopener">CC BY-NC-SA 3.0</a></p>'
+        : ''
+    }
+    ${
+      s?.urls?.song && /^https:\/\/www\.hooktheory\.com\//.test(s.urls.song)
+        ? '<p><a href="' +
+          esc(s.urls.song) +
+          '" target="_blank" rel="noopener">Original TheoryTab ' +
+          icon('external', 14) +
+          '</a></p>'
+        : ''
+    }
+    ${
+      s?.license === 'https://creativecommons.org/licenses/by/4.0/'
+        ? '<p class="small">Adapted four-part reduction · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>'
+        : ''
+    }
+    ${s?.encoding ? '<p class="small">Score · ' + esc(s.encoding) + '</p>' : ''}
+    ${
+      p.texture === 'satb'
+        ? '<p class="small"><a href="https://themusicarcade.com/chorale-ears.html" target="_blank" rel="noopener">Explore The Music Arcade’s Chorale Ear Trainer ' +
+          icon('external', 13) +
+          '</a></p>'
         : ''
     }
     <hr><button class="plain" id="export">${icon('download')} Export excerpt as JSON</button>`,
   )
   if (r)
     $('listen').onclick = () => {
-      $('recording').innerHTML =
-        `<iframe title="Performance on YouTube" allow="autoplay; encrypted-media" src="https://www.youtube-nocookie.com/embed/${r.youtube}?autoplay=1&amp;start=${r.start}&amp;end=${r.end}&amp;rel=0"></iframe>`
+      $('recording').innerHTML = performancePlayer(r)
     }
   $('export').onclick = () => download([p], p.id)
 }
 $('detailsButton').onclick = () => details(current)
-$('performance').innerHTML = icon('play', 11) + ' Recording'
-$('performance').onclick = () => {
-  details(current)
-  $('listen')?.click()
-}
+$('performance').onclick = () => listen()
 
 function repertoire() {
+  const repertoirePieces = [...imported, ...library]
   $('repertoire').innerHTML = `<div class="pageHead"><h1>Repertoire</h1><div class="actions">
     <button id="import">${icon('upload', 17)} Import</button>
     <button id="download">${icon('download', 17)} Export</button></div></div>
-    <div class="filters"><input type="search" id="search" placeholder="Search works, composers, or patterns" aria-label="Search repertoire">
+    <div class="filters">
+    <select id="subset" aria-label="Collection"><option value="">All collections</option>
+    ${['expansion', 'bach', 'satb', 'recordings', 'romantic', 'imported']
+      .filter((g) => groups[g]?.length)
+      .map((g) => '<option value="' + g + '">' + groupNames[g] + '</option>')
+      .join('')}</select>
+    <input type="search" id="search" placeholder="Search works, composers, or patterns" aria-label="Search repertoire">
     <select id="period" aria-label="Period"><option value="">All periods</option>${[
-      ...new Set(pieces.map((p) => p.period)),
+      ...new Set(repertoirePieces.map((p) => p.period)),
     ]
       .map((p) => '<option>' + esc(p) + '</option>')
       .join('')}</select>
     <select id="type" aria-label="Exercise type"><option value="chord">Missing chords</option><option value="model">Satzmodelle</option></select></div>
-    <div id="rows"></div>`
+    <div class="repertoireLinks"><a href="#songs">${icon(
+      'search',
+      16,
+    )} Search HookTheory</a><button class="plain" id="practiceFiltered">Practice selection ${icon(
+      'play',
+      14,
+    )}</button></div>
+    <div id="rows"></div>
+    <p class="small learning">Further listening · <a href="https://www.gmajormusictheory.org/Listening/progressions/Progressions.html" target="_blank" rel="noopener">G Major Music Theory</a> · <a href="https://openmusic.academy/docs/knLez34g2TU49obiYFoJpD" target="_blank" rel="noopener">Bruckner at Open Music Academy</a> · <a href="https://themusicarcade.com/chorale-ears.html" target="_blank" rel="noopener">The Music Arcade</a></p>`
   $('type').value = mode
   function list() {
     const search = $('search').value.toLowerCase().trim()
     const period = $('period').value
     const type = $('type').value
-    const matches = pieces.filter(
+    const subset = $('subset').value
+    const matches = (subset ? groups[subset] : repertoirePieces).filter(
       (p) =>
         (!period || p.period === period) &&
         (type === 'chord' || p.model) &&
@@ -509,15 +731,26 @@ function repertoire() {
     for (const btn of document.querySelectorAll('[data-start]'))
       btn.onclick = () => {
         mode = type
-        reset(matches[btn.dataset.start])
+        const item = matches[btn.dataset.start]
+        const group =
+          subset || (imported.includes(item) ? 'imported' : item.texture === 'satb' ? 'bach' : 'classical')
+        practiceGroup(group, item)
         location.hash = 'practice'
       }
     for (const btn of document.querySelectorAll('[data-detail]'))
       btn.onclick = () => details(matches[btn.dataset.detail])
+    $('practiceFiltered').disabled = !matches.length
+    $('practiceFiltered').onclick = () => {
+      groups.selection = matches
+      groupNames.selection = 'Selection'
+      mode = type
+      practiceGroup('selection')
+      location.hash = 'practice'
+    }
     $('download').disabled = !matches.length
     $('download').onclick = () => download(matches, 'stufen')
   }
-  $('period').onchange = $('type').onchange = $('search').oninput = list
+  $('subset').onchange = $('period').onchange = $('type').onchange = $('search').oninput = list
   list()
   $('import').onclick = () => {
     dialog(
@@ -532,11 +765,11 @@ function repertoire() {
       try {
         if (file.size > 4000000) throw Error('Choose a pack smaller than 4 MB.')
         const pack = readPack(JSON.parse(await file.text()), library.length + 500)
-        const fresh = pack.filter((p) => !pieces.some((other) => other.id === p.id))
+        const fresh = pack.filter((p) => !repertoirePieces.some((other) => other.id === p.id))
         if (!fresh.length) throw Error('All excerpt IDs are already in your repertoire.')
         if (imported.length + fresh.length > 500) throw Error('Limit this tab to 500 imported excerpts.')
         imported = [...imported, ...fresh]
-        pieces = [...imported, ...library]
+        groups.imported = imported
         modal.close()
         repertoire()
         $('type').value = 'chord'
@@ -559,7 +792,9 @@ function historyList(list) {
       return `<div class="row"><span class="circle ${r.correct ? 'won' : 'missed'}">${icon(
         r.correct ? 'check' : r.skip ? 'skip' : 'close',
       )}</span>
-      <span><b>${esc(p?.title || r.id)}</b><small>${modeLabel[r.mode]} · ${levels[r.level]}</small></span>
+      <span><b>${esc(p?.title || r.title || r.id)}</b><small>${modeLabel[r.mode]} · ${
+        levels[r.level]
+      }</small></span>
       <span class="score">+${r.points} XP</span></div>`
     })
     .join('')
@@ -587,22 +822,69 @@ function progress() {
     }
     <p class="small">Progress is stored in this browser.</p>`
 }
-function route() {
+async function route() {
+  const token = ++generation
   pause()
-  const pages = ['practice', 'repertoire', 'progress']
-  view = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'practice'
+  if (view === 'practice' && location.hash !== '#practice') closeVideo()
+  const pages = ['practice', 'repertoire', 'songs', 'progress']
+  const [path, params] = location.hash.slice(1).split('?')
+  const [page, set] = path.split('/')
+  view = pages.includes(page) ? page : 'practice'
   for (const name of pages) $(name).hidden = name !== view
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#' + view) link.setAttribute('aria-current', 'page')
     else link.removeAttribute('aria-current')
   }
-  if (view === 'repertoire') repertoire()
-  if (view === 'progress') progress()
   window.scrollTo(0, 0)
+  $('error').hidden = true
+  $('pending').hidden = true
+  try {
+    if (view === 'songs' || set === 'hooktheory' || page === 'song') {
+      if (!catalogue) {
+        $(view).hidden = true
+        $('pending').hidden = false
+      }
+      await songsReady()
+      if (token !== generation) return
+      $('pending').hidden = true
+      $(view).hidden = false
+    }
+    if (view === 'songs')
+      songView(
+        catalogue,
+        (passages, index) => {
+          location.hash = 'song/' + passages[index].id
+        },
+        new URLSearchParams(params).get('q') || '',
+      )
+    if (page === 'song') {
+      const hit = catalogue.entries.find((e) => e.passages.some((p) => p.id === set))
+      if (!hit) throw Error('This song passage is unavailable')
+      groups.song = hit.passages
+      mode = 'chord'
+      practiceGroup(
+        'song',
+        hit.passages.find((p) => p.id === set),
+      )
+    }
+    if (view === 'practice' && page !== 'song' && set && Object.hasOwn(groups, set) && groups[set]?.length) {
+      mode = 'chord'
+      practiceGroup(set)
+    }
+    if (view === 'repertoire') repertoire()
+    if (view === 'progress') progress()
+  } catch (e) {
+    if (token !== generation) return
+    $('pending').hidden = true
+    if (view === 'songs') $('songs').textContent = ''
+    $('error').textContent = e.message + '. Reload to try again.'
+    $('error').hidden = false
+  }
 }
 document.addEventListener('keydown', (e) => {
   if (
     view !== 'practice' ||
+    $('practice').hidden ||
     e.metaKey ||
     e.ctrlKey ||
     e.altKey ||
@@ -620,8 +902,16 @@ document.addEventListener('keydown', (e) => {
   else if (/^[1-4]$/.test(e.key)) answer(Number(e.key) - 1)
 })
 try {
-  const response = await fetch('./data/repertoire.json')
-  pieces = library = readPack(await response.json())
+  const [core, expansion, romantic, bc, satb] = await Promise.all(
+    ['repertoire', 'expansion', 'romantic', 'bach', 'chorales'].map(async (name) =>
+      readPack(await fetchData(name)),
+    ),
+  )
+  const bach = [...satb, ...bc]
+  const recordings = [...core.filter((p) => p.recording), ...romantic]
+  pieces = [...core, ...expansion, ...romantic, ...satb]
+  library = [...pieces, ...bc]
+  groups = { classical: pieces, expansion, romantic, recordings, bach, satb, imported }
   begin()
   window.addEventListener('hashchange', route)
   route()

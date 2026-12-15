@@ -21,6 +21,7 @@
         <nav aria-label="Main">
           <a href="#practice" data-icon="headphones">Practice</a>
           <a href="#repertoire" data-icon="books">Repertoire</a>
+          <a href="#songs" data-icon="search">Song search</a>
           <a href="#progress" data-icon="chart">Progress</a>
         </nav>
         <div class="account">
@@ -37,6 +38,7 @@
             <button data-mode="chord" data-icon="puzzle" aria-pressed="true">Missing chords</button>
             <button data-mode="model" data-icon="layers" aria-pressed="false">Satzmodelle</button>
           </div>
+          <button id="collection" class="plain" aria-label="Choose practice collection"></button>
           <div class="session">
             <div id="step"></div>
             <button class="plain" id="difficulty" data-icon="sliders">Adaptive</button>
@@ -90,6 +92,20 @@
               </label>
             </div>
           </article>
+          <div id="video" hidden></div>
+          <div id="choir" hidden>
+            <span>Four-part chorale</span>
+            <label
+              >Listen to
+              <select id="voice">
+                <option value="all">All voices</option>
+                <option value="0">Soprano</option>
+                <option value="1">Alto</option>
+                <option value="2">Tenor</option>
+                <option value="3">Bass</option>
+              </select></label
+            >
+          </div>
           <p id="audioError" role="alert" hidden></p>
           <div class="question">
             <h2 id="question"></h2>
@@ -121,7 +137,9 @@
         <div id="summary" hidden></div>
       </section>
       <section id="repertoire" hidden></section>
+      <section id="songs" hidden></section>
       <section id="progress" hidden></section>
+      <p role="status" id="pending" hidden>Loading the song index…</p>
       <div role="alert" id="error" hidden></div>
       <noscript>Enable JavaScript to play the piano excerpts and check your answers.</noscript>
     </main>

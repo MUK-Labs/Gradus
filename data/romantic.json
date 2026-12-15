@@ -1,0 +1,676 @@
+{
+  "format": "stufen/1",
+  "pieces": [
+    {
+      "id": "rom-strauss-dur-moll",
+      "composer": "Richard Strauss",
+      "title": "Also sprach Zarathustra",
+      "work": "Op. 30 · Sunrise",
+      "key": "C major",
+      "period": "Romantic",
+      "level": 2,
+      "bpm": 60,
+      "events": [
+        {
+          "roman": "I(no3)",
+          "beats": 6
+        },
+        {
+          "roman": "I",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 4
+        }
+      ],
+      "targets": [
+        1,
+        2
+      ],
+      "explanation": "The open fifth leaves the mode unsettled. E establishes C major, then drops to E♭ while C and G stay in place.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 19.1.2",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html#ModeMixtureSection-6"
+      },
+      "recording": {
+        "youtube": "IFPwm0e_K98",
+        "start": 16,
+        "end": 36,
+        "by": "IlaryRhineKlange"
+      }
+    },
+    {
+      "id": "rom-strauss-mollsubdominante",
+      "composer": "Richard Strauss",
+      "title": "Also sprach Zarathustra",
+      "work": "Op. 30 · Continuation",
+      "key": "C major",
+      "period": "Romantic",
+      "level": 2,
+      "bpm": 60,
+      "events": [
+        {
+          "roman": "IV",
+          "beats": 4
+        },
+        {
+          "roman": "iiø6/5",
+          "beats": 2
+        },
+        {
+          "roman": "I6/4",
+          "beats": 4
+        }
+      ],
+      "targets": [
+        1
+      ],
+      "explanation": "The bass remains on F as A sinks to A♭. D–F–A♭–C is borrowed from C minor. The excerpt stops on C over G.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 19.1.3",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html#ModeMixtureSection-8"
+      },
+      "recording": {
+        "youtube": "IFPwm0e_K98",
+        "start": 69,
+        "end": 79,
+        "by": "IlaryRhineKlange"
+      }
+    },
+    {
+      "id": "rom-tschaikowsky-blumenwalzer",
+      "composer": "Pyotr Ilyich Tchaikovsky",
+      "title": "Waltz of the Flowers",
+      "work": "The Nutcracker · Op. 71",
+      "key": "D major",
+      "period": "Romantic",
+      "level": 2,
+      "bpm": 96,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3
+        },
+        {
+          "roman": "vii°7",
+          "beats": 3,
+          "pedal": true
+        },
+        {
+          "roman": "I",
+          "beats": 6
+        },
+        {
+          "roman": "vii°7",
+          "beats": 3,
+          "pedal": true
+        },
+        {
+          "roman": "I",
+          "beats": 3
+        }
+      ],
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "B♭ gives the leading-tone seventh its diminished quality. D stays underneath as a pedal, outside the upper chord.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 19.1.11",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html#ModeMixtureSection-24"
+      },
+      "recording": {
+        "youtube": "Kw0wLLVEMaA",
+        "start": 63,
+        "end": 72,
+        "by": "London Symphony Orchestra"
+      }
+    },
+    {
+      "id": "rom-brahms-sinfonie3",
+      "composer": "Johannes Brahms",
+      "title": "Symphony No. 3",
+      "work": "Op. 90 · III · Local key",
+      "key": "C major",
+      "period": "Romantic",
+      "level": 2,
+      "bpm": 72,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3
+        },
+        {
+          "roman": "vii°7",
+          "beats": 3,
+          "pedal": true
+        },
+        {
+          "roman": "I",
+          "beats": 3
+        },
+        {
+          "roman": "vii°7",
+          "beats": 3,
+          "pedal": true
+        },
+        {
+          "roman": "I",
+          "beats": 2
+        },
+        {
+          "roman": "I6",
+          "beats": 1
+        },
+        {
+          "roman": "IV",
+          "beats": 2
+        },
+        {
+          "roman": "vii°",
+          "beats": 1
+        }
+      ],
+      "targets": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "explanation": "Listen for A♭ in the diminished sevenths above the pedal C. The last diminished triad has no seventh.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 19.1.9",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html#ModeMixtureSection-20"
+      },
+      "recording": {
+        "youtube": "t9ndxDhgZBM",
+        "start": 58,
+        "end": 73,
+        "by": "Berliner Philharmoniker"
+      }
+    },
+    {
+      "id": "rom-wagner-tarnhelm",
+      "composer": "Richard Wagner",
+      "title": "Das Rheingold",
+      "work": "Tarnhelm motif",
+      "key": "G# minor",
+      "period": "Romantic",
+      "level": 2,
+      "bpm": 52,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "vi",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "vi",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "vi",
+          "beats": 2
+        },
+        {
+          "roman": "III(no3)",
+          "beats": 4
+        }
+      ],
+      "targets": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "explanation": "G♯ minor and E minor share B. That common tone connects two minor chords a major third apart. The final B–F♯ leaves its third open.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 22.7.8",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModulationsWithoutPivotChords.html#ChromaticMediants-7"
+      },
+      "recording": {
+        "youtube": "uIMQBK5Bwz8",
+        "start": 119,
+        "end": 138,
+        "by": "Deryck Cooke"
+      }
+    },
+    {
+      "id": "rom-schubert-wegweiser",
+      "composer": "Franz Schubert",
+      "title": "Der Wegweiser",
+      "work": "Winterreise · D. 911 No. 20",
+      "key": "G minor",
+      "period": "Romantic",
+      "level": 3,
+      "bpm": 60,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 4
+        },
+        {
+          "roman": "vii°4/2",
+          "beats": 2
+        },
+        {
+          "roman": "Fr+6",
+          "beats": 2
+        },
+        {
+          "roman": "V",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 4
+        }
+      ],
+      "targets": [
+        1,
+        2,
+        3
+      ],
+      "explanation": "The bass holds E♭ while F♯–A–C gives way to G–A–C♯. The augmented sixth E♭–C♯ expands to D in two octaves.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 21.5.3",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ExamplesWithAugmentedSixthChords.html#ExamplesWithAugmentedSixthChords-3-3"
+      },
+      "recording": {
+        "youtube": "xti0xkrIZjQ",
+        "start": 0,
+        "end": 14,
+        "by": "Leif Ove Andsnes"
+      }
+    },
+    {
+      "id": "rom-schumann-sommermorgen",
+      "composer": "Robert Schumann",
+      "title": "Am leuchtenden Sommermorgen",
+      "work": "Dichterliebe · Op. 48",
+      "key": "Bb major",
+      "period": "Romantic",
+      "level": 3,
+      "bpm": 60,
+      "events": [
+        {
+          "roman": "EnGer+6",
+          "beats": 4
+        },
+        {
+          "roman": "I6/4",
+          "beats": 3
+        },
+        {
+          "roman": "V7",
+          "beats": 2
+        },
+        {
+          "roman": "I",
+          "beats": 4
+        }
+      ],
+      "targets": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "G♭ and E move outward to F. C♯ rises to D as the cadential six-four arrives above that F.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 21.5.9",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ExamplesWithAugmentedSixthChords.html#ExamplesWithAugmentedSixthChords-5-3"
+      },
+      "recording": {
+        "youtube": "PMFUeLdhhuM",
+        "start": 0,
+        "end": 13,
+        "by": "Dietrich Fischer-Dieskau"
+      }
+    },
+    {
+      "id": "rom-schumann-wanderer",
+      "composer": "Robert Schumann",
+      "title": "Kleiner Morgenwanderer",
+      "work": "Op. 68 No. 17",
+      "key": "A major",
+      "period": "Romantic",
+      "level": 3,
+      "bpm": 106,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1
+        },
+        {
+          "roman": "V6",
+          "beats": 1
+        },
+        {
+          "roman": "IV6",
+          "beats": 1
+        },
+        {
+          "roman": "I6/4",
+          "beats": 1
+        },
+        {
+          "roman": "V7",
+          "beats": 1
+        },
+        {
+          "roman": "I",
+          "beats": 2
+        },
+        {
+          "roman": "IV",
+          "beats": 1
+        },
+        {
+          "roman": "I",
+          "beats": 1
+        },
+        {
+          "roman": "I6",
+          "beats": 1,
+          "key": "E major"
+        },
+        {
+          "roman": "IV",
+          "beats": 1,
+          "key": "E major"
+        },
+        {
+          "roman": "I6/4",
+          "beats": 1,
+          "key": "E major"
+        },
+        {
+          "roman": "V7",
+          "beats": 1,
+          "key": "E major"
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "key": "E major"
+        }
+      ],
+      "targets": [
+        2,
+        4,
+        8,
+        11
+      ],
+      "explanation": "E over G♯ is both V⁶ in A and I⁶ in E. D♯ in B7 helps establish the new key.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 22.2.7",
+        "url": "https://musictheory.pugetsound.edu/mt21c/TonicizationVersusModulation.html#TonicizationVersusModulation-19"
+      },
+      "recording": {
+        "youtube": "Qy8NLd7d6VE",
+        "start": 0,
+        "end": 9,
+        "by": "Florian Uhlig"
+      }
+    },
+    {
+      "id": "rom-schubert-kriegers-ahnung",
+      "composer": "Franz Schubert",
+      "title": "Kriegers Ahnung",
+      "work": "Schwanengesang · D. 957 No. 2",
+      "key": "C minor",
+      "period": "Romantic",
+      "level": 3,
+      "bpm": 54,
+      "events": [
+        {
+          "roman": "i6/4",
+          "beats": 3
+        },
+        {
+          "roman": "V",
+          "beats": 3
+        },
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "V",
+          "beats": 5
+        },
+        {
+          "roman": "I",
+          "beats": 4,
+          "key": "Ab major"
+        }
+      ],
+      "targets": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "explanation": "The C minor phrase pauses on G major. A♭ major begins the next phrase directly, with no shared pivot chord.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 22.7.2",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModulationsWithoutPivotChords.html#DirectModulation-5"
+      },
+      "recording": {
+        "youtube": "mLTyrvgKDUo",
+        "start": 108,
+        "end": 130,
+        "by": "James Gilchrist"
+      }
+    },
+    {
+      "id": "rom-schubert-liebesbotschaft",
+      "composer": "Franz Schubert",
+      "title": "Liebesbotschaft",
+      "work": "Schwanengesang · D. 957 No. 1",
+      "key": "E minor",
+      "period": "Romantic",
+      "level": 3,
+      "bpm": 80,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "vii°7",
+          "beats": 2,
+          "pedal": true
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "vii°7",
+          "beats": 2,
+          "pedal": true
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "key": "C major"
+        },
+        {
+          "roman": "V7",
+          "beats": 2,
+          "key": "C major",
+          "pedal": true
+        },
+        {
+          "roman": "I",
+          "beats": 2,
+          "key": "C major"
+        }
+      ],
+      "targets": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "explanation": "The first diminished sevenths sound over E. The pedal shifts to C, which continues under the new dominant seventh.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 22.7.1",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModulationsWithoutPivotChords.html#DirectModulation-3"
+      },
+      "recording": {
+        "youtube": "uTWQRjGkprQ",
+        "start": 33,
+        "end": 45,
+        "by": "James Gilchrist"
+      }
+    },
+    {
+      "id": "rom-beethoven-op110",
+      "composer": "Ludwig van Beethoven",
+      "title": "Piano Sonata No. 31",
+      "work": "Op. 110 · I · Local key",
+      "key": "Db major",
+      "period": "Romantic",
+      "level": 3,
+      "bpm": 54,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3
+        },
+        {
+          "roman": "V4/3",
+          "beats": 2
+        },
+        {
+          "roman": "V4/2",
+          "beats": 2
+        },
+        {
+          "roman": "I6",
+          "beats": 3
+        },
+        {
+          "roman": "vi6",
+          "beats": 3,
+          "key": "E major"
+        },
+        {
+          "roman": "V6",
+          "beats": 2,
+          "key": "E major"
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "key": "E major"
+        },
+        {
+          "roman": "I",
+          "beats": 3,
+          "key": "E major"
+        }
+      ],
+      "targets": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "explanation": "D♭ minor over F♭ can be respelled as C♯ minor over E. Heard as vi⁶, it opens a path into E major.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 22.6.2",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModulationsWithChromaticPivotChords.html#ModulationsWithChromaticPivotChords-4-4"
+      },
+      "recording": {
+        "youtube": "H3S8slvoHoU",
+        "start": 204,
+        "end": 227,
+        "by": "Ashish Xiangyi Kumar"
+      }
+    },
+    {
+      "id": "rom-schubert-fruehlingssehnsucht",
+      "composer": "Franz Schubert",
+      "title": "Frühlingssehnsucht",
+      "work": "Schwanengesang · D. 957 No. 3",
+      "key": "D minor",
+      "period": "Romantic",
+      "level": 3,
+      "bpm": 96,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "ii°6",
+          "beats": 1
+        },
+        {
+          "roman": "i6/4",
+          "beats": 1
+        },
+        {
+          "roman": "V",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2,
+          "key": "Ab minor"
+        },
+        {
+          "roman": "i",
+          "beats": 2,
+          "key": "Ab minor"
+        },
+        {
+          "roman": "V",
+          "beats": 1,
+          "key": "Ab minor"
+        }
+      ],
+      "targets": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "explanation": "E♭7 over G acts first as a Neapolitan seventh in D minor, then as V⁶₅ in A♭ minor. The excerpt finishes on the new dominant.",
+      "source": {
+        "name": "Robert Hutchinson · Music Theory for the 21st-Century Classroom, fig. 22.6.3",
+        "url": "https://musictheory.pugetsound.edu/mt21c/ModulationsWithChromaticPivotChords.html#ModulationsWithChromaticPivotChords-5-3"
+      },
+      "recording": {
+        "youtube": "IvjZiYVZUIY",
+        "start": 35,
+        "end": 43,
+        "by": "Ablacsia"
+      }
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+import { sheetSummary, sheetEntry, title, sourceURL } from './sheetsage.mjs'
+import { icon } from './icons.mjs'
+
+const $ = (id) => document.getElementById(id)
+const clean = (s) =>
+  String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+const normalize = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f'’]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+const keyLabel = (k) => k.replace('b', '♭').replace('#', '♯')
+export const materialize = (p) => (p.chords ? p : sheetEntry(p.row))
+
+export function indexSongs(expansion, rows, links) {
+  const songs = new Map()
+  const available = []
+  function add(artist, song, p, url = sourceURL(artist, song)) {
+    if (!songs.has(url)) songs.set(url, { artist: title(artist), song: title(song), url, passages: [] })
+    if (!p) return
+    const entry = songs.get(url)
+    if (!entry.passages.length) {
+      entry.song = p.title
+      entry.artist = p.composer
+    }
+    entry.passages.push(p)
+    available.push(p)
+  }
+  for (const p of expansion) {
+    const [artist, song] = p.source.urls.song.split('/').slice(-2)
+    add(artist, song, p)
+  }
+  for (const row of rows) add(row[1], row[2], sheetSummary(row), row[8]?.song)
+  for (const [, artist, song, , url] of links) add(artist, song, null, url)
+  const entries = [...songs.values()]
+  for (const e of entries) {
+    e.terms = normalize(
+      [e.artist, e.song, e.url.split('/').slice(-2).join(' '), ...e.passages.map((p) => p.work)].join(' '),
+    )
+    e.terms += ' ' + e.terms.replace(/([aou])e/g, '$1')
+  }
+  return { available, entries }
+}
+export function searchSongs(entries, query) {
+  const phrase = normalize(query).replace(/^the /, '')
+  const tokens = phrase.split(' ')
+  const rank = (e) => {
+    const song = normalize(e.song).replace(/^the /, '')
+    const artist = normalize(e.artist).replace(/^the /, '')
+    const relevance =
+      song === phrase
+        ? 30
+        : song.startsWith(phrase)
+          ? 25
+          : artist === phrase
+            ? 20
+            : artist.endsWith(' ' + phrase)
+              ? 15
+              : song.includes(phrase)
+                ? 10
+                : 0
+    return (e.passages.length ? 100 : 0) + relevance + (e.passages.length && !e.passages[0].row ? 1 : 0)
+  }
+  return entries
+    .filter((e) => tokens.every((t) => e.terms.includes(t) || e.terms.includes(t.replace(/([aou])e/g, '$1'))))
+    .map((e) => [e, rank(e)])
+    .sort(([a, x], [b, y]) => y - x || a.song.localeCompare(b.song))
+    .map(([e]) => e)
+}
+
+export function songView(index, generate, initial) {
+  const root = $('songs')
+  root.innerHTML = `<div class="songHero"><div class="eyebrow">Sheet Sage · HookTheory</div><h1>Find a song</h1>
+   <p>Search ${index.entries.length.toLocaleString(
+     'en-US',
+   )} titles and turn a passage into a piano puzzle.</p>
+   <div class="query">${icon(
+     'search',
+     21,
+   )}<input type="search" id="songQuery" placeholder="Song title, artist or composer" aria-label="Search HookTheory songs" autocomplete="off"></div>
+   <div class="examples">${['Four Seasons', 'Mozart', 'Beatles', 'Coldplay', 'Chopin']
+     .map((term) => '<button>' + term + '</button>')
+     .join('')}</div>
+   </div><div class="pageHead"><h2 id="songHeading"></h2><button class="plain" id="shuffleSong">${icon(
+     'music',
+     16,
+   )} Surprise me</button></div>
+   <div id="songRows"></div><button id="moreSongs" class="plain">Show more</button>
+   <p class="small">This searchable snapshot contains ${index.available.length.toLocaleString(
+     'en-US',
+   )} piano passages. For songs without a compatible chord passage, open the original TheoryTab.
+   <a target="_blank" rel="noopener" href="https://github.com/chrisdonahue/sheetsage#hooktheory-dataset">Sheet Sage · Donahue, Thickstun &amp; Liang</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></p>`
+  const input = $('songQuery')
+  input.value = initial
+  let results, shown
+  function more() {
+    const subset = results.slice(shown, shown + 20)
+    for (const e of subset) {
+      const div = document.createElement('div')
+      div.className = 'songRow row'
+      div.innerHTML = `<div class="trackTitle"><b>${clean(e.song)}</b><small>${clean(e.artist)}</small></div>`
+      if (e.passages.length) {
+        const select = document.createElement('select')
+        select.setAttribute('aria-label', 'Passage from ' + e.song)
+        e.passages.forEach((p, i) => {
+          const count = p.events?.length || p.row[7].length
+          const key = keyLabel(p.key)
+          select.add(
+            new Option(
+              (e.passages.length > 1 ? '#' + (i + 1) + ' · ' : '') + key + ' · ' + count + ' chords',
+              i,
+            ),
+          )
+        })
+        select.disabled = e.passages.length === 1
+        const button = document.createElement('button')
+        button.className = 'primary'
+        button.innerHTML = 'Generate puzzle ' + icon('arrow', 16)
+        button.onclick = () => generate(e.passages, Number(select.value))
+        div.append(select, button)
+      } else {
+        const link = document.createElement('a')
+        link.href = e.url
+        link.target = '_blank'
+        link.rel = 'noopener'
+        link.innerHTML = 'View TheoryTab ' + icon('external', 16)
+        div.append(link)
+      }
+      $('songRows').append(div)
+    }
+    shown += subset.length
+    $('moreSongs').hidden = shown >= results.length
+  }
+  function search() {
+    const text = input.value.trim()
+    results = text ? searchSongs(index.entries, text) : index.entries.slice(0, 20)
+    shown = 0
+    $('songHeading').textContent = text
+      ? results.length.toLocaleString('en-US') + ' ' + (results.length === 1 ? 'song' : 'songs')
+      : 'Classical picks'
+    $('songRows').textContent = results.length
+      ? ''
+      : 'No match. Try a shorter title or an artist’s last name.'
+    more()
+    if (location.hash.startsWith('#songs'))
+      history.replaceState(null, '', '#songs' + (text ? '?q=' + encodeURIComponent(text) : ''))
+  }
+  input.oninput = search
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter' && results[0]?.passages.length) $('songRows').querySelector('button').click()
+  }
+  $('moreSongs').onclick = more
+  $('shuffleSong').onclick = () => {
+    const playable = results.filter((s) => s.passages.length)
+    const picks = input.value && playable.length ? playable : index.entries.filter((e) => e.passages.length)
+    const { passages } = picks[Math.floor(Math.random() * picks.length)]
+    generate(passages, Math.floor(Math.random() * passages.length))
+  }
+  for (const b of root.querySelectorAll('.examples button'))
+    b.onclick = () => {
+      input.value = b.textContent
+      search()
+    }
+  search()
+}

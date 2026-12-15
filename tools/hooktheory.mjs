@@ -106,6 +106,32 @@ export function convert(record) {
   })
 }
 
+// Keep existing IDs and opening selections stable. For other entries, try
+// later runs within a single local key. Never jump over a rest or modulation.
+export function findWindow(record) {
+  const opening = convert(record)
+  if (opening) return opening
+  const { annotations: a } = record
+  if (!a?.harmony?.length || !a.keys?.length) return
+  const runs = []
+  for (let i = 0; i < a.keys.length; i++) {
+    const key = a.keys[i]
+    if (!scales[key.scale_degree_intervals.join(',')]) continue
+    const end = a.keys[i + 1]?.beat ?? Infinity
+    const chords = a.harmony.filter((c) => c.onset >= key.beat && c.offset <= end)
+    for (let start = 0; start + 4 <= chords.length; start++) {
+      const window = convert({
+        ...record,
+        annotations: { keys: [{ ...key, beat: 0 }], harmony: chords.slice(start, start + 8) },
+      })
+      if (!window) continue
+      if (window.events.length === 8) return window
+      runs.push(window)
+    }
+  }
+  return runs.sort((a, b) => b.events.length - a.events.length)[0]
+}
+
 // Walk the top-level object in chunks. The complete file expands to ~309 MB.
 // Quoted braces, escape sequences and records spanning chunks are significant.
 export async function* records(stream) {
@@ -155,7 +181,7 @@ async function main() {
     for await (const record of records(stream)) {
       scanned++
       if (id && record.hooktheory?.id !== id) continue
-      const piece = convert(record)
+      const piece = findWindow(record)
       if (piece) pieces.push(piece)
       if (id || pieces.length === +limit) break
     }

@@ -1,0 +1,1256 @@
+{
+  "format": "stufen/1",
+  "pieces": [
+    {
+      "id": "ht-nJmBAprpoAV",
+      "composer": "Antonio Vivaldi",
+      "title": "Stabat Mater",
+      "period": "HookTheory",
+      "key": "F minor",
+      "bpm": 57,
+      "work": "RV 621 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "iiø4/2",
+          "beats": 1
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "i6",
+          "beats": 1
+        },
+        {
+          "roman": "iiø6/5",
+          "beats": 1
+        },
+        {
+          "roman": "V",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 1
+        }
+      ],
+      "explanation": "Listen for the bass line in F minor. The roots of these chords are F – G – C – F – F – G – C – F.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "nJmBAprpoAV",
+        "annotators": [
+          "orangekidie"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/a/antonio-vivaldi",
+          "song": "https://www.hooktheory.com/theorytab/view/antonio-vivaldi/stabat-mater-rv-621",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=nJmBAprpoAV"
+        },
+        "startBeat": 0,
+        "endBeat": 13,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-RzojEvZMxDe",
+      "composer": "Johann Sebastian Bach",
+      "title": "Prelude in C Minor",
+      "period": "HookTheory",
+      "key": "C minor",
+      "bpm": 131,
+      "work": "BWV 847 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 4
+        },
+        {
+          "roman": "iv6/4",
+          "beats": 4
+        },
+        {
+          "roman": "iiø4/2",
+          "beats": 4
+        },
+        {
+          "roman": "i",
+          "beats": 4
+        },
+        {
+          "roman": "VI6",
+          "beats": 4
+        }
+      ],
+      "explanation": "Listen for the bass line in C minor. The roots of these chords are C – F – D – C – A♭.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "RzojEvZMxDe",
+        "annotators": [
+          "HertzDevil",
+          "MKSTAR26",
+          "atp90210"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/j/johann-sebastian-bach",
+          "song": "https://www.hooktheory.com/theorytab/view/johann-sebastian-bach/bwv-847---prelude-no-2-in-c-minor",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=RzojEvZMxDe"
+        },
+        "startBeat": 0,
+        "endBeat": 20,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-ZwxKJXnVged",
+      "composer": "Johann Sebastian Bach",
+      "title": "The Art of Fugue",
+      "period": "HookTheory",
+      "key": "D minor",
+      "bpm": 104,
+      "work": "BWV 1080 · Contrapunctus I · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 8
+        },
+        {
+          "roman": "V6",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 1
+        },
+        {
+          "roman": "V6/4",
+          "beats": 1
+        },
+        {
+          "roman": "i6",
+          "beats": 4
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "i6",
+          "beats": 2
+        },
+        {
+          "roman": "v",
+          "beats": 4
+        }
+      ],
+      "explanation": "Listen for the bass line in D minor. The roots of these chords are D – A – D – A – D – D – D – A.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "ZwxKJXnVged",
+        "annotators": [
+          "HertzDevil"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/j/johann-sebastian-bach",
+          "song": "https://www.hooktheory.com/theorytab/view/johann-sebastian-bach/bwv-1080-art-of-the-fugue---contrapunctus-i",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=ZwxKJXnVged"
+        },
+        "startBeat": 0,
+        "endBeat": 24,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-nvgyA_WXgkA",
+      "composer": "Johann Sebastian Bach",
+      "title": "Jesus bleibet meine Freude",
+      "period": "HookTheory",
+      "key": "G major",
+      "bpm": 197,
+      "work": "BWV 147 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 3
+        },
+        {
+          "roman": "I",
+          "beats": 3
+        },
+        {
+          "roman": "IV6",
+          "beats": 3
+        },
+        {
+          "roman": "I6",
+          "beats": 3
+        },
+        {
+          "roman": "vi",
+          "beats": 3
+        },
+        {
+          "roman": "vi",
+          "beats": 3
+        },
+        {
+          "roman": "ii",
+          "beats": 3
+        },
+        {
+          "roman": "I6",
+          "beats": 3
+        }
+      ],
+      "explanation": "Listen for the bass line in G major. The roots of these chords are G – G – C – G – E – E – A – G.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "nvgyA_WXgkA",
+        "annotators": [
+          "HertzDevil",
+          "Cleaning_Levi",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/j/johann-sebastian-bach",
+          "song": "https://www.hooktheory.com/theorytab/view/johann-sebastian-bach/jesus-bleibet-meine-freude",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=nvgyA_WXgkA"
+        },
+        "startBeat": 0,
+        "endBeat": 24,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-yvmrqLGvoOW",
+      "composer": "Antonio Vivaldi",
+      "title": "The Four Seasons · Winter",
+      "period": "HookTheory",
+      "key": "F minor",
+      "bpm": 168,
+      "work": "RV 297 · I · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 4
+        },
+        {
+          "roman": "iv7",
+          "beats": 4
+        },
+        {
+          "roman": "VII7",
+          "beats": 4
+        },
+        {
+          "roman": "IIImaj7",
+          "beats": 4
+        },
+        {
+          "roman": "VImaj7",
+          "beats": 4
+        },
+        {
+          "roman": "iiø7",
+          "beats": 4
+        },
+        {
+          "roman": "V7",
+          "beats": 4
+        }
+      ],
+      "explanation": "Listen for the bass line in F minor. The roots of these chords are F – B♭ – E♭ – A♭ – D♭ – G – C.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "yvmrqLGvoOW",
+        "annotators": [
+          "lan",
+          "Dreadstump",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/a/antonio-vivaldi",
+          "song": "https://www.hooktheory.com/theorytab/view/antonio-vivaldi/the-four-seasons-concerto-no-4-winter---i",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=yvmrqLGvoOW"
+        },
+        "startBeat": 0,
+        "endBeat": 28,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      },
+      "model": "Quintfallsequenz"
+    },
+    {
+      "id": "ht-ZbgOYXPbonY",
+      "composer": "Johann Pachelbel",
+      "title": "Canon in D",
+      "period": "HookTheory",
+      "key": "D major",
+      "bpm": 137,
+      "work": "Ground bass variant · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 4
+        },
+        {
+          "roman": "V",
+          "beats": 4
+        },
+        {
+          "roman": "vi",
+          "beats": 4
+        },
+        {
+          "roman": "iii",
+          "beats": 4
+        },
+        {
+          "roman": "IV",
+          "beats": 4
+        },
+        {
+          "roman": "I",
+          "beats": 4
+        },
+        {
+          "roman": "ii6/5",
+          "beats": 4
+        },
+        {
+          "roman": "V",
+          "beats": 4
+        }
+      ],
+      "explanation": "Listen for the bass line in D major. The roots of these chords are D – A – B – F♯ – G – D – E – A.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "ZbgOYXPbonY",
+        "annotators": [
+          "tranceffect",
+          "WaywardChronicler",
+          "daemonk",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/j/johann-pachelbel",
+          "song": "https://www.hooktheory.com/theorytab/view/johann-pachelbel/canon-in-d-major",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=ZbgOYXPbonY"
+        },
+        "startBeat": 0,
+        "endBeat": 32,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      },
+      "model": "Romanesca"
+    },
+    {
+      "id": "ht-d_gwdYBVxGV",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Lacrimosa",
+      "period": "HookTheory",
+      "key": "D minor",
+      "bpm": 129,
+      "work": "Requiem · K. 626 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "i6",
+          "beats": 3
+        },
+        {
+          "roman": "V6/4",
+          "beats": 3
+        },
+        {
+          "roman": "V4/2",
+          "beats": 3
+        },
+        {
+          "roman": "i6",
+          "beats": 3
+        },
+        {
+          "roman": "ii°",
+          "beats": 3
+        },
+        {
+          "roman": "i6/4",
+          "beats": 3
+        },
+        {
+          "roman": "V7",
+          "beats": 3
+        }
+      ],
+      "explanation": "Listen for the bass line in D minor. The roots of these chords are D – D – A – A – D – E – D – A.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "d_gwdYBVxGV",
+        "annotators": [
+          "rxan90",
+          "atp90210",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/w/wolfgang-amadeus-mozart",
+          "song": "https://www.hooktheory.com/theorytab/view/wolfgang-amadeus-mozart/lacrimosa-from-requiem",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=d_gwdYBVxGV"
+        },
+        "startBeat": 0,
+        "endBeat": 24,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-nvgyQAz-gkA",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "String Quartet No. 14",
+      "period": "HookTheory",
+      "key": "G major",
+      "bpm": 141,
+      "work": "K. 387 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 1
+        },
+        {
+          "roman": "I6",
+          "beats": 1
+        },
+        {
+          "roman": "ii",
+          "beats": 1.5
+        },
+        {
+          "roman": "vi6",
+          "beats": 0.5
+        },
+        {
+          "roman": "V6",
+          "beats": 1
+        },
+        {
+          "roman": "vi6/4",
+          "beats": 1
+        },
+        {
+          "roman": "I6",
+          "beats": 1
+        },
+        {
+          "roman": "V6/5",
+          "beats": 1
+        }
+      ],
+      "explanation": "Listen for the bass line in G major. The roots of these chords are G – G – A – E – D – E – G – D.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "nvgyQAz-gkA",
+        "annotators": [
+          "HertzDevil",
+          "yis1924",
+          "Aitorg88",
+          "19hamburgerp",
+          "Dannyboy",
+          "19leemi"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/w/wolfgang-amadeus-mozart",
+          "song": "https://www.hooktheory.com/theorytab/view/wolfgang-amadeus-mozart/k387-string-quartet-no14-in-g-major",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=nvgyQAz-gkA"
+        },
+        "startBeat": 4,
+        "endBeat": 12,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-dPoDJWzRgnM",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Der Hölle Rache",
+      "period": "HookTheory",
+      "key": "F major",
+      "bpm": 90,
+      "work": "Die Zauberflöte · K. 620 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "I",
+          "beats": 4
+        },
+        {
+          "roman": "V6",
+          "beats": 4
+        },
+        {
+          "roman": "vi",
+          "beats": 4
+        },
+        {
+          "roman": "iii6",
+          "beats": 4
+        },
+        {
+          "roman": "IV",
+          "beats": 4
+        },
+        {
+          "roman": "I6",
+          "beats": 2
+        },
+        {
+          "roman": "V6",
+          "beats": 2
+        },
+        {
+          "roman": "I",
+          "beats": 1
+        }
+      ],
+      "explanation": "Listen for the bass line in F major. The roots of these chords are F – C – D – A – B♭ – F – C – F.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "dPoDJWzRgnM",
+        "annotators": [
+          "Quintonbarnes",
+          "MisterFraxim",
+          "WaywardChronicler",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/w/wolfgang-amadeus-mozart",
+          "song": "https://www.hooktheory.com/theorytab/view/wolfgang-amadeus-mozart/der-holle-rache-kocht-in-meinem-herzen",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=dPoDJWzRgnM"
+        },
+        "startBeat": 0,
+        "endBeat": 25,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      },
+      "model": "Romanesca"
+    },
+    {
+      "id": "ht-JNgqRRXexrz",
+      "composer": "Wolfgang Amadeus Mozart",
+      "title": "Piano Concerto No. 23",
+      "period": "HookTheory",
+      "key": "F# minor",
+      "bpm": 94,
+      "work": "K. 488 · II · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "V4/3",
+          "beats": 3
+        },
+        {
+          "roman": "i6",
+          "beats": 3
+        },
+        {
+          "roman": "i6",
+          "beats": 3
+        },
+        {
+          "roman": "iv",
+          "beats": 3
+        },
+        {
+          "roman": "iiø6/5",
+          "beats": 3
+        },
+        {
+          "roman": "V7",
+          "beats": 3
+        }
+      ],
+      "explanation": "Listen for the bass line in F# minor. The roots of these chords are F♯ – F♯ – C♯ – F♯ – F♯ – B – G♯ – C♯.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "JNgqRRXexrz",
+        "annotators": [
+          "Vaz123",
+          "eez"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/w/wolfgang-amadeus-mozart",
+          "song": "https://www.hooktheory.com/theorytab/view/wolfgang-amadeus-mozart/piano-concerto-no-23-in-a-major---ii-adagio",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=JNgqRRXexrz"
+        },
+        "startBeat": 0,
+        "endBeat": 24,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-nLgaewwBgYp",
+      "composer": "Ludwig van Beethoven",
+      "title": "Sonata Tempest",
+      "period": "HookTheory",
+      "key": "D minor",
+      "bpm": 208,
+      "work": "Op. 31 No. 2 · III · TheoryTab",
+      "level": 1,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 9
+        },
+        {
+          "roman": "V",
+          "beats": 12
+        },
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "iv",
+          "beats": 3
+        }
+      ],
+      "explanation": "Listen for the bass line in D minor. The roots of these chords are D – A – D – G.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "nLgaewwBgYp",
+        "annotators": [
+          "HertzDevil"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/l/ludwig-van-beethoven",
+          "song": "https://www.hooktheory.com/theorytab/view/ludwig-van-beethoven/piano-sonata-no-17-tempest---3rd-movement",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=nLgaewwBgYp"
+        },
+        "startBeat": 3,
+        "endBeat": 30,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-bWgMeNGJglX",
+      "composer": "Ludwig van Beethoven",
+      "title": "Moonlight Sonata",
+      "period": "HookTheory",
+      "key": "C# minor",
+      "bpm": 149,
+      "work": "Op. 27 No. 2 · III · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "V",
+          "beats": 4
+        },
+        {
+          "roman": "iv6",
+          "beats": 2
+        },
+        {
+          "roman": "III6",
+          "beats": 2
+        },
+        {
+          "roman": "ii°6",
+          "beats": 2
+        },
+        {
+          "roman": "i6",
+          "beats": 2
+        },
+        {
+          "roman": "V4/3",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "V",
+          "beats": 4
+        }
+      ],
+      "explanation": "Listen for the bass line in C# minor. The roots of these chords are G♯ – F♯ – E – D♯ – C♯ – G♯ – C♯ – G♯.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "bWgMeNGJglX",
+        "annotators": [
+          "HertzDevil",
+          "ALacKOfLife",
+          "HenryWang",
+          "akash_02",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/l/ludwig-van-beethoven",
+          "song": "https://www.hooktheory.com/theorytab/view/ludwig-van-beethoven/piano-sonata-no-14-moonlight-3rd-movement",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=bWgMeNGJglX"
+        },
+        "startBeat": 0,
+        "endBeat": 20,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-Rzoj-yYLxDe",
+      "composer": "Ludwig van Beethoven",
+      "title": "Symphony No. 7",
+      "period": "HookTheory",
+      "key": "A minor",
+      "bpm": 67,
+      "work": "Op. 92 · II · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "V6",
+          "beats": 2
+        },
+        {
+          "roman": "V",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "III6/4",
+          "beats": 2
+        },
+        {
+          "roman": "VII",
+          "beats": 2
+        },
+        {
+          "roman": "III",
+          "beats": 2
+        }
+      ],
+      "explanation": "Listen for the bass line in A minor. The roots of these chords are A – E – E – A – A – C – G – C.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "Rzoj-yYLxDe",
+        "annotators": [
+          "LuukAntkowiak",
+          "Vaz123",
+          "MMael"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/l/ludwig-van-beethoven",
+          "song": "https://www.hooktheory.com/theorytab/view/ludwig-van-beethoven/symphony-no-7-in-a-major---ii",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=Rzoj-yYLxDe"
+        },
+        "startBeat": 0,
+        "endBeat": 16,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-yvgPY--jxYq",
+      "composer": "Franz Schubert",
+      "title": "Ave Maria",
+      "period": "HookTheory",
+      "key": "Bb major",
+      "bpm": 79,
+      "work": "D. 839 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "V",
+          "beats": 3
+        },
+        {
+          "roman": "V7",
+          "beats": 6
+        },
+        {
+          "roman": "I6/4",
+          "beats": 6
+        },
+        {
+          "roman": "V7",
+          "beats": 6
+        },
+        {
+          "roman": "vi",
+          "beats": 6
+        },
+        {
+          "roman": "V",
+          "beats": 3
+        }
+      ],
+      "explanation": "Listen for the bass line in Bb major. The roots of these chords are F – F – B♭ – F – G – F.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "yvgPY--jxYq",
+        "annotators": [
+          "mforssner",
+          "mrclay",
+          "khyoni",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/f/franz-schubert",
+          "song": "https://www.hooktheory.com/theorytab/view/franz-schubert/ave-maria",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=yvgPY--jxYq"
+        },
+        "startBeat": 3,
+        "endBeat": 33,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-KexEQZZVx_B",
+      "composer": "Robert Schumann",
+      "title": "Im wunderschönen Monat Mai",
+      "period": "HookTheory",
+      "key": "F# minor",
+      "bpm": 73,
+      "work": "Op. 48 No. 1 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "iv6",
+          "beats": 4
+        },
+        {
+          "roman": "V7",
+          "beats": 4
+        },
+        {
+          "roman": "iv6",
+          "beats": 4
+        },
+        {
+          "roman": "V7",
+          "beats": 4
+        },
+        {
+          "roman": "iv6",
+          "beats": 2.5
+        },
+        {
+          "roman": "iv",
+          "beats": 1
+        },
+        {
+          "roman": "VII7",
+          "beats": 0.5
+        },
+        {
+          "roman": "III",
+          "beats": 4
+        }
+      ],
+      "explanation": "Listen for the bass line in F# minor. The roots of these chords are B – C♯ – B – C♯ – B – B – E – A.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "KexEQZZVx_B",
+        "annotators": [
+          "lawrencedunn",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/r/robert-schumann",
+          "song": "https://www.hooktheory.com/theorytab/view/robert-schumann/im-wonderschoenen-monat-mai",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=KexEQZZVx_B"
+        },
+        "startBeat": 0,
+        "endBeat": 24,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-jDgXjePLoKl",
+      "composer": "Frédéric Chopin",
+      "title": "Waltz in C♯ Minor",
+      "period": "HookTheory",
+      "key": "C# minor",
+      "bpm": 226,
+      "work": "Op. 64 No. 2 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "V6",
+          "beats": 3
+        },
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "V7",
+          "beats": 3
+        },
+        {
+          "roman": "VI",
+          "beats": 3
+        },
+        {
+          "roman": "iv",
+          "beats": 3
+        },
+        {
+          "roman": "i6/4",
+          "beats": 3
+        },
+        {
+          "roman": "V7",
+          "beats": 3
+        },
+        {
+          "roman": "i",
+          "beats": 3
+        }
+      ],
+      "explanation": "Listen for the bass line in C# minor. The roots of these chords are G♯ – C♯ – G♯ – A – F♯ – C♯ – G♯ – C♯.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "jDgXjePLoKl",
+        "annotators": [
+          "Ruben26",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/f/frederic-chopin",
+          "song": "https://www.hooktheory.com/theorytab/view/frederic-chopin/c-sharp-minor-waltz-op-64-no-2",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=jDgXjePLoKl"
+        },
+        "startBeat": 0,
+        "endBeat": 24,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-nJmBGLa_gAV",
+      "composer": "Frédéric Chopin",
+      "title": "Nocturne in C Minor",
+      "period": "HookTheory",
+      "key": "C minor",
+      "bpm": 45,
+      "work": "Op. 48 No. 1 · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "VI6",
+          "beats": 2
+        },
+        {
+          "roman": "V6/5",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        },
+        {
+          "roman": "VI",
+          "beats": 2
+        },
+        {
+          "roman": "iiø6/5",
+          "beats": 2
+        },
+        {
+          "roman": "V7",
+          "beats": 2
+        },
+        {
+          "roman": "i",
+          "beats": 2
+        }
+      ],
+      "explanation": "Listen for the bass line in C minor. The roots of these chords are C – A♭ – G – C – A♭ – D – G – C.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "nJmBGLa_gAV",
+        "annotators": [
+          "DvD"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/f/frederic-chopin",
+          "song": "https://www.hooktheory.com/theorytab/view/frederic-chopin/nocturne-c-minor-op-48-no-1",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=nJmBGLa_gAV"
+        },
+        "startBeat": 0,
+        "endBeat": 16,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-zngRzEQBgJj",
+      "composer": "Johannes Brahms",
+      "title": "Symphony No. 3",
+      "period": "HookTheory",
+      "key": "C minor",
+      "bpm": 83,
+      "work": "Op. 90 · III · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "iv",
+          "beats": 3
+        },
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "iv",
+          "beats": 3
+        },
+        {
+          "roman": "vii°",
+          "beats": 3
+        },
+        {
+          "roman": "i",
+          "beats": 3
+        },
+        {
+          "roman": "iv6",
+          "beats": 3
+        },
+        {
+          "roman": "V",
+          "beats": 1
+        }
+      ],
+      "explanation": "Listen for the bass line in C minor. The roots of these chords are C – F – C – F – B – C – F – G.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "zngRzEQBgJj",
+        "annotators": [
+          "rxan90"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/j/johannes-brahms",
+          "song": "https://www.hooktheory.com/theorytab/view/johannes-brahms/symphony-3-movement-iii-poco-allegretto",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=zngRzEQBgJj"
+        },
+        "startBeat": 3,
+        "endBeat": 25,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-ANmpKYYqoyM",
+      "composer": "Johannes Brahms",
+      "title": "Symphony No. 4",
+      "period": "HookTheory",
+      "key": "E minor",
+      "bpm": 135,
+      "work": "Op. 98 · I · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "i",
+          "beats": 4
+        },
+        {
+          "roman": "iv6/4",
+          "beats": 4
+        },
+        {
+          "roman": "iiø4/2",
+          "beats": 4
+        },
+        {
+          "roman": "i",
+          "beats": 4
+        },
+        {
+          "roman": "VI",
+          "beats": 4
+        },
+        {
+          "roman": "III",
+          "beats": 4
+        }
+      ],
+      "explanation": "Listen for the bass line in E minor. The roots of these chords are E – A – F♯ – E – C – G.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "ANmpKYYqoyM",
+        "annotators": [
+          "lawrencedunn",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/j/johannes-brahms",
+          "song": "https://www.hooktheory.com/theorytab/view/johannes-brahms/symphony-no-4-in-e-minor---i-allegro-non-troppo",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=ANmpKYYqoyM"
+        },
+        "startBeat": 4,
+        "endBeat": 28,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    },
+    {
+      "id": "ht-zngRBbXAgJj",
+      "composer": "Erik Satie",
+      "title": "Gymnopédie No. 1",
+      "period": "HookTheory",
+      "key": "D major",
+      "bpm": 90,
+      "work": "Lent et douloureux · TheoryTab",
+      "level": 2,
+      "events": [
+        {
+          "roman": "IVmaj7",
+          "beats": 3
+        },
+        {
+          "roman": "Imaj7",
+          "beats": 3
+        },
+        {
+          "roman": "IVmaj7",
+          "beats": 3
+        },
+        {
+          "roman": "Imaj7",
+          "beats": 3
+        },
+        {
+          "roman": "IVmaj7",
+          "beats": 3
+        },
+        {
+          "roman": "Imaj7",
+          "beats": 3
+        },
+        {
+          "roman": "IVmaj7",
+          "beats": 3
+        },
+        {
+          "roman": "Imaj7",
+          "beats": 3
+        }
+      ],
+      "explanation": "Listen for the bass line in D major. The roots of these chords are G – D – G – D – G – D – G – D.",
+      "source": {
+        "name": "Sheet Sage · HookTheory · CC BY-NC-SA 3.0",
+        "url": "https://github.com/chrisdonahue/sheetsage#hooktheory-dataset",
+        "id": "zngRBbXAgJj",
+        "annotators": [
+          "Quaeria",
+          "mforssner",
+          "markitu",
+          "ethxn",
+          "Vaz123"
+        ],
+        "urls": {
+          "artist": "https://www.hooktheory.com/theorytab/artists/e/erik-satie",
+          "song": "https://www.hooktheory.com/theorytab/view/erik-satie/gymnopedie-no-1",
+          "clip": "https://hookpad.hooktheory.com/?idOfSong=zngRBbXAgJj"
+        },
+        "startBeat": 0,
+        "endBeat": 24,
+        "license": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "changes": "Selected chord window, relative analysis, average tempo and piano reduction. Titles normalized and selected patterns labelled.",
+        "attribution": "HookTheory dataset from Sheet Sage by Chris Donahue et al. See source URLs for the original analyses."
+      }
+    }
+  ]
+}
