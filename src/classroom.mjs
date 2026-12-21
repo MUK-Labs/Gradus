@@ -6,9 +6,7 @@ export function classroomEnabled(url) {
   return enabled(url, 'classroom')
 }
 
-// Use a permanent collection even when the teacher is in a filtered practice session.
-export function classroomURL(base, piece, groups, language, settings) {
-  if (groups.imported.includes(piece)) return null
+function slideURL(base, language, settings) {
   const url = new URL(base)
   url.search = new URLSearchParams({
     classroom: '1',
@@ -16,9 +14,30 @@ export function classroomURL(base, piece, groups, language, settings) {
     notation: settings.notation,
     names: settings.names ? '1' : '0',
   })
+  return url
+}
+
+// Use a permanent collection even when the teacher is in a filtered practice session.
+export function classroomURL(base, piece, groups, language, settings) {
+  if (groups.imported.includes(piece)) return null
+  const url = slideURL(base, language, settings)
   const group = ['carols', 'bach', 'classical'].find((name) => groups[name]?.includes(piece))
   if (group === 'carols') url.searchParams.set('code', 'XMAS')
   url.hash = group ? 'practice/' + group + '/' + piece.id : 'song/' + piece.id
+  return url
+}
+
+// Short collection links follow the catalogue. Explicit lists keep the teacher's order.
+export const repertoireGroups = ['classical', 'riepel', 'patterns', 'expansion', 'bach', 'satb', 'recordings', 'romantic']
+
+export function classroomSetURL(base, pieces, groups, language, settings, reveal) {
+  if (!pieces.length || pieces.some((p) => !groups.all.includes(p))) return null
+  const url = slideURL(base, language, settings)
+  if (reveal) url.searchParams.set('reveal', '1')
+  const group = ['all', ...repertoireGroups].find((name) =>
+    groups[name]?.length === pieces.length && pieces.every((piece, i) => piece === groups[name][i]),
+  )
+  url.hash = group ? 'practice/' + group : 'set/' + pieces.map((p) => p.id).join(',')
   return url
 }
 
@@ -31,6 +50,24 @@ export function classroomPiece(path, groups) {
   if (!Object.hasOwn(groups, set)) return
   const pieces = groups[set]
   return id ? pieces.find((p) => p.id === id) : pieces[0]
+}
+
+export function classroomSet(path, groups) {
+  if (path.startsWith('set/')) {
+    const byId = new Map(groups.all.map((p) => [p.id, p]))
+    const pieces = path.slice(4).split(',').map((id) => byId.get(id))
+    return pieces.every(Boolean) ? pieces : []
+  }
+  const group = /^practice\/([\w-]+)\/?$/.exec(path)?.[1]
+  if (group && Object.hasOwn(groups, group)) return groups[group]
+  const piece = classroomPiece(path, groups)
+  return piece ? [piece] : []
+}
+
+export function slideDestination(key, shift, index, length) {
+  if (length < 2) return
+  if (key === 'Enter' && shift) return Math.max(0, index - 1)
+  if (key === 'Enter' || key === 'End' || key.toLowerCase() === 'n') return Math.min(length - 1, index + 1)
 }
 
 export function classroomDisplay(params, piece, settings) {

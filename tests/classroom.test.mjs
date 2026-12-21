@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { readPack } from '../src/music.mjs'
 import {
   classroomEnabled, classroomURL, classroomPiece, classroomDisplay, classroomGrid, prepareReveal,
+  classroomSetURL, classroomSet, slideDestination,
 } from '../src/classroom.mjs'
 import { carolsEnabled } from '../src/game.mjs'
 
@@ -16,6 +17,7 @@ const groups = {
   hooktheory: [{ id: 'ht-test' }],
   imported: [{ id: 'local' }],
 }
+groups.all = [...groups.classical, ...groups.bach]
 
 test('only an explicit classroom query opens a slide', () => {
   for (const link of ['?classroom', '?classroom=1#practice', '?lang=de&classroom=true#song/ht-test'])
@@ -87,6 +89,45 @@ test('default slides are stable and unavailable links never show an unrelated pi
   assert.equal(classroomPiece('practice/bach', groups), groups.bach[0])
   for (const path of ['practice/classical/unknown', 'practice/toString', 'practice/missing', 'song/missing'])
     assert.equal(classroomPiece(path, groups), undefined)
+})
+
+test('whole collections have short links and single excerpts stay single', () => {
+  for (const name of ['all', 'classical', 'bach']) {
+    const url = classroomSetURL(base, groups[name], groups, 'en', { notation: 'roman', names: true }, false)
+    assert.equal(url.hash, '#practice/' + name)
+    assert.equal(url.searchParams.has('reveal'), false)
+    assert.equal(classroomSet(url.hash.slice(1), groups), groups[name])
+  }
+  assert.deepEqual(classroomSet('practice/classical/bwv846', groups), [groups.classical[0]])
+  assert.deepEqual(classroomSet('song/ht-test', groups), groups.hooktheory.slice(0, 1))
+  assert.deepEqual(classroomSet('practice/toString', groups), [])
+})
+
+test('a classroom set preserves selection order, settings and reveal mode across collections', () => {
+  const picked = [groups.bach[3], groups.classical[2], groups.bach[1]]
+  const settings = { notation: 'figures', names: false }
+  const from = base + '?mode=satzmodelle&code=XMAS#repertoire?pattern=Fonte'
+  const url = classroomSetURL(from, picked, groups, 'de', settings, true)
+  assert.equal(url.hash, '#set/' + picked.map((p) => p.id).join(','))
+  assert.equal(url.search, '?classroom=1&lang=de&notation=figures&names=0&reveal=1')
+  assert.deepEqual(classroomSet(url.hash.slice(1), groups), picked)
+  assert.deepEqual(classroomSet('set/bwv846,op2-3,bwv846', groups).map((p) => p.id), ['bwv846', 'op2-3', 'bwv846'])
+  for (const path of ['set/', 'set/bwv846,', 'set/unknown,bwv846', 'set/local', 'set/constructor'])
+    assert.deepEqual(classroomSet(path, groups), [])
+  assert.equal(classroomSetURL(base, [], groups, 'en', settings, true), null)
+  assert.equal(classroomSetURL(base, [...picked, ...groups.imported], groups, 'en', settings, true), null)
+})
+
+test('classroom navigation stops at both ends and leaves chord and playback keys alone', () => {
+  for (const key of ['Enter', 'End', 'n', 'N']) {
+    assert.equal(slideDestination(key, false, 1, 3), 2)
+    assert.equal(slideDestination(key, false, 2, 3), 2)
+    assert.equal(slideDestination(key, false, 0, 1), undefined)
+  }
+  assert.equal(slideDestination('Enter', true, 1, 3), 0)
+  assert.equal(slideDestination('Enter', true, 0, 3), 0)
+  for (const key of ['ArrowRight', 'ArrowLeft', ' ', 'f'])
+    assert.equal(slideDestination(key, false, 0, 3), undefined)
 })
 
 test('notation and name overrides are local to the slide and incomplete analyses fall back to Roman numerals', () => {

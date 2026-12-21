@@ -194,6 +194,17 @@ const de = {
   'Export excerpt as JSON': 'Ausschnitt als JSON exportieren',
   'Classroom view': 'Unterrichtsansicht',
   'Reveal one chord at a time': 'Akkorde einzeln aufdecken',
+  'Classroom set': 'Unterrichtsreihe',
+  'Use the filtered list or clear it and select excerpts in the order you want. Press Enter for the next excerpt and Shift+Enter to go back.':
+    'Übernimm die gefilterte Liste oder hebe die Auswahl auf und wähle die Ausschnitte in der gewünschten Reihenfolge. Mit der Eingabetaste geht es weiter, mit Umschalt+Eingabe zurück.',
+  'Imported excerpts are only available in this tab and cannot be linked.':
+    'Importierte Ausschnitte sind nur in diesem Tab verfügbar und lassen sich nicht verlinken.',
+  'Select all': 'Alle auswählen',
+  '{n} selected': '{n} ausgewählt',
+  'Open set': 'Reihe öffnen',
+  'Classroom link': 'Link zur Unterrichtsreihe',
+  'Copy link': 'Link kopieren',
+  'Link copied': 'Link kopiert',
   Collection: 'Sammlung',
   'All collections': 'Alle Sammlungen',
   'Search works, composers, or patterns': 'Werke, Komponisten, Satzmodelle',

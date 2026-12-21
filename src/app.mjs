@@ -23,7 +23,8 @@ import {
 import { pause, audition, setPlayer, refreshPlayer } from './player.mjs'
 import { icon } from './icons.mjs'
 import {
-  classroomEnabled, classroomURL, classroomPiece, classroomDisplay, prepareReveal, watchClassroom,
+  classroomEnabled, classroomURL, repertoireGroups, classroomSetURL, classroomSet, slideDestination,
+  classroomDisplay, prepareReveal, watchClassroom,
 } from './classroom.mjs'
 
 const $ = (id) => document.getElementById(id)
@@ -85,6 +86,8 @@ if (classroom) {
 }
 const layoutSlide = classroom && watchClassroom($('sequence'))
 let stepReveal
+let slides = []
+let slideIndex = 0
 const settings = read('settings', { notation: 'roman', difficulty: '0', names: true })
 const stats = read('stats', newStats())
 const roundSize = 5
@@ -116,6 +119,7 @@ let collection = 'classical',
   generation = 0
 let groups = {}
 const groupNames = {
+  all: 'All collections',
   classical: 'Classical mix',
   carols: 'Christmas songs',
   riepel: 'Riepel',
@@ -870,6 +874,83 @@ function details(p) {
 $('detailsButton').onclick = () => details(current)
 $('performance').onclick = () => listen()
 
+function classroomSelection(matches) {
+  const choices = matches.filter((p) => !imported.includes(p))
+  const selected = new Set(choices)
+  const imports = choices.length < matches.length
+    ? `<p class="small">${t('Imported excerpts are only available in this tab and cannot be linked.')}</p>`
+    : ''
+  if (!choices.length) return dialog(t('Classroom set'), imports)
+  dialog(
+    t('Classroom set'),
+    `<p class="small">${t('Use the filtered list or clear it and select excerpts in the order you want. Press Enter for the next excerpt and Shift+Enter to go back.')}</p>
+    ${imports}
+    <div class="setHeading">
+      <label class="check"><input id="selectAll" type="checkbox">${t('Select all')}</label>
+      <span id="setCount" aria-live="polite"></span>
+    </div>
+    <div class="setChoices">${choices.map((p) => `<label class="row">
+      <input type="checkbox" checked>
+      <span><b>${esc(pieceTitle(p))}</b><small>${esc(composerName(p))} · ${esc(workName(p))}</small></span>
+      <span class="setOrder" aria-hidden="true"></span>
+    </label>`).join('')}</div>
+    <label class="check"><input type="checkbox" id="revealSet" checked>${t('Reveal one chord at a time')}</label>
+    <div class="actions setActions">
+      <button id="copySet" aria-live="polite"></button>
+      <a class="primary" id="openSet" target="_blank" rel="noopener">${t('Open set')} ${icon('external', 15)}</a>
+    </div>
+    <input id="setAddress" readonly hidden aria-label="${t('Classroom link')}">`,
+  )
+  const all = $('selectAll')
+  const boxes = modal.querySelectorAll('.setChoices input')
+  const reveal = $('revealSet')
+  const link = $('openSet')
+  const copy = $('copySet')
+  const address = $('setAddress')
+  function update() {
+    const list = [...selected]
+    const order = new Map(list.map((p, i) => [p, i + 1]))
+    boxes.forEach((box, i) => {
+      box.checked = selected.has(choices[i])
+      box.parentElement.querySelector('.setOrder').textContent = order.get(choices[i]) || ''
+    })
+    all.checked = selected.size === choices.length
+    all.indeterminate = selected.size > 0 && !all.checked
+    $('setCount').textContent = t('{n} selected', { n: selected.size })
+    const url = classroomSetURL(location.href, list, groups, language, settings, reveal.checked)
+    if (url) link.href = url.href
+    else link.removeAttribute('href')
+    copy.disabled = !url
+    copy.textContent = t('Copy link')
+    address.hidden = true
+  }
+  all.onchange = () => {
+    selected.clear()
+    if (all.checked) choices.forEach((p) => selected.add(p))
+    update()
+  }
+  boxes.forEach((box, i) => {
+    box.onchange = () => {
+      if (box.checked) selected.add(choices[i])
+      else selected.delete(choices[i])
+      update()
+    }
+  })
+  reveal.onchange = update
+  copy.onclick = async () => {
+    const url = link.href
+    try {
+      await navigator.clipboard.writeText(url)
+      if (url === link.href) copy.textContent = t('Link copied')
+    } catch {
+      address.value = link.href
+      address.hidden = false
+      address.select()
+    }
+  }
+  update()
+}
+
 function repertoire(filters = {}) {
   const repertoirePieces = [...imported, ...library]
   $('repertoire').innerHTML = `<div class="pageHead"><h1>${t('Repertoire')}</h1><div class="actions">
@@ -877,7 +958,7 @@ function repertoire(filters = {}) {
     <button id="download">${icon('download', 17)} Export</button></div></div>
     <div class="filters">
     <select id="subset" aria-label="${t('Collection')}"><option value="">${t('All collections')}</option>
-    ${['riepel', 'patterns', 'expansion', 'bach', 'satb', 'recordings', 'romantic', 'imported']
+    ${[...repertoireGroups, 'imported']
       .filter((g) => groups[g]?.length)
       .map((g) => '<option value="' + g + '">' + t(groupNames[g]) + '</option>')
       .join('')}</select>
@@ -897,7 +978,8 @@ function repertoire(filters = {}) {
       .join('')}</optgroup></select></div>
     <div class="repertoireLinks"><a href="#songs">${icon('search', 16)} ${t(
       'Search HookTheory',
-    )}</a><button class="plain" id="practiceFiltered">${t('Practice selection')} ${icon(
+    )}</a><button class="plain" id="classroomFiltered">${icon('layers', 16)} ${t('Classroom set')}</button>
+    <button class="plain" id="practiceFiltered">${t('Practice selection')} ${icon(
       'play',
       14,
     )}</button></div>
@@ -974,6 +1056,8 @@ function repertoire(filters = {}) {
       }
     for (const btn of document.querySelectorAll('[data-detail]'))
       btn.onclick = () => details(matches[btn.dataset.detail])
+    $('classroomFiltered').disabled = !matches.length
+    $('classroomFiltered').onclick = () => classroomSelection(matches)
     $('practiceFiltered').disabled = !matches.length
     $('practiceFiltered').onclick = () => {
       groups.selection = matches
@@ -1110,6 +1194,17 @@ function showSongs(initial, restore = false) {
     restore,
   )
 }
+function showSlide(index) {
+  slideIndex = index
+  current = materialize(slides[index])
+  document.title = pieceTitle(current) + ' · ' + composerName(current)
+  setPlayer(current, current.texture === 'song' ? 'score' : 'all', { preload: false })
+  if (slides.length > 1) $('details').append(' · ' + (index + 1) + ' / ' + slides.length)
+  sequence()
+  stepReveal = prepareReveal(initialURL, $('sequence').children)
+  $('classroom').hidden = false
+  layoutSlide()
+}
 async function route() {
   const token = ++generation
   pause()
@@ -1139,15 +1234,9 @@ async function route() {
       $(view).hidden = false
     }
     if (classroom) {
-      const piece = classroomPiece(path, groups)
-      if (!piece) throw Error(t('This excerpt is unavailable'))
-      current = materialize(piece)
-      document.title = pieceTitle(current) + ' · ' + composerName(current)
-      setPlayer(current, current.texture === 'song' ? 'score' : 'all', { preload: false })
-      sequence()
-      stepReveal = prepareReveal(initialURL, $('sequence').children)
-      $('classroom').hidden = false
-      layoutSlide()
+      slides = classroomSet(path, groups)
+      if (!slides.length) throw Error(t('This excerpt is unavailable'))
+      showSlide(0)
       return
     }
     calendar?.render(view, singleDoor ? current?.id : null)
@@ -1201,7 +1290,11 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault()
     $('play').click()
   } else if (classroom) {
-    if (stepReveal?.(e.key)) {
+    const destination = slideDestination(e.key, e.shiftKey, slideIndex, slides.length)
+    if (destination !== undefined) {
+      e.preventDefault()
+      if (destination !== slideIndex) showSlide(destination)
+    } else if (stepReveal?.(e.key)) {
       e.preventDefault()
       layoutSlide()
     } else if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled) {
@@ -1228,6 +1321,7 @@ try {
   pieces = [...core, ...expansion, ...romantic, ...satb, ...patterns]
   library = [...pieces, ...bc]
   groups = {
+    all: library,
     classical: pieces,
     riepel: patterns.filter((p) => riepel.includes(p.model)),
     patterns, expansion, romantic, recordings, bach, satb, imported,

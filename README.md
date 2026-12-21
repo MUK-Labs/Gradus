@@ -17,6 +17,14 @@ Open an excerpt’s **ⓘ** panel and copy the **Classroom view** link into your
 - Press **Space** to play or pause, or click a chord to hear it alone. **F** toggles fullscreen where the browser or slide host permits it. Classroom playback leaves practice progress unchanged.
 - Set `notation` to `roman`, `function` or `figures`, and `names` to `1` or `0`. Incomplete analyses fall back to Roman numerals. Without an excerpt ID, the first piece in the collection opens. Files imported for one tab have no shareable link.
 
+### One link for a whole class
+
+Try a [five-piece test set starting with Bach](https://muk-labs.github.io/Gradus/?classroom=1&lang=en&notation=roman&names=1&reveal=1#set/bwv846,op34-1,op2-3,k525,k550), [all 112 Bach chorales](https://muk-labs.github.io/Gradus/?classroom=1&reveal=1#practice/bach) or [the Riepel set](https://muk-labs.github.io/Gradus/?classroom=1&reveal=1#practice/riepel). Each piece starts with hidden chords.
+
+Press **Return** (also **N** or **End**) for the next piece and **Shift+Return** for the previous one. Changing pieces stops playback and resets the reveals. The address stays the same and fullscreen stays active. The set stops at the last piece. Reload to start from the beginning.
+
+To make your own link, filter [Repertoire](https://muk-labs.github.io/Gradus/#repertoire) and choose **Classroom set**. Keep the whole list or uncheck **Select all** and pick pieces in teaching order. Turn off **Reveal one chord at a time** to show complete progressions. Choose **Copy link** for your slides or **Open set** to present. Whole collections use a short link such as `#practice/bach`. Custom sets list the excerpt IDs in order, for example `#set/bwv846,k525,k550`.
+
 ## Choose a collection
 
 The collection menu above the player switches between practice sets. **Repertoire** lets you filter the 234 built-in excerpts and practice a selection. The sets overlap.
