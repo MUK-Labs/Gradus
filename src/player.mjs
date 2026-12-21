@@ -125,14 +125,17 @@ function selectTrack(value) {
     button.setAttribute('aria-pressed', button.dataset.track === track)
 }
 
-export function setPlayer(next, initialTrack = 'all') {
+export function setPlayer(next, initialTrack = 'all', { preload = true } = {}) {
   pause(true)
   piece = next
   $('voice').value = 'all'
   $('choir').hidden = next.texture !== 'satb'
   $('arrangement').hidden = !next.scoreNotes
   if (next.scoreNotes) selectTrack(initialTrack)
-  load()
+  // Embedded slides may never be played. Start their audio work on the first gesture.
+  loading = null
+  $('audioError').hidden = true
+  if (preload) load()
   refreshPlayer()
 }
 export function refreshPlayer() {

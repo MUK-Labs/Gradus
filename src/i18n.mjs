@@ -192,6 +192,7 @@ const de = {
   'Piano reduction and pattern analysis by Gradus.': 'Klavierauszug und Bestimmung des Satzmodells von Gradus.',
   'Explore The Music Arcade’s Chorale Ear Trainer': 'Zum Choraltrainer von The Music Arcade',
   'Export excerpt as JSON': 'Ausschnitt als JSON exportieren',
+  'Classroom view': 'Unterrichtsansicht',
   Collection: 'Sammlung',
   'All collections': 'Alle Sammlungen',
   'Search works, composers, or patterns': 'Werke, Komponisten, Satzmodelle',
@@ -253,6 +254,7 @@ const de = {
   'Local storage is unavailable. Progress will last until you close this tab.':
     'Lokaler Speicher ist nicht verfügbar. Dein Fortschritt bleibt bis zum Schließen dieses Tabs erhalten.',
   'This song passage is unavailable': 'Dieser Ausschnitt ist nicht verfügbar',
+  'This excerpt is unavailable': 'Dieser Ausschnitt ist nicht verfügbar',
   'Reload to try again.': 'Lade die Seite erneut.',
   'Could not load the repertoire. Refresh to try again.':
     'Das Repertoire konnte nicht geladen werden. Lade die Seite erneut.',

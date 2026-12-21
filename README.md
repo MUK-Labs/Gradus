@@ -8,6 +8,14 @@ Choose **EN** or **DE** in the header to change languages during a session. Grad
 
 Open [Akkorde](https://muk-labs.github.io/Gradus/?mode=akkorde) for missing chords (the default) or [Satzmodelle](https://muk-labs.github.io/Gradus/?mode=satzmodelle) for harmonic patterns. Switching modes updates the address so you can share it. Combine the mode with a language and a collection, for example [German pattern practice in the classical expansion](https://muk-labs.github.io/Gradus/?lang=de&mode=satzmodelle#practice/expansion). Put the parameters before the `#`. A linked collection or excerpt with no pattern analysis opens in chord mode.
 
+## Classroom slides
+
+Open an excerpt’s **ⓘ** panel and copy the **Classroom view** link into your slides. It opens the complete progression with a small caption, using the language, notation and chord-name setting you chose. The chords fill the browser window or embedded frame. You can also add `?classroom=1` before the `#` in an excerpt URL, or `&classroom=1` if it already has a query.
+
+- [Bach’s Prelude in C major](https://muk-labs.github.io/Gradus/?classroom=1&lang=en&notation=roman&names=1#practice/classical/bwv846) shows Roman numerals and chord names. [Beethoven in German](https://muk-labs.github.io/Gradus/?classroom=1&lang=de&notation=roman&names=0#practice/riepel/dcml-n07op59-1-02-412) shows just the analysis.
+- Press **Space** to play or pause, or click a chord to hear it alone. **F** toggles fullscreen where the browser or slide host permits it. Classroom playback leaves practice progress unchanged.
+- Set `notation` to `roman`, `function` or `figures`, and `names` to `1` or `0`. Incomplete analyses fall back to Roman numerals. Without an excerpt ID, the first piece in the collection opens. Files imported for one tab have no shareable link.
+
 ## Choose a collection
 
 The collection menu above the player switches between practice sets. **Repertoire** lets you filter the 234 built-in excerpts and practice a selection. The sets overlap.

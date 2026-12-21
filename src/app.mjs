@@ -22,6 +22,7 @@ import {
 } from './game.mjs'
 import { pause, audition, setPlayer, refreshPlayer } from './player.mjs'
 import { icon } from './icons.mjs'
+import { classroomEnabled, classroomURL, classroomPiece, classroomDisplay, watchClassroom } from './classroom.mjs'
 
 const $ = (id) => document.getElementById(id)
 const esc = (text) =>
@@ -68,10 +69,19 @@ function save(key, value) {
     $('error').textContent = t('Local storage is unavailable. Progress will last until you close this tab.')
   }
 }
-setLanguage(
-  chooseLanguage(new URL(location.href).searchParams.get('lang'), read('language', null), navigator.language),
-)
+const initialURL = new URL(location.href)
+const classroom = classroomEnabled(initialURL)
+setLanguage(chooseLanguage(initialURL.searchParams.get('lang'), read('language', null), navigator.language))
 pageLabels()
+if (classroom) {
+  // Reuse the player's labels, playback highlighting and chord buttons without showing the game.
+  document.body.classList.add('presenting')
+  $('caption').append($('title'), $('composer'), ' · ', $('details'))
+  $('classroom').append($('sequence'), $('audioError'))
+} else {
+  for (const el of document.querySelectorAll('header, #practice, footer')) el.hidden = false
+}
+const layoutSlide = classroom && watchClassroom($('sequence'))
 const settings = read('settings', { notation: 'roman', difficulty: '0', names: true })
 const stats = read('stats', newStats())
 const roundSize = 5
@@ -86,7 +96,7 @@ let library,
   pieces,
   current,
   q,
-  mode = modeFromURL(new URL(location.href)),
+  mode = modeFromURL(initialURL),
   results = [],
   hinted,
   guessed,
@@ -353,13 +363,13 @@ function begin(piece) {
   if (current.recording && ['recordings', 'romantic'].includes(collection)) listen(false)
 }
 
-function analysis(c) {
-  return q.notation === 'figures' ? pitch(c.figures) : c[q.notation]
+function analysis(c, notation = q.notation) {
+  return notation === 'figures' ? pitch(c.figures) : c[notation]
 }
-function symbol(c) {
-  const value = analysis(c)
-  if (q.notation === 'function') return esc(value)
-  if (q.notation === 'figures') {
+function symbol(c, notation = q.notation) {
+  const value = analysis(c, notation)
+  if (notation === 'function') return esc(value)
+  if (notation === 'figures') {
     const [bass, figs] = value.split(' ')
     return (
       esc(bass) +
@@ -382,48 +392,57 @@ function symbol(c) {
       '</span>',
   )
 }
+function puzzleCell(c, i) {
+  const stage = guessed.length
+  const target = q.targets.indexOf(i)
+  const hidden = !finished && (mode === 'model' || target >= stage)
+  const focus = mode === 'chord' && target === stage && !finished
+  const status =
+    target < 0
+      ? ''
+      : finished
+        ? guessed[target] === c
+          ? 'right'
+          : 'wrong'
+        : target < stage
+          ? 'entered'
+          : focus
+            ? 'gap'
+            : 'future'
+  return { status, hidden, shown: status === 'entered' ? guessed[target] : c }
+}
 function sequence() {
   const { chords } = current
-  const stage = guessed.length
-  const choir = current.texture === 'satb'
-  const columns = chords.length <= 8 ? chords.length : Math.ceil(chords.length / 2)
-  $('sequence').style.setProperty('--count', columns)
-  $('sequence').className = [
-    chords.length > 5 ? 'dense' : '',
-    chords.length > 8 ? 'long' : '',
-    choir ? 'chorale' : '',
-  ].join(' ')
+  const choir = !classroom && current.texture === 'satb'
+  const { notation, names } = classroom
+    ? classroomDisplay(initialURL.searchParams, current, settings)
+    : { notation: q.notation, names: settings.names }
+  if (!classroom) {
+    const columns = chords.length <= 8 ? chords.length : Math.ceil(chords.length / 2)
+    $('sequence').style.setProperty('--count', columns)
+    $('sequence').className = [
+      chords.length > 5 ? 'dense' : '',
+      chords.length > 8 ? 'long' : '',
+      choir ? 'chorale' : '',
+    ].join(' ')
+  }
   const modulates = chords.some((c) => c.key !== current.key)
   $('sequence').innerHTML = chords
     .map((c, i) => {
-      const target = q.targets.indexOf(i)
-      const hidden = !finished && (mode === 'model' || target >= stage)
-      const focus = mode === 'chord' && target === stage && !finished
-      const status =
-        target < 0
-          ? ''
-          : finished
-            ? guessed[target] === c
-              ? 'right'
-              : 'wrong'
-            : target < stage
-              ? 'entered'
-              : focus
-                ? 'gap'
-                : 'future'
-      const shown = status === 'entered' ? guessed[target] : c
-      const primary = hidden ? (mode === 'model' ? icon('sound', 21) : '?') : symbol(shown)
+      const { status, hidden, shown } = classroom ? { shown: c } : puzzleCell(c, i)
+      const primary = hidden ? (mode === 'model' ? icon('sound', 21) : '?') : symbol(shown, notation)
       const bassClue = hidden && mode === 'model' && q.level === 1
-      const showName = !hidden && (settings.names || finished)
+      const showName = !hidden && (names || finished)
       const desc =
-        t('Play chord {n}', { n: i + 1 }) + (hidden ? '' : ', ' + pitch(shown.name) + ', ' + analysis(shown))
-      return `<button class="cell ${status}" aria-label="${esc(desc)}" title="${esc(desc)}" data-index="${i}">
+        t('Play chord {n}', { n: i + 1 }) + (hidden ? '' : ', ' + pitch(shown.name) + ', ' + analysis(shown, notation))
+      const attrs = classroom ? 'class="harmony"' : `class="cell ${status}" title="${esc(desc)}"`
+      return `<button ${attrs} aria-label="${esc(desc)}" data-index="${i}">
       ${
         modulates && (!i || chords[i - 1].key !== c.key)
           ? '<span class="localKey">' + esc(keyName(c.key)) + '</span>'
           : ''
       }
-      ${choir && !hidden && (target < 0 || finished) ? staff(c) : ''}
+      ${choir && !hidden && (!status || finished) ? staff(c) : ''}
       <span class="symbol">${primary}</span>${
         showName
           ? '<span class="name">' + esc(pitch(shown.name)) + '</span>'
@@ -431,7 +450,7 @@ function sequence() {
             ? '<span class="name">Bass ' + esc(pitch(c.bass)) + '</span>'
             : ''
       }
-      ${target >= 0 && finished ? icon(status === 'right' ? 'check' : 'close', 17) : ''}</button>`
+      ${status && finished ? icon(status === 'right' ? 'check' : 'close', 17) : ''}</button>`
     })
     .join('')
   for (const btn of $('sequence').children)
@@ -753,9 +772,11 @@ function download(list, name) {
 function details(p) {
   const { source: s, recording: r } = p
   const yt = r ? 'https://www.youtube.com/watch?v=' + r.youtube + '&t=' + r.start + 's' : ''
+  const slide = classroomURL(location.href, p, groups, language, settings)
   dialog(
     pieceTitle(p),
     `<h3>${esc(composerName(p))}</h3><p>${esc(workName(p))} · ${esc(keyName(p.key))} · ${p.bpm} BPM</p>
+    ${slide ? `<p><a href="${esc(slide.href)}" target="_blank" rel="noopener">${t('Classroom view')} ${icon('external', 15)}</a></p>` : ''}
     <p>${
       p.scoreNotes
         ? p.texture === 'song'
@@ -1091,7 +1112,7 @@ async function route() {
   if (calendar) pages.push('carols')
   const [path, params] = location.hash.slice(1).split('?')
   const [page, set, id] = path.split('/')
-  view = calendar && !page ? 'carols' : pages.includes(page) ? page : 'practice'
+  view = classroom ? 'classroom' : calendar && !page ? 'carols' : pages.includes(page) ? page : 'practice'
   for (const name of pages) $(name).hidden = name !== view
   for (const link of document.querySelectorAll('nav a')) {
     if (link.hash === '#' + view) link.setAttribute('aria-current', 'page')
@@ -1104,12 +1125,23 @@ async function route() {
     if (view === 'songs' || set === 'hooktheory' || page === 'song') {
       if (!catalogue) {
         $(view).hidden = true
-        $('pending').hidden = false
+        $('pending').hidden = classroom
       }
       await songsReady()
       if (token !== generation) return
       $('pending').hidden = true
       $(view).hidden = false
+    }
+    if (classroom) {
+      const piece = classroomPiece(path, groups)
+      if (!piece) throw Error(t('This excerpt is unavailable'))
+      current = materialize(piece)
+      document.title = pieceTitle(current) + ' · ' + composerName(current)
+      setPlayer(current, current.texture === 'song' ? 'score' : 'all', { preload: false })
+      sequence()
+      $('classroom').hidden = false
+      layoutSlide()
+      return
     }
     calendar?.render(view, singleDoor ? current?.id : null)
     if (view === 'songs') showSongs(new URLSearchParams(params).get('q') || '')
@@ -1137,6 +1169,7 @@ async function route() {
   } catch (e) {
     if (token !== generation) return
     $('pending').hidden = true
+    if (classroom) $('classroom').hidden = true
     if (!current) $('practice').hidden = true
     if (view === 'songs') $('songs').textContent = ''
     $('error').textContent = errorText(e) + '. ' + t('Reload to try again.')
@@ -1145,9 +1178,9 @@ async function route() {
 }
 document.addEventListener('keydown', (e) => {
   if (
-    view !== 'practice' ||
+    !['practice', 'classroom'].includes(view) ||
     !current ||
-    $('practice').hidden ||
+    $(view).hidden ||
     e.metaKey ||
     e.ctrlKey ||
     e.altKey ||
@@ -1160,6 +1193,11 @@ document.addEventListener('keydown', (e) => {
   if (e.code === 'Space') {
     e.preventDefault()
     $('play').click()
+  } else if (classroom) {
+    if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled) {
+      const toggle = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+      toggle.catch(() => {}) // A slide host can deny fullscreen. Keep the viewport layout.
+    }
   } else if (e.key === 'Backspace' && !finished && guessed.length) {
     e.preventDefault()
     undo()
@@ -1185,13 +1223,15 @@ try {
     patterns, expansion, romantic, recordings, bach, satb, imported,
   }
   // Keep the bonus collection out of the main library, search index and bulk export.
-  if (carolsEnabled(new URL(location.href))) {
-    const [{ createCalendar }, data] = await Promise.all([import('./advent.mjs'), fetchData('carols')])
-    groups.carols = readPack(data)
-    calendar = createCalendar({ songs: groups.carols, stats, levels, roundSize, read, save, esc })
+  if (carolsEnabled(initialURL)) {
+    groups.carols = readPack(await fetchData('carols'))
+    if (!classroom) {
+      const { createCalendar } = await import('./advent.mjs')
+      calendar = createCalendar({ songs: groups.carols, stats, levels, roundSize, read, save, esc })
+    }
   }
   // A direct link only needs the selected passage. Avoid rendering audio for a hidden puzzle.
-  counters()
+  if (!classroom) counters()
   window.addEventListener('hashchange', route)
   route()
 } catch (error) {

@@ -11,11 +11,10 @@
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preload" href="assets/piano.webp" as="image" />
     <script type="module" src="src/app.mjs"></script>
   </head>
   <body>
-    <header>
+    <header hidden>
       <div class="top">
         <a class="brand" href="#practice"><img src="assets/mark.svg" alt="" width="34" />Gradus</a>
         <nav aria-label="Main">
@@ -36,7 +35,10 @@
       </div>
     </header>
     <main>
-      <section id="practice" aria-label="Practice">
+      <section id="classroom" hidden aria-labelledby="title">
+        <div id="caption"></div>
+      </section>
+      <section id="practice" hidden aria-label="Practice">
         <div class="bar">
           <div class="switch" aria-label="Exercise type" role="group">
             <button data-mode="chord" data-icon="puzzle" aria-pressed="true" data-i18n>Missing chords</button>
@@ -159,7 +161,7 @@
         ></noscript
       >
     </main>
-    <footer class="credits">
+    <footer class="credits" hidden>
       <span class="author">
         <span data-i18n>Gradus by</span>
         <a

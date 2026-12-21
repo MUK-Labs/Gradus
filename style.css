@@ -2464,3 +2464,93 @@ iframe {
     gap: 2px;
   }
 }
+
+/* The classroom view fills the slide or browser viewport. */
+.presenting main {
+  width: 100%;
+  margin: auto;
+  text-align: center;
+}
+#classroom {
+  height: 100vh;
+  height: 100dvh;
+  padding: 5dvh 4vw 10dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 3dvh;
+}
+#caption {
+  font-size: min(3.2vw, 2.3dvh);
+  color: #71635b;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+#caption h1 {
+  margin-bottom: 0.6dvh;
+  font-size: min(5.5vw, 4.5dvh);
+  color: var(--ink);
+}
+#caption #composer,
+#caption #details {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+#caption #composer {
+  color: var(--wine);
+  font-weight: 600;
+}
+#classroom #sequence {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 0;
+}
+.harmony {
+  container-type: size;
+  position: relative;
+  flex-direction: column;
+  width: calc(100% / var(--columns) - 0.1px);
+  height: calc(100% / var(--rows) - 0.1px);
+  gap: 0;
+  white-space: nowrap;
+  overflow: clip;
+}
+.harmony .symbol {
+  font-size: min(49cqw, 49cqh);
+  overflow-wrap: normal;
+  flex-shrink: 0;
+}
+.harmony .figure:has(> :nth-child(3)) {
+  font-size: 0.34em;
+}
+.harmony .name {
+  font-size: min(14cqw, 16cqh);
+  line-height: 1.2;
+  color: var(--wine);
+}
+#classroom .localKey {
+  position: absolute;
+  bottom: calc(50% + min(37cqw, 36cqh));
+  border: none;
+  padding: 0;
+  margin: 0;
+  font-size: min(11cqw, 11cqh);
+}
+.harmony.sounding {
+  color: var(--wine);
+}
+.harmony.sounding::after {
+  content: '';
+  position: absolute;
+  top: calc(50% + min(39cqw, 38cqh));
+  width: min(55cqw, 51cqh);
+  height: min(2cqw, 2cqh);
+  background: currentColor;
+}
