@@ -193,6 +193,7 @@ const de = {
   'Explore The Music Arcade’s Chorale Ear Trainer': 'Zum Choraltrainer von The Music Arcade',
   'Export excerpt as JSON': 'Ausschnitt als JSON exportieren',
   'Classroom view': 'Unterrichtsansicht',
+  'Reveal one chord at a time': 'Akkorde einzeln aufdecken',
   Collection: 'Sammlung',
   'All collections': 'Alle Sammlungen',
   'Search works, composers, or patterns': 'Werke, Komponisten, Satzmodelle',

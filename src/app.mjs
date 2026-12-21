@@ -22,7 +22,9 @@ import {
 } from './game.mjs'
 import { pause, audition, setPlayer, refreshPlayer } from './player.mjs'
 import { icon } from './icons.mjs'
-import { classroomEnabled, classroomURL, classroomPiece, classroomDisplay, watchClassroom } from './classroom.mjs'
+import {
+  classroomEnabled, classroomURL, classroomPiece, classroomDisplay, prepareReveal, watchClassroom,
+} from './classroom.mjs'
 
 const $ = (id) => document.getElementById(id)
 const esc = (text) =>
@@ -82,6 +84,7 @@ if (classroom) {
   for (const el of document.querySelectorAll('header, #practice, footer')) el.hidden = false
 }
 const layoutSlide = classroom && watchClassroom($('sequence'))
+let stepReveal
 const settings = read('settings', { notation: 'roman', difficulty: '0', names: true })
 const stats = read('stats', newStats())
 const roundSize = 5
@@ -773,10 +776,13 @@ function details(p) {
   const { source: s, recording: r } = p
   const yt = r ? 'https://www.youtube.com/watch?v=' + r.youtube + '&t=' + r.start + 's' : ''
   const slide = classroomURL(location.href, p, groups, language, settings)
+  const reveal = slide && new URL(slide)
+  reveal?.searchParams.set('reveal', '1')
   dialog(
     pieceTitle(p),
     `<h3>${esc(composerName(p))}</h3><p>${esc(workName(p))} · ${esc(keyName(p.key))} · ${p.bpm} BPM</p>
-    ${slide ? `<p><a href="${esc(slide.href)}" target="_blank" rel="noopener">${t('Classroom view')} ${icon('external', 15)}</a></p>` : ''}
+    ${slide ? `<p><a href="${esc(slide.href)}" target="_blank" rel="noopener">${t('Classroom view')} ${icon('external', 15)}</a>
+      · <a href="${esc(reveal.href)}" target="_blank" rel="noopener">${t('Reveal one chord at a time')} ${icon('external', 15)}</a></p>` : ''}
     <p>${
       p.scoreNotes
         ? p.texture === 'song'
@@ -1139,6 +1145,7 @@ async function route() {
       document.title = pieceTitle(current) + ' · ' + composerName(current)
       setPlayer(current, current.texture === 'song' ? 'score' : 'all', { preload: false })
       sequence()
+      stepReveal = prepareReveal(initialURL, $('sequence').children)
       $('classroom').hidden = false
       layoutSlide()
       return
@@ -1194,7 +1201,10 @@ document.addEventListener('keydown', (e) => {
     e.preventDefault()
     $('play').click()
   } else if (classroom) {
-    if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled) {
+    if (stepReveal?.(e.key)) {
+      e.preventDefault()
+      layoutSlide()
+    } else if (e.key.toLowerCase() === 'f' && document.fullscreenEnabled) {
       const toggle = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
       toggle.catch(() => {}) // A slide host can deny fullscreen. Keep the viewport layout.
     }

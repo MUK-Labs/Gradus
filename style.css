@@ -2527,6 +2527,23 @@ iframe {
   overflow-wrap: normal;
   flex-shrink: 0;
 }
+.harmony:empty::before {
+  content: '?';
+  font: 450 min(40cqw, 40cqh)/1 var(--serif);
+  color: var(--muted);
+}
+.harmony:empty.sounding::before {
+  color: currentColor;
+}
+/* Keep the keyboard focus ring close to the symbol. */
+.harmony:focus-visible {
+  outline: none;
+}
+.harmony:focus-visible .symbol,
+.harmony:empty:focus-visible::before {
+  outline: 3px solid #ca885a;
+  outline-offset: min(2cqw, 2cqh);
+}
 .harmony .figure:has(> :nth-child(3)) {
   font-size: 0.34em;
 }

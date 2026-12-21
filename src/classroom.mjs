@@ -1,5 +1,9 @@
+import { t } from './i18n.mjs'
+
+const enabled = (url, name) => ['', '1', 'true'].includes(url.searchParams.get(name))
+
 export function classroomEnabled(url) {
-  return ['', '1', 'true'].includes(url.searchParams.get('classroom'))
+  return enabled(url, 'classroom')
 }
 
 // Use a permanent collection even when the teacher is in a filtered practice session.
@@ -36,6 +40,29 @@ export function classroomDisplay(params, piece, settings) {
       ? notation
       : 'roman',
     names: params.has('names') ? params.get('names') !== '0' : settings.names,
+  }
+}
+
+// Keep the buttons in place for playback, but remove every answer, including its accessible label.
+export function prepareReveal(url, buttons) {
+  if (!classroomEnabled(url) || !enabled(url, 'reveal')) return
+  const chords = Array.from(buttons, (button, i) => {
+    const answer = [...button.childNodes]
+    const label = button.getAttribute('aria-label')
+    const prompt = t('Play chord {n}', { n: i + 1 })
+    function show(visible) {
+      button.replaceChildren(...(visible ? answer : []))
+      button.setAttribute('aria-label', visible ? label : prompt)
+    }
+    show(false)
+    return show
+  })
+  let shown = 0
+  return (key) => {
+    if (key === 'ArrowRight' && shown < chords.length) chords[shown++](true)
+    else if (key === 'ArrowLeft' && shown > 0) chords[--shown](false)
+    else return false
+    return true
   }
 }
 

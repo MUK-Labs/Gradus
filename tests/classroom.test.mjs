@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { readPack } from '../src/music.mjs'
-import { classroomEnabled, classroomURL, classroomPiece, classroomDisplay, classroomGrid } from '../src/classroom.mjs'
+import {
+  classroomEnabled, classroomURL, classroomPiece, classroomDisplay, classroomGrid, prepareReveal,
+} from '../src/classroom.mjs'
 import { carolsEnabled } from '../src/game.mjs'
 
 const base = 'https://example.org/Gradus/'
@@ -20,6 +22,46 @@ test('only an explicit classroom query opens a slide', () => {
     assert.ok(classroomEnabled(new URL(link, base)))
   for (const link of ['', '?classroom=0', '?classroom=false', '#classroom', '#songs?q=classroom'])
     assert.equal(classroomEnabled(new URL(link, base)), false)
+})
+
+test('revealing answers is opt-in and limited to classroom links', () => {
+  for (const link of ['?reveal=1', '?classroom', '?classroom&reveal=0', '?classroom#practice?reveal=1'])
+    assert.equal(prepareReveal(new URL(link, base), []), undefined)
+  for (const link of ['?classroom&reveal', '?classroom=1&reveal=1', '?lang=de&classroom&reveal=true'])
+    assert.equal(typeof prepareReveal(new URL(link, base), []), 'function')
+})
+
+test('arrows reveal one complete answer at a time, including the accessible label, without wrapping', () => {
+  const buttons = groups.classical[0].chords.map((c) => ({
+    childNodes: [c.roman, c.name],
+    label: c.name,
+    getAttribute(name) { return name === 'aria-label' ? this.label : null },
+    setAttribute(name, value) { if (name === 'aria-label') this.label = value },
+    replaceChildren(...nodes) { this.childNodes = nodes },
+  }))
+  const answers = buttons.map((b) => b.childNodes)
+  const step = prepareReveal(new URL('?classroom=1&reveal=1', base), buttons)
+  function check(visible) {
+    buttons.forEach((b, i) => {
+      assert.deepEqual(b.childNodes, i < visible ? answers[i] : [])
+      assert.equal(b.label, i < visible ? answers[i][1] : 'Play chord ' + (i + 1))
+    })
+  }
+  check(0)
+  assert.equal(step('ArrowLeft'), false)
+  assert.equal(step('Space'), false)
+  for (let i = 1; i <= buttons.length; i++) {
+    assert.equal(step('ArrowRight'), true)
+    check(i)
+  }
+  assert.equal(step('ArrowRight'), false)
+  check(buttons.length)
+  for (let i = buttons.length - 1; i >= 0; i--) {
+    assert.equal(step('ArrowLeft'), true)
+    check(i)
+  }
+  assert.equal(step('ArrowRight'), true)
+  check(1)
 })
 
 test('slide links reopen the selected excerpt independently of the current practice session', () => {
